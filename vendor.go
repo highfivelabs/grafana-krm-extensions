@@ -38,6 +38,8 @@ import (
 var Vendor = &rest.Vendor{
 	Name:           "grafana",
 	DefaultBaseURL: "", // every Connection names its Grafana
+	// No AllowedHosts: A Grafana is Grafana Cloud's or a customer's own, at any host; under the
+	// "public" endpoint policy (--endpoints), any public https host.
 	CredentialKeys: []string{"token"},
 	Authorize: func(r *http.Request, c map[string]string) {
 		if r.Header.Get("X-Request-Id") == "" {
