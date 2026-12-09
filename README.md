@@ -8,7 +8,7 @@ By the numbers: `grafana/grafana` is the #27 Terraform provider by downloads
 cover 11. This repository adds **111 kinds** standing in for
 **116 more**. Each gap kind is listed below with its Terraform equivalent.
 
-**Readiness: 30 of 111 kinds also proven against the real API** (Grafana OSS
+**Readiness: 31 of 111 kinds also proven against the real API** (Grafana OSS
 13.3.1, the release nearest the pinned spec). Every kind passes create,
 update, drift repair and delete against a fake built from the same
 descriptors (`TestEveryKindOnFake`). The kinds in `hack/live/live.yaml` run

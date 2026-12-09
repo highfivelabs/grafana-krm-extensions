@@ -3962,4 +3962,4 @@ kinds:
   - seconds_to_live
   - early_rotation_window_seconds
   - delete_on_destroy
-  readiness: fake
+  readiness: live

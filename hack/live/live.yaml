@@ -358,11 +358,11 @@ kinds:
   drift: {title: "{{name}}", interval: 15m, items: [{type: dashboard_by_tag, value: hfl-live}]}
   driftFull: true
 - kind: AppsSecretKeeperV1beta1
-  skip: "Grafana OSS 13.3.1 does not serve secret.grafana.app: GET /apis/secret.grafana.app/v1beta1/namespaces/default/keepers/... answers 404 \"404 page not found\" (GET /apis does not list the group); an AWS keeper needs an outside AWS role too"
+  skip: "Grafana OSS 13.3.1 does not serve secret.grafana.app: GET /apis/secret.grafana.app/v1beta1/namespaces/default/keepers/... answers 404 \"404 page not found\" (GET /apis does not list the group), also with the feature toggles secretsManagementAppPlatform, secretsManagementAppPlatformUI and secretsKeeperUI on; an AWS keeper needs an outside AWS role too"
 - kind: AppsSecretKeeperActivationV1beta1
-  skip: "Grafana OSS 13.3.1 does not serve secret.grafana.app: GET /apis/secret.grafana.app/v1beta1/namespaces/default/keepers/... answers 404 \"404 page not found\" (GET /apis does not list the group)"
+  skip: "Grafana OSS 13.3.1 does not serve secret.grafana.app: GET /apis/secret.grafana.app/v1beta1/namespaces/default/keepers/... answers 404 \"404 page not found\" (GET /apis does not list the group), also with the feature toggles secretsManagementAppPlatform, secretsManagementAppPlatformUI and secretsKeeperUI on"
 - kind: AppsSecretSecurevalueV1beta1
-  skip: "Grafana OSS 13.3.1 does not serve secret.grafana.app: GET /apis/secret.grafana.app/v1beta1/namespaces/default/securevalues/... answers 404 \"404 page not found\" (GET /apis does not list the group)"
+  skip: "Grafana OSS 13.3.1 does not serve secret.grafana.app: GET /apis/secret.grafana.app/v1beta1/namespaces/default/securevalues/... answers 404 \"404 page not found\" (GET /apis does not list the group), also with the feature toggles secretsManagementAppPlatform, secretsManagementAppPlatformUI and secretsKeeperUI on"
 # A local repository (a directory under Grafana's home, read-only, sync
 # off) needs no outside Git repository.
 - kind: AppsProvisioningRepositoryV0alpha1
@@ -373,7 +373,7 @@ kinds:
   drift: {title: "{{name}}-drift", type: local, local: {path: conf/provisioning}, sync: {enabled: false, target: folder, intervalSeconds: 10}, workflows: []}
   driftFull: true
 - kind: AppsProvisioningConnectionV0alpha1
-  skip: "needs an outside GitHub App: Grafana OSS 13.3.1 serves provisioning.grafana.app/v0alpha1 connections, but a GitHub connection without its private key answers 422 \"secure.privateKey: Required value: privateKey must be specified for GitHub connection\""
+  skip: "the kind has no field for the connection's secrets (secure.privateKey), which Grafana OSS 13.3.1 requires of a github connection (422 without it; with a made-up key sent by hand it is accepted); it refuses the other connection types (422 \"not supported\")"
 - kind: AppsQueriesQueryV1
   skip: "Grafana Enterprise or Grafana Cloud only (saved queries): Grafana OSS 13.3.1 answers GET /apis/queries.grafana.app/v1/namespaces/default/queries/... with 404 \"404 page not found\""
 - kind: AppsAlertenrichmentAlertenrichmentV1beta1
@@ -515,4 +515,13 @@ kinds:
   skip: "Grafana Cloud only (k6): needs the Grafana Cloud free stack (KLIVE3) and a second Connection, to https://api.k6.io with a k6 token and stackID, and a k6 load test to schedule; the live run reaches only Grafana OSS"
 - {kind: CloudAccessPolicyRotatingToken, skip: "Grafana Cloud only: needs the Grafana Cloud free stack (KLIVE3) and a Connection to the Cloud API; the live run reaches only Grafana OSS"}
 - {kind: CloudStackServiceAccountRotatingToken, skip: "Grafana Cloud only: needs the Grafana Cloud free stack (KLIVE3) and a Connection to the Cloud API; the live run reaches only Grafana OSS"}
-- {kind: ServiceAccountRotatingToken, skip: "not yet tried on the OSS sandbox: rotation is time-driven, and a live run would need to wait out a token's rotation window"}
+# A token of a service account made for it. The window is a day on a token
+# that lives 30 days, so nothing rotates during the run.
+- kind: ServiceAccountRotatingToken
+  before:
+  - {method: POST, path: /serviceaccounts, body: {name: "{{name}}", role: Viewer}, save: {sa: id}}
+  after:
+  - {method: DELETE, path: "/serviceaccounts/{{var:sa}}", ok: [404]}
+  replaceSample: true
+  spec: {serviceAccountId: "{{var:sa}}", name_prefix: "{{name}}", seconds_to_live: 2592000, early_rotation_window_seconds: 86400, delete_on_destroy: true}
+  noUpdate: a token cannot be changed; rotation makes a new one
