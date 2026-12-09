@@ -12,14 +12,14 @@
       "body": "{\"plugin\":\"example-plugin\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"createdAt\":\"example-createdAt\",\"id\":1,\"instanceId\":1,\"instanceSlug\":\"example-instanceSlug\",\"instanceUrl\":\"example-instanceUrl\",\"latestVersion\":\"example-latestVersion\",\"links\":[],\"pluginId\":1,\"pluginName\":\"example-pluginName\",\"pluginSlug\":270000040,\"updatedAt\":\"2000-01-01T00:00:00Z\"}\n"
+      "response": "{\"createdAt\":\"example-createdAt\",\"instanceId\":1,\"instanceSlug\":\"example-instanceSlug\",\"instanceUrl\":\"example-instanceUrl\",\"latestVersion\":\"example-latestVersion\",\"links\":[],\"pluginId\":1,\"pluginName\":\"example-pluginName\",\"pluginSlug\":270000040,\"updatedAt\":\"2000-01-01T00:00:00Z\"}\n"
     },
     {
       "method": "GET",
       "path": "/instances/example-instanceId/plugins/270000040",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"createdAt\":\"example-createdAt\",\"id\":1,\"instanceId\":1,\"instanceSlug\":\"example-instanceSlug\",\"instanceUrl\":\"example-instanceUrl\",\"latestVersion\":\"example-latestVersion\",\"links\":[],\"pluginId\":1,\"pluginName\":\"example-pluginName\",\"pluginSlug\":270000040,\"updatedAt\":\"2000-01-01T00:00:00Z\"}\n"
+      "response": "{\"createdAt\":\"example-createdAt\",\"instanceId\":1,\"instanceSlug\":\"example-instanceSlug\",\"instanceUrl\":\"example-instanceUrl\",\"latestVersion\":\"example-latestVersion\",\"links\":[],\"pluginId\":1,\"pluginName\":\"example-pluginName\",\"pluginSlug\":270000040,\"updatedAt\":\"2000-01-01T00:00:00Z\"}\n"
     },
     {
       "method": "DELETE",

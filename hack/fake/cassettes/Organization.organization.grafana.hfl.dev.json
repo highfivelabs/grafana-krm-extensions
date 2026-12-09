@@ -8,21 +8,21 @@
       "body": "{\"name\":\"{{name}}\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"address\":{},\"id\":1,\"name\":\"{{name}}\",\"orgId\":270000004}\n"
+      "response": "{\"address\":{},\"name\":\"{{name}}\",\"orgId\":270000004}\n"
     },
     {
       "method": "GET",
       "path": "/orgs/270000004",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"address\":{},\"id\":1,\"name\":\"{{name}}\",\"orgId\":270000004}\n"
+      "response": "{\"address\":{},\"name\":\"{{name}}\",\"orgId\":270000004}\n"
     },
     {
       "method": "GET",
       "path": "/orgs/270000004",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"address\":{},\"id\":1,\"name\":\"{{name}}\",\"orgId\":270000004}\n"
+      "response": "{\"address\":{},\"name\":\"{{name}}\",\"orgId\":270000004}\n"
     },
     {
       "method": "PUT",
@@ -30,14 +30,14 @@
       "body": "{\"name\":\"{{name}}-changed\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"address\":{},\"id\":1,\"name\":\"{{name}}-changed\",\"orgId\":270000004}\n"
+      "response": "{\"address\":{},\"name\":\"{{name}}-changed\",\"orgId\":270000004}\n"
     },
     {
       "method": "GET",
       "path": "/orgs/270000004",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"address\":{},\"id\":1,\"name\":\"{{name}}-changed\",\"orgId\":270000004}\n"
+      "response": "{\"address\":{},\"name\":\"{{name}}-changed\",\"orgId\":270000004}\n"
     },
     {
       "method": "PUT",
@@ -45,14 +45,14 @@
       "body": "{\"name\":\"{{name}}-drift\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"address\":{},\"id\":1,\"name\":\"{{name}}-drift\",\"orgId\":270000004}\n"
+      "response": "{\"address\":{},\"name\":\"{{name}}-drift\",\"orgId\":270000004}\n"
     },
     {
       "method": "GET",
       "path": "/orgs/270000004",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"address\":{},\"id\":1,\"name\":\"{{name}}-drift\",\"orgId\":270000004}\n"
+      "response": "{\"address\":{},\"name\":\"{{name}}-drift\",\"orgId\":270000004}\n"
     },
     {
       "method": "PUT",
@@ -60,14 +60,14 @@
       "body": "{\"name\":\"{{name}}-changed\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"address\":{},\"id\":1,\"name\":\"{{name}}-changed\",\"orgId\":270000004}\n"
+      "response": "{\"address\":{},\"name\":\"{{name}}-changed\",\"orgId\":270000004}\n"
     },
     {
       "method": "GET",
       "path": "/orgs/270000004",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"address\":{},\"id\":1,\"name\":\"{{name}}-changed\",\"orgId\":270000004}\n"
+      "response": "{\"address\":{},\"name\":\"{{name}}-changed\",\"orgId\":270000004}\n"
     },
     {
       "method": "DELETE",
