@@ -9,10 +9,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611221829-81ea",
-    "date": "2026-11-22T18:29:44Z",
+    "run": "hfl-live-2612091923-914f",
+    "date": "2026-12-09T19:23:47Z",
     "target": "Grafana OSS 13.3.1",
-    "lastPass": "2026-11-22T18:29:44Z"
+    "lastPass": "2026-12-09T19:23:47Z"
   },
   "AppsDashboardDashboardV1beta1.apps.grafana.hfl.dev": {
     "result": "pass",
@@ -24,10 +24,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611221829-81ea",
-    "date": "2026-11-22T18:29:47Z",
+    "run": "hfl-live-2612091923-914f",
+    "date": "2026-12-09T19:23:49Z",
     "target": "Grafana OSS 13.3.1",
-    "lastPass": "2026-11-22T18:29:47Z"
+    "lastPass": "2026-12-09T19:23:49Z"
   },
   "AppsDashboardDashboardV2.apps.grafana.hfl.dev": {
     "result": "pass",
@@ -39,10 +39,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611221829-81ea",
-    "date": "2026-11-22T18:29:47Z",
+    "run": "hfl-live-2612091923-914f",
+    "date": "2026-12-09T19:23:50Z",
     "target": "Grafana OSS 13.3.1",
-    "lastPass": "2026-11-22T18:29:47Z"
+    "lastPass": "2026-12-09T19:23:50Z"
   },
   "AppsDashboardDashboardV2beta1.apps.grafana.hfl.dev": {
     "result": "pass",
@@ -54,10 +54,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611221829-81ea",
-    "date": "2026-11-22T18:29:47Z",
+    "run": "hfl-live-2612091923-914f",
+    "date": "2026-12-09T19:23:49Z",
     "target": "Grafana OSS 13.3.1",
-    "lastPass": "2026-11-22T18:29:47Z"
+    "lastPass": "2026-12-09T19:23:49Z"
   },
   "AppsGenericResource.apps.grafana.hfl.dev": {
     "result": "pass",
@@ -69,10 +69,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611221829-81ea",
-    "date": "2026-11-22T18:29:51Z",
+    "run": "hfl-live-2612091923-914f",
+    "date": "2026-12-09T19:23:54Z",
     "target": "Grafana OSS 13.3.1",
-    "lastPass": "2026-11-22T18:29:51Z"
+    "lastPass": "2026-12-09T19:23:54Z"
   },
   "AppsNotificationsInhibitionruleV1beta1.apps.grafana.hfl.dev": {
     "result": "pass",
@@ -84,10 +84,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611221829-81ea",
-    "date": "2026-11-22T18:29:48Z",
+    "run": "hfl-live-2612091923-914f",
+    "date": "2026-12-09T19:23:50Z",
     "target": "Grafana OSS 13.3.1",
-    "lastPass": "2026-11-22T18:29:48Z"
+    "lastPass": "2026-12-09T19:23:50Z"
   },
   "AppsNotificationsRoutingtreeV1beta1.apps.grafana.hfl.dev": {
     "result": "pass",
@@ -99,10 +99,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611221829-81ea",
-    "date": "2026-11-22T18:29:47Z",
+    "run": "hfl-live-2612091923-914f",
+    "date": "2026-12-09T19:23:50Z",
     "target": "Grafana OSS 13.3.1",
-    "lastPass": "2026-11-22T18:29:47Z"
+    "lastPass": "2026-12-09T19:23:50Z"
   },
   "AppsNotificationsTimeintervalV1beta1.apps.grafana.hfl.dev": {
     "result": "pass",
@@ -114,10 +114,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611221829-81ea",
-    "date": "2026-11-22T18:29:47Z",
+    "run": "hfl-live-2612091923-914f",
+    "date": "2026-12-09T19:23:50Z",
     "target": "Grafana OSS 13.3.1",
-    "lastPass": "2026-11-22T18:29:47Z"
+    "lastPass": "2026-12-09T19:23:50Z"
   },
   "AppsPlaylistPlaylistV0alpha1.apps.grafana.hfl.dev": {
     "result": "pass",
@@ -129,10 +129,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611221829-81ea",
-    "date": "2026-11-22T18:29:47Z",
+    "run": "hfl-live-2612091923-914f",
+    "date": "2026-12-09T19:23:50Z",
     "target": "Grafana OSS 13.3.1",
-    "lastPass": "2026-11-22T18:29:47Z"
+    "lastPass": "2026-12-09T19:23:50Z"
   },
   "AppsPlaylistPlaylistV1.apps.grafana.hfl.dev": {
     "result": "pass",
@@ -144,10 +144,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611221829-81ea",
-    "date": "2026-11-22T18:29:47Z",
+    "run": "hfl-live-2612091923-914f",
+    "date": "2026-12-09T19:23:50Z",
     "target": "Grafana OSS 13.3.1",
-    "lastPass": "2026-11-22T18:29:47Z"
+    "lastPass": "2026-12-09T19:23:50Z"
   },
   "AppsProvisioningRepositoryV0alpha1.apps.grafana.hfl.dev": {
     "result": "pass",
@@ -159,10 +159,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611221829-81ea",
-    "date": "2026-11-22T18:29:53Z",
+    "run": "hfl-live-2612091923-914f",
+    "date": "2026-12-09T19:23:56Z",
     "target": "Grafana OSS 13.3.1",
-    "lastPass": "2026-11-22T18:29:53Z"
+    "lastPass": "2026-12-09T19:23:56Z"
   },
   "AppsRulesAlertruleV0alpha1.apps.grafana.hfl.dev": {
     "result": "pass",
@@ -174,10 +174,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611221829-81ea",
-    "date": "2026-11-22T18:29:48Z",
+    "run": "hfl-live-2612091923-914f",
+    "date": "2026-12-09T19:23:50Z",
     "target": "Grafana OSS 13.3.1",
-    "lastPass": "2026-11-22T18:29:48Z"
+    "lastPass": "2026-12-09T19:23:50Z"
   },
   "AppsRulesAlertruleV1beta1.apps.grafana.hfl.dev": {
     "result": "pass",
@@ -189,10 +189,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611221829-81ea",
-    "date": "2026-11-22T18:29:48Z",
+    "run": "hfl-live-2612091923-914f",
+    "date": "2026-12-09T19:23:51Z",
     "target": "Grafana OSS 13.3.1",
-    "lastPass": "2026-11-22T18:29:48Z"
+    "lastPass": "2026-12-09T19:23:51Z"
   },
   "AppsRulesRecordingruleV0alpha1.apps.grafana.hfl.dev": {
     "result": "pass",
@@ -204,10 +204,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611221829-81ea",
-    "date": "2026-11-22T18:29:48Z",
+    "run": "hfl-live-2612091923-914f",
+    "date": "2026-12-09T19:23:51Z",
     "target": "Grafana OSS 13.3.1",
-    "lastPass": "2026-11-22T18:29:48Z"
+    "lastPass": "2026-12-09T19:23:51Z"
   },
   "AppsRulesRecordingruleV1beta1.apps.grafana.hfl.dev": {
     "result": "pass",
@@ -219,10 +219,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611221829-81ea",
-    "date": "2026-11-22T18:29:48Z",
+    "run": "hfl-live-2612091923-914f",
+    "date": "2026-12-09T19:23:51Z",
     "target": "Grafana OSS 13.3.1",
-    "lastPass": "2026-11-22T18:29:48Z"
+    "lastPass": "2026-12-09T19:23:51Z"
   },
   "AppsRulesRulesequenceV0alpha1.apps.grafana.hfl.dev": {
     "result": "pass",
@@ -234,10 +234,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611221829-81ea",
-    "date": "2026-11-22T18:29:51Z",
+    "run": "hfl-live-2612091923-914f",
+    "date": "2026-12-09T19:23:51Z",
     "target": "Grafana OSS 13.3.1",
-    "lastPass": "2026-11-22T18:29:51Z"
+    "lastPass": "2026-12-09T19:23:51Z"
   },
   "AppsRulesRulesequenceV1beta1.apps.grafana.hfl.dev": {
     "result": "pass",
@@ -249,10 +249,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611221829-81ea",
-    "date": "2026-11-22T18:29:51Z",
+    "run": "hfl-live-2612091923-914f",
+    "date": "2026-12-09T19:23:54Z",
     "target": "Grafana OSS 13.3.1",
-    "lastPass": "2026-11-22T18:29:51Z"
+    "lastPass": "2026-12-09T19:23:54Z"
   },
   "DashboardPermission.dashboard.grafana.hfl.dev": {
     "result": "pass",
@@ -262,10 +262,10 @@
       "update",
       "delete"
     ],
-    "run": "hfl-live-2611221829-81ea",
-    "date": "2026-11-22T18:29:45Z",
+    "run": "hfl-live-2612091923-914f",
+    "date": "2026-12-09T19:23:48Z",
     "target": "Grafana OSS 13.3.1",
-    "lastPass": "2026-11-22T18:29:45Z"
+    "lastPass": "2026-12-09T19:23:48Z"
   },
   "DashboardPublic.dashboard.grafana.hfl.dev": {
     "result": "pass",
@@ -277,10 +277,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611221829-81ea",
-    "date": "2026-11-22T18:29:46Z",
+    "run": "hfl-live-2612091923-914f",
+    "date": "2026-12-09T19:23:48Z",
     "target": "Grafana OSS 13.3.1",
-    "lastPass": "2026-11-22T18:29:46Z"
+    "lastPass": "2026-12-09T19:23:48Z"
   },
   "DataSourceConfig.data.grafana.hfl.dev": {
     "result": "pass",
@@ -292,10 +292,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611221829-81ea",
-    "date": "2026-11-22T18:29:45Z",
+    "run": "hfl-live-2612091923-914f",
+    "date": "2026-12-09T19:23:47Z",
     "target": "Grafana OSS 13.3.1",
-    "lastPass": "2026-11-22T18:29:45Z"
+    "lastPass": "2026-12-09T19:23:47Z"
   },
   "FolderPermission.folder.grafana.hfl.dev": {
     "result": "pass",
@@ -305,10 +305,10 @@
       "update",
       "delete"
     ],
-    "run": "hfl-live-2611221829-81ea",
-    "date": "2026-11-22T18:29:46Z",
+    "run": "hfl-live-2612091923-914f",
+    "date": "2026-12-09T19:23:48Z",
     "target": "Grafana OSS 13.3.1",
-    "lastPass": "2026-11-22T18:29:46Z"
+    "lastPass": "2026-12-09T19:23:48Z"
   },
   "Organization.organization.grafana.hfl.dev": {
     "result": "pass",
@@ -320,10 +320,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611221829-81ea",
-    "date": "2026-11-22T18:29:44Z",
+    "run": "hfl-live-2612091923-914f",
+    "date": "2026-12-09T19:23:47Z",
     "target": "Grafana OSS 13.3.1",
-    "lastPass": "2026-11-22T18:29:44Z"
+    "lastPass": "2026-12-09T19:23:47Z"
   },
   "OrganizationPreferences.organization.grafana.hfl.dev": {
     "result": "pass",
@@ -334,10 +334,10 @@
       "drift",
       "delete"
     ],
-    "run": "hfl-live-2611221829-81ea",
-    "date": "2026-11-22T18:29:45Z",
+    "run": "hfl-live-2612091923-914f",
+    "date": "2026-12-09T19:23:47Z",
     "target": "Grafana OSS 13.3.1",
-    "lastPass": "2026-11-22T18:29:45Z"
+    "lastPass": "2026-12-09T19:23:47Z"
   },
   "PermissionItemRole.permission.grafana.hfl.dev": {
     "result": "pass",
@@ -349,10 +349,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611221829-81ea",
-    "date": "2026-11-22T18:29:46Z",
+    "run": "hfl-live-2612091923-914f",
+    "date": "2026-12-09T19:23:49Z",
     "target": "Grafana OSS 13.3.1",
-    "lastPass": "2026-11-22T18:29:46Z"
+    "lastPass": "2026-12-09T19:23:49Z"
   },
   "PermissionItemTeam.permission.grafana.hfl.dev": {
     "result": "pass",
@@ -364,10 +364,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611221829-81ea",
-    "date": "2026-11-22T18:29:46Z",
+    "run": "hfl-live-2612091923-914f",
+    "date": "2026-12-09T19:23:49Z",
     "target": "Grafana OSS 13.3.1",
-    "lastPass": "2026-11-22T18:29:46Z"
+    "lastPass": "2026-12-09T19:23:49Z"
   },
   "PermissionItemUser.permission.grafana.hfl.dev": {
     "result": "pass",
@@ -379,10 +379,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611221829-81ea",
-    "date": "2026-11-22T18:29:46Z",
+    "run": "hfl-live-2612091923-914f",
+    "date": "2026-12-09T19:23:48Z",
     "target": "Grafana OSS 13.3.1",
-    "lastPass": "2026-11-22T18:29:46Z"
+    "lastPass": "2026-12-09T19:23:48Z"
   },
   "Playlist.playlist.grafana.hfl.dev": {
     "result": "pass",
@@ -394,10 +394,23 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611221829-81ea",
-    "date": "2026-11-22T18:29:44Z",
+    "run": "hfl-live-2612091923-914f",
+    "date": "2026-12-09T19:23:47Z",
     "target": "Grafana OSS 13.3.1",
-    "lastPass": "2026-11-22T18:29:44Z"
+    "lastPass": "2026-12-09T19:23:47Z"
+  },
+  "ServiceAccountRotatingToken.service.grafana.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612091923-914f",
+    "date": "2026-12-09T19:23:56Z",
+    "target": "Grafana OSS 13.3.1",
+    "lastPass": "2026-12-09T19:23:56Z"
   },
   "SsoSettings.sso.grafana.hfl.dev": {
     "result": "pass",
@@ -408,10 +421,10 @@
       "drift",
       "delete"
     ],
-    "run": "hfl-live-2611221829-81ea",
-    "date": "2026-11-22T18:29:45Z",
+    "run": "hfl-live-2612091923-914f",
+    "date": "2026-12-09T19:23:48Z",
     "target": "Grafana OSS 13.3.1",
-    "lastPass": "2026-11-22T18:29:45Z"
+    "lastPass": "2026-12-09T19:23:48Z"
   },
   "Team.team.grafana.hfl.dev": {
     "result": "pass",
@@ -423,10 +436,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611221829-81ea",
-    "date": "2026-11-22T18:29:44Z",
+    "run": "hfl-live-2612091923-914f",
+    "date": "2026-12-09T19:23:47Z",
     "target": "Grafana OSS 13.3.1",
-    "lastPass": "2026-11-22T18:29:44Z"
+    "lastPass": "2026-12-09T19:23:47Z"
   },
   "User.user.grafana.hfl.dev": {
     "result": "pass",
@@ -438,9 +451,9 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2611221829-81ea",
-    "date": "2026-11-22T18:29:45Z",
+    "run": "hfl-live-2612091923-914f",
+    "date": "2026-12-09T19:23:48Z",
     "target": "Grafana OSS 13.3.1",
-    "lastPass": "2026-11-22T18:29:45Z"
+    "lastPass": "2026-12-09T19:23:48Z"
   }
 }

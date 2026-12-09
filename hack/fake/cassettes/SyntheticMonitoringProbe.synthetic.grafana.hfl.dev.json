@@ -12,21 +12,21 @@
       "body": "{\"latitude\":1,\"longitude\":1,\"name\":\"example-name\",\"region\":\"example-region\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"buildstamp\":\"example-buildstamp\",\"commit\":\"example-commit\",\"created\":1,\"deprecated\":true,\"latitude\":1,\"longitude\":1,\"modified\":1,\"name\":\"example-name\",\"online\":true,\"onlineChange\":1,\"probe\":{\"id\":270000062},\"public\":true,\"region\":\"example-region\",\"tenantId\":1,\"version\":\"example-version\"}\n"
+      "response": "{\"buildstamp\":\"example-buildstamp\",\"commit\":\"example-commit\",\"created\":1,\"deprecated\":true,\"id\":1,\"latitude\":1,\"longitude\":1,\"modified\":1,\"name\":\"example-name\",\"online\":true,\"onlineChange\":1,\"probe\":{\"id\":270000062},\"public\":true,\"region\":\"example-region\",\"tenantId\":1,\"version\":\"example-version\"}\n"
     },
     {
       "method": "GET",
       "path": "/api/v1/probe/270000062",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"buildstamp\":\"example-buildstamp\",\"commit\":\"example-commit\",\"created\":1,\"deprecated\":true,\"latitude\":1,\"longitude\":1,\"modified\":1,\"name\":\"example-name\",\"online\":true,\"onlineChange\":1,\"probe\":{\"id\":270000062},\"public\":true,\"region\":\"example-region\",\"tenantId\":1,\"version\":\"example-version\"}\n"
+      "response": "{\"buildstamp\":\"example-buildstamp\",\"commit\":\"example-commit\",\"created\":1,\"deprecated\":true,\"id\":1,\"latitude\":1,\"longitude\":1,\"modified\":1,\"name\":\"example-name\",\"online\":true,\"onlineChange\":1,\"probe\":{\"id\":270000062},\"public\":true,\"region\":\"example-region\",\"tenantId\":1,\"version\":\"example-version\"}\n"
     },
     {
       "method": "GET",
       "path": "/api/v1/probe/270000062",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"buildstamp\":\"example-buildstamp\",\"commit\":\"example-commit\",\"created\":1,\"deprecated\":true,\"latitude\":1,\"longitude\":1,\"modified\":1,\"name\":\"example-name\",\"online\":true,\"onlineChange\":1,\"probe\":{\"id\":270000062},\"public\":true,\"region\":\"example-region\",\"tenantId\":1,\"version\":\"example-version\"}\n"
+      "response": "{\"buildstamp\":\"example-buildstamp\",\"commit\":\"example-commit\",\"created\":1,\"deprecated\":true,\"id\":1,\"latitude\":1,\"longitude\":1,\"modified\":1,\"name\":\"example-name\",\"online\":true,\"onlineChange\":1,\"probe\":{\"id\":270000062},\"public\":true,\"region\":\"example-region\",\"tenantId\":1,\"version\":\"example-version\"}\n"
     },
     {
       "method": "POST",
