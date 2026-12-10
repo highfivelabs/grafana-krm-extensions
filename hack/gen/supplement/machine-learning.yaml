@@ -128,8 +128,8 @@ components:
         customLabels: {type: object, additionalProperties: true}
         queryParams: {type: object, additionalProperties: true}
         interval: {type: integer}
-        trainingWindow: {type: integer, in seconds.}
-        trainingFrequency: {type: integer, in seconds.}
+        trainingWindow: {type: integer}
+        trainingFrequency: {type: integer}
         algorithm: {type: string}
         hyperParams: {type: object, additionalProperties: true}
         holidays: {type: array, items: {type: string}}
@@ -181,7 +181,7 @@ components:
           required: [name]
           properties:
             name: {type: string, enum: [mad, dbscan]}
-            sensitivity: {type: number, between 0 and 1.}
+            sensitivity: {type: number}
             config:
               type: object
               properties:
@@ -196,7 +196,7 @@ components:
       required: [title]
       properties:
         id: {type: string, readOnly: true}
-        title: {type: string, at most 190 characters.}
+        title: {type: string}
         anomalyCondition: {type: string, enum: [high, low, any]}
         for: {type: string}
         threshold: {type: string}

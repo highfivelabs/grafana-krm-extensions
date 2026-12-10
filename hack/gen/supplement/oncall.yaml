@@ -388,13 +388,13 @@ components:
       type: object
       required: [type]
       properties:
-        position: {type: integer, from 0.}
+        position: {type: integer}
         type:
           type: string
           enum: [wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, repeat_escalation, notify_team_members, declare_incident]
         duration: {type: integer}
         persons_to_notify: {type: array, items: {type: string}}
-        persons_to_notify_next_each_time: {type: array, items: {type: string}, the next on each escalation.}
+        persons_to_notify_next_each_time: {type: array, items: {type: string}}
         team_to_notify: {type: string}
         notify_on_call_from_schedule: {type: string}
         action_to_trigger: {type: string}
@@ -505,7 +505,7 @@ components:
       type: object
       properties:
         escalation_chain_id: {type: string}
-        position: {type: integer, from 0.}
+        position: {type: integer}
         routing_regex: {type: string}
         routing_type: {type: string, enum: [regex, jinja2]}
         slack: {$ref: '#/components/schemas/SlackRoute'}
@@ -566,7 +566,7 @@ components:
         team_id: {type: string}
         level: {type: integer}
         start: {type: string}
-        duration: {type: integer, in seconds.}
+        duration: {type: integer}
         until: {type: string, nullable: true}
         frequency: {type: string, nullable: true, enum: [hourly, daily, weekly, monthly]}
         users: {type: array, nullable: true, items: {type: string}}
@@ -595,13 +595,13 @@ components:
         url: {type: string}
         trigger_type: {type: string, enum: [escalation, alert group created, acknowledge, resolve, silence, unsilence, unresolve, unacknowledge, status change, personal notification]}
         http_method: {type: string, enum: [GET, POST, PUT, DELETE, OPTIONS]}
-        data: {type: string, nullable: true, a Jinja2 template.}
+        data: {type: string, nullable: true}
         username: {type: string, nullable: true}
         password: {type: string, nullable: true}
         authorization_header: {type: string, nullable: true}
         trigger_template: {type: string, nullable: true}
-        headers: {type: string, nullable: true, a JSON object as a string.}
-        forward_all: {type: boolean, ignoring data.}
+        headers: {type: string, nullable: true}
+        forward_all: {type: boolean}
         integration_filter: {type: array, nullable: true, items: {type: string}}
         schedule_filter: {type: array, nullable: true, items: {type: string}}
         is_webhook_enabled: {type: boolean}
@@ -614,7 +614,7 @@ components:
     PersonalNotificationRuleWrite:
       type: object
       properties:
-        position: {type: integer, from 0.}
+        position: {type: integer}
         duration: {type: integer}
         type: {type: string, enum: [wait, notify_by_slack, notify_by_sms, notify_by_phone_call, notify_by_telegram, notify_by_email, notify_by_mobile_app, notify_by_mobile_app_critical, notify_by_msteams]}
         manual_order: {type: boolean}
@@ -625,7 +625,7 @@ components:
         required: [user_id, type]
         properties:
           user_id: {type: string}
-          important: {type: boolean, used for important escalation steps.}
+          important: {type: boolean}
     PersonalNotificationRule:
       allOf:
       - {$ref: '#/components/schemas/PersonalNotificationRuleCreate'}

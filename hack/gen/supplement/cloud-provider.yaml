@@ -155,7 +155,7 @@ components:
               enhancedMetrics:
                 type: array
                 items: {type: object, required: [name], properties: {name: {type: string}}}
-              scrapeIntervalSeconds: {type: integer, in seconds.}
+              scrapeIntervalSeconds: {type: integer}
               resourceDiscoveryTagFilters: {type: array, items: {$ref: '#/components/schemas/TagFilter'}}
               tagsToAddToMetrics: {type: array, items: {type: string}}
         customNamespaces:
@@ -166,12 +166,12 @@ components:
             properties:
               name: {type: string}
               metrics: {type: array, items: {$ref: '#/components/schemas/CloudWatchMetric'}}
-              scrapeIntervalSeconds: {type: integer, in seconds.}
+              scrapeIntervalSeconds: {type: integer}
         staticLabels: {type: object, additionalProperties: {type: string}}
         roleARN: {type: string, readOnly: true}
         regions: {type: array, items: {type: string}, readOnly: true}
         regionsSubsetOverrideUsed: {type: boolean, readOnly: true}
-        disabledReason: {type: string, readOnly: true, when it is.}
+        disabledReason: {type: string, readOnly: true}
         provenance: {type: string, readOnly: true}
     AWSCloudWatchScrapeJobResponse:
       type: object
@@ -192,13 +192,13 @@ components:
             required: [name]
             properties:
               name: {type: string}
-              scrapeIntervalSeconds: {type: integer, in seconds.}
+              scrapeIntervalSeconds: {type: integer}
               resourceDiscoveryTagFilters: {type: array, items: {$ref: '#/components/schemas/TagFilter'}}
         staticLabels: {type: object, additionalProperties: {type: string}}
         roleARN: {type: string, readOnly: true}
         regions: {type: array, items: {type: string}, readOnly: true}
         regionsSubsetOverrideUsed: {type: boolean, readOnly: true}
-        disabledReason: {type: string, readOnly: true, when it is.}
+        disabledReason: {type: string, readOnly: true}
         provenance: {type: string, readOnly: true}
     AWSResourceMetadataScrapeJobResponse:
       type: object

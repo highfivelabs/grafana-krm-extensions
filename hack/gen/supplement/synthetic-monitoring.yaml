@@ -66,7 +66,7 @@ paths:
                 type: object
                 properties:
                   probe: {$ref: '#/components/schemas/Probe'}
-                  token: {type: string, readOnly: true, answered only here.}
+                  token: {type: string, readOnly: true}
   /api/v1/probe/update:
     post:
       operationId: updateProbe
@@ -145,13 +145,13 @@ components:
       type: object
       required: [job, target, probes, settings]
       properties:
-        id: {type: integer, readOnly: true, assigned by the API.}
+        id: {type: integer, readOnly: true}
         tenantId: {type: integer, readOnly: true}
         job: {type: string}
-        target: {type: string, URL to request, or address to connect to, by check type.}
-        frequency: {type: integer, in milliseconds.}
+        target: {type: string}
+        frequency: {type: integer}
         offset: {type: integer}
-        timeout: {type: integer, in milliseconds.}
+        timeout: {type: integer}
         enabled: {type: boolean}
         labels: {type: array, items: {$ref: '#/components/schemas/Label'}}
         settings:
@@ -175,12 +175,12 @@ components:
       type: object
       required: [name, latitude, longitude, region]
       properties:
-        id: {type: integer, readOnly: true, assigned by the API.}
+        id: {type: integer, readOnly: true}
         tenantId: {type: integer, readOnly: true}
         name: {type: string}
         latitude: {type: number}
         longitude: {type: number}
-        region: {type: string, such as AMER, EMEA or APAC.}
+        region: {type: string}
         labels: {type: array, items: {$ref: '#/components/schemas/Label'}}
         public: {type: boolean, readOnly: true}
         capabilities:
