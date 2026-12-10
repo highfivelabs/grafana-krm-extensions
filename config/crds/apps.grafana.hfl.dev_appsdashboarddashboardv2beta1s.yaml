@@ -77,7 +77,6 @@ spec:
                 required:
                 - name
               spec:
-                description: Spec is the spec of the Dashboard
                 type: object
                 properties:
                   annotations:
@@ -100,10 +99,8 @@ spec:
                               type: object
                               properties:
                                 exclude:
-                                  description: Should the specified panels be included or excluded
                                   type: boolean
                                 ids:
-                                  description: Panel IDs that should be included or excluded
                                   type: array
                                   items:
                                     x-kubernetes-preserve-unknown-fields: true
@@ -116,16 +113,13 @@ spec:
                               type: string
                               default: ""
                             legacyOptions:
-                              description: Catch-all field for datasource-specific properties. Should not be available in as code tooling.
                               type: object
                               additionalProperties:
                                 type: object
                                 x-kubernetes-preserve-unknown-fields: true
                             mappings:
-                              description: Mappings define how to convert data frame fields to annotation event fields.
                               type: object
                               additionalProperties:
-                                description: Annotation event field mapping. Defines how to map a data frame field to an annotation event field.
                                 type: object
                                 properties:
                                   regex:
@@ -138,13 +132,11 @@ spec:
                               type: string
                               default: ""
                             placement:
-                              description: Placement can be used to display the annotation query somewhere else on the dashboard other than the default location.
                               type: string
                             query:
                               type: object
                               properties:
                                 datasource:
-                                  description: New type for datasource reference Not creating a new type until we figure out how to handle DS refs for group by, adhoc, and every place that uses DataSourceRef in TS.
                                   type: object
                                   properties:
                                     name:
@@ -169,19 +161,15 @@ spec:
                               required:
                               - spec
                   cursorSync:
-                    description: Configuration of dashboard cursor sync behavior. "Off" for no shared crosshair or tooltip (default). "Crosshair" for shared crosshair. "Tooltip" for shared crosshair AND shared tooltip.
                     type: string
                     default: ""
                   description:
-                    description: Description of dashboard.
                     type: string
                   editable:
-                    description: Whether a dashboard is editable or not.
                     type: boolean
                   elements:
                     type: object
                     additionalProperties:
-                      description: Supported dashboard elements |* more element types in the future
                       type: object
                       properties:
                         LibraryPanelKind:
@@ -194,7 +182,6 @@ spec:
                               type: object
                               properties:
                                 id:
-                                  description: Panel ID for the library panel in the dashboard
                                   type: number
                                   default: 0
                                 libraryPanel:
@@ -205,7 +192,6 @@ spec:
                                     uid:
                                       x-kubernetes-preserve-unknown-fields: true
                                 title:
-                                  description: Title for the library panel in the dashboard
                                   type: string
                                   default: ""
                         PanelKind:
@@ -225,7 +211,6 @@ spec:
                                     spec:
                                       x-kubernetes-preserve-unknown-fields: true
                                 description:
-                                  description: Shown in a info icon tooltip next to panel title
                                   type: string
                                 id:
                                   type: number
@@ -235,7 +220,6 @@ spec:
                                   items:
                                     x-kubernetes-preserve-unknown-fields: true
                                 subtitle:
-                                  description: Shown in a sub header below the title.
                                   type: string
                                 title:
                                   type: string
@@ -353,80 +337,61 @@ spec:
                             required:
                             - tabs
                   links:
-                    description: Links with references to other dashboards or external websites.
                     type: array
                     items:
-                      description: Links with references to other dashboards or external resources
                       type: object
                       properties:
                         asDropdown:
-                          description: If true, all dashboards links will be displayed in a dropdown. If false, all dashboards links will be displayed side by side. Only valid if the type is dashboards
                           type: boolean
                           default: false
                         icon:
-                          description: Icon name to be displayed with the link
                           type: string
                           default: ""
                         includeVars:
-                          description: If true, includes current template variables values in the link as query params
                           type: boolean
                           default: false
                         keepTime:
-                          description: If true, includes current time range in the link as query params
                           type: boolean
                           default: false
                         origin:
-                          description: The source that registered the link (if any)
                           type: object
                           properties:
                             group:
-                              description: The plugin type-id
                               type: string
                               default: ""
                             type:
                               type: string
                               default: ""
                         placement:
-                          description: Placement can be used to display the link somewhere else on the dashboard other than above the visualisations.
                           type: string
                         tags:
-                          description: List of tags to limit the linked dashboards. If empty, all dashboards will be displayed. Only valid if the type is dashboards
                           type: array
                           items:
                             type: string
                         targetBlank:
-                          description: If true, the link will be opened in a new tab
                           type: boolean
                           default: false
                         title:
-                          description: Title to display with the link
                           type: string
                           default: ""
                         tooltip:
-                          description: Tooltip to display when the user hovers their mouse over it
                           type: string
                           default: ""
                         type:
-                          description: "Link type. Accepted values are dashboards (to refer to another dashboard) and link (to refer to an external resource) FIXME: The type is generated as `type: DashboardLinkType | dashboardLinkType.Link;` but it should be `type: DashboardLinkType`"
                           type: string
                           default: ""
                         url:
-                          description: Link URL. Only required/valid if the type is link
                           type: string
                       required:
                       - tags
                   liveNow:
-                    description: When set to true, the dashboard will redraw panels at an interval matching the pixel width. This will keep data "moving left" regardless of the query refresh rate. This setting helps avoid dashboards presenting stale live data.
                     type: boolean
                   preload:
-                    description: When set to true, the dashboard will load all panels in the dashboard when it's loaded.
                     type: boolean
                     default: false
                   revision:
-                    description: Plugins only. The version of the dashboard installed together with the plugin. This is used to determine if the dashboard should be updated when the plugin is updated.
                     type: integer
                   tags:
-                    description: Tags associated with dashboard.
                     type: array
                     items:
                       type: string
@@ -434,31 +399,24 @@ spec:
                     type: object
                     properties:
                       autoRefresh:
-                        description: "Refresh rate of dashboard. Represented via interval string, e.g. \"5s\", \"1m\", \"1h\", \"1d\". v1: refresh"
                         type: string
                         default: ""
                       autoRefreshIntervals:
-                        description: "Interval options available in the refresh picker dropdown. v1: timepicker.refresh_intervals"
                         type: array
                         items:
                           type: string
                       fiscalYearStartMonth:
-                        description: The month that the fiscal year starts on. 0 = January, 11 = December
                         type: integer
                         default: 0
                       from:
-                        description: Start time range for dashboard. Accepted values are relative time strings like "now-6h" or absolute time strings like "2020-07-10T08:00:00.000Z".
                         type: string
                         default: ""
                       hideTimepicker:
-                        description: "Whether timepicker is visible or not. v1: timepicker.hidden"
                         type: boolean
                         default: false
                       nowDelay:
-                        description: "Override the now time by entering a time delay. Use this option to accommodate known delays in data aggregation to avoid null values. v1: timepicker.nowDelay"
                         type: string
                       quickRanges:
-                        description: "Selectable options available in the time picker dropdown. Has no effect on provisioned dashboard. v1: timepicker.quick_ranges , not exposed in the UI"
                         type: array
                         items:
                           type: object
@@ -473,29 +431,23 @@ spec:
                               type: string
                               default: ""
                       timezone:
-                        description: Timezone of dashboard. Accepted values are IANA TZDB zone ID or "browser" or "utc".
                         type: string
                       to:
-                        description: End time range for dashboard. Accepted values are relative time strings like "now-6h" or absolute time strings like "2020-07-10T08:00:00.000Z".
                         type: string
                         default: ""
                       weekStart:
-                        description: Day when the week starts. Expressed by the name of the day in lowercase, e.g. "monday".
                         type: string
                     required:
                     - autoRefreshIntervals
                   title:
-                    description: Title of dashboard.
                     type: string
                     default: ""
                   variables:
-                    description: Configured template variables.
                     type: array
                     items:
                       type: object
                       properties:
                         AdhocVariableKind:
-                          description: Adhoc variable kind
                           type: object
                           properties:
                             datasource:
@@ -530,7 +482,6 @@ spec:
                                 description:
                                   type: string
                                 enableGroupBy:
-                                  description: Whether the group-by operator is enabled in the ad hoc filter combobox.
                                   type: boolean
                                 filters:
                                   type: array
@@ -545,7 +496,6 @@ spec:
                                   type: string
                                   default: ""
                                 origin:
-                                  description: Source information for controls (e.g. variables or links)
                                   type: object
                                   properties:
                                     group:
@@ -560,7 +510,6 @@ spec:
                               - defaultKeys
                               - filters
                         ConstantVariableKind:
-                          description: Constant variable kind
                           type: object
                           properties:
                             kind:
@@ -594,7 +543,6 @@ spec:
                                   type: string
                                   default: ""
                                 origin:
-                                  description: Source information for controls (e.g. variables or links)
                                   type: object
                                   properties:
                                     group:
@@ -608,7 +556,6 @@ spec:
                                   type: boolean
                                   default: false
                         CustomVariableKind:
-                          description: Custom variable kind
                           type: object
                           properties:
                             kind:
@@ -657,7 +604,6 @@ spec:
                                   items:
                                     x-kubernetes-preserve-unknown-fields: true
                                 origin:
-                                  description: Source information for controls (e.g. variables or links)
                                   type: object
                                   properties:
                                     group:
@@ -675,7 +621,6 @@ spec:
                               required:
                               - options
                         DatasourceVariableKind:
-                          description: Datasource variable kind
                           type: object
                           properties:
                             kind:
@@ -724,7 +669,6 @@ spec:
                                   items:
                                     x-kubernetes-preserve-unknown-fields: true
                                 origin:
-                                  description: Source information for controls (e.g. variables or links)
                                   type: object
                                   properties:
                                     group:
@@ -746,7 +690,6 @@ spec:
                               required:
                               - options
                         GroupByVariableKind:
-                          description: Group variable kind
                           type: object
                           properties:
                             datasource:
@@ -782,7 +725,6 @@ spec:
                                   - text
                                   - value
                                 defaultValue:
-                                  description: Variable option specification
                                   type: object
                                   properties:
                                     properties:
@@ -814,7 +756,6 @@ spec:
                                   items:
                                     x-kubernetes-preserve-unknown-fields: true
                                 origin:
-                                  description: Source information for controls (e.g. variables or links)
                                   type: object
                                   properties:
                                     group:
@@ -827,7 +768,6 @@ spec:
                               required:
                               - options
                         IntervalVariableKind:
-                          description: Interval variable kind
                           type: object
                           properties:
                             kind:
@@ -874,7 +814,6 @@ spec:
                                   items:
                                     x-kubernetes-preserve-unknown-fields: true
                                 origin:
-                                  description: Source information for controls (e.g. variables or links)
                                   type: object
                                   properties:
                                     group:
@@ -893,7 +832,6 @@ spec:
                               required:
                               - options
                         QueryVariableKind:
-                          description: Query variable kind
                           type: object
                           properties:
                             kind:
@@ -944,7 +882,6 @@ spec:
                                   items:
                                     x-kubernetes-preserve-unknown-fields: true
                                 origin:
-                                  description: Source information for controls (e.g. variables or links)
                                   type: object
                                   properties:
                                     group:
@@ -1021,7 +958,6 @@ spec:
                                   type: string
                                   default: ""
                                 origin:
-                                  description: Source information for controls (e.g. variables or links)
                                   type: object
                                   properties:
                                     group:
@@ -1032,7 +968,6 @@ spec:
                                   type: boolean
                                   default: false
                         TextVariableKind:
-                          description: Text variable kind
                           type: object
                           properties:
                             kind:
@@ -1066,7 +1001,6 @@ spec:
                                   type: string
                                   default: ""
                                 origin:
-                                  description: Source information for controls (e.g. variables or links)
                                   type: object
                                   properties:
                                     group:

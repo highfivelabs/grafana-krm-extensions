@@ -2,7 +2,7 @@ terraform: [grafana_fleet_management_collector]
 kind: FleetManagementCollector
 shape: upsert
 params:
-  id: {type: string, inBody: true, description: The collector's ID, as it registers itself.}
+  id: {type: string, inBody: true, as it registers itself.}
 fields:
   remoteAttributes:
     type: object

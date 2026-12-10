@@ -55,7 +55,6 @@ spec:
               team:
                 type: string
               url:
-                description: The URL called.
                 type: string
               trigger_type:
                 type: string
@@ -79,7 +78,6 @@ spec:
                 - DELETE
                 - OPTIONS
               data:
-                description: The request body
                 nullable: true
                 type: string
               username:
@@ -95,7 +93,6 @@ spec:
                 nullable: true
                 type: string
               headers:
-                description: Request headers
                 nullable: true
                 type: string
               forward_all:

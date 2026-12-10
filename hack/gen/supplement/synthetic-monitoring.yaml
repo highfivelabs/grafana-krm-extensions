@@ -145,10 +145,10 @@ components:
       type: object
       required: [job, target, probes, settings]
       properties:
-        id: {type: integer, readOnly: true, description: The check's ID, assigned by the API.}
+        id: {type: integer, readOnly: true, assigned by the API.}
         tenantId: {type: integer, readOnly: true}
         job: {type: string}
-        target: {type: string, description: Hostname to ping, URL to request, or address to connect to, by check type.}
+        target: {type: string, URL to request, or address to connect to, by check type.}
         frequency: {type: integer, in milliseconds.}
         offset: {type: integer}
         timeout: {type: integer, in milliseconds.}
@@ -175,7 +175,7 @@ components:
       type: object
       required: [name, latitude, longitude, region]
       properties:
-        id: {type: integer, readOnly: true, description: The probe's ID, assigned by the API.}
+        id: {type: integer, readOnly: true, assigned by the API.}
         tenantId: {type: integer, readOnly: true}
         name: {type: string}
         latitude: {type: number}

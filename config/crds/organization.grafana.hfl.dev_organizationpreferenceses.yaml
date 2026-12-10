@@ -49,9 +49,6 @@ spec:
             type: object
             properties:
               homeDashboardId:
-                description: 'The numerical :id of a favorited dashboard
-
-                  Deprecated: Use HomeDashboardUID instead'
                 type: integer
               homeDashboardUID:
                 type: string
@@ -75,7 +72,6 @@ spec:
                 - light
                 - dark
               timezone:
-                description: Any IANA timezone string (e.g. America/New_York), 'utc', 'browser', or empty string
                 type: string
               weekStart:
                 type: string

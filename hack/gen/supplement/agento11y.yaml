@@ -131,7 +131,7 @@ components:
       type: object
       required: [evaluator_id, version, kind, config, output_keys]
       properties:
-        evaluator_id: {type: string, description: The evaluator's ID, chosen by the caller.}
+        evaluator_id: {type: string, chosen by the caller.}
         version: {type: string}
         kind: {type: string}
         description: {type: string}
@@ -164,7 +164,7 @@ components:
       - type: object
         required: [rule_id, evaluator_ids]
         properties:
-          rule_id: {type: string, description: The rule's ID, chosen by the caller.}
+          rule_id: {type: string, chosen by the caller.}
     Rule:
       allOf:
       - {$ref: '#/components/schemas/RuleWrite'}

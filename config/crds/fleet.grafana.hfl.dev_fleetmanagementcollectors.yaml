@@ -50,7 +50,6 @@ spec:
             properties:
               id:
                 type: string
-                description: The collector's ID
               remoteAttributes:
                 type: object
                 additionalProperties:

@@ -80,83 +80,63 @@ spec:
                 type: object
                 properties:
                   bitbucket:
-                    description: Bitbucket connection configuration Only applicable when provider is "bitbucketOAuth"
                     type: object
                     properties:
                       workspace:
-                        description: The workspace the OAuth consumer belongs to
                         type: string
                         default: ""
                   description:
-                    description: The connection description
                     type: string
                   gitOAuth:
-                    description: Generic git OAuth app connection configuration Only applicable when provider is "gitOAuth"
                     type: object
                     properties:
                       authURL:
-                        description: The provider's OAuth authorization endpoint (e.g. `https://gitlab.example.com/oauth/authorize`).
                         type: string
                         default: ""
                       scopes:
-                        description: The OAuth scopes to request, granting git read and write access.
                         type: array
                         items:
                           type: string
                       tokenURL:
-                        description: The provider's OAuth token endpoint (e.g. `https://gitlab.example.com/oauth/token`).
                         type: string
                         default: ""
                   github:
-                    description: GitHub connection configuration Only applicable when provider is "github"
                     type: object
                     properties:
                       appID:
-                        description: GitHub App ID
                         type: string
                         default: ""
                       installationID:
-                        description: GitHub App installation ID
                         type: string
                         default: ""
                   githubEnterprise:
-                    description: GitHub Enterprise Server connection configuration Only applicable when provider is "githubEnterprise"
                     type: object
                     properties:
                       appID:
-                        description: GitHub App ID
                         type: string
                         default: ""
                       installationID:
-                        description: GitHub App installation ID
                         type: string
                         default: ""
                       serverUrl:
-                        description: The GitHub Enterprise Server URL (e.g. `https://ghes.example.com`).
                         type: string
                         default: ""
                   githubEnterpriseOAuth:
-                    description: GitHub Enterprise Server OAuth app connection configuration Only applicable when provider is "githubEnterpriseOAuth"
                     type: object
                     properties:
                       serverUrl:
-                        description: The GitHub Enterprise Server URL (e.g. `https://ghes.example.com`).
                         type: string
                         default: ""
                   oauth:
-                    description: OAuth app configuration shared by all OAuth app providers
                     type: object
                     properties:
                       clientID:
-                        description: The OAuth app client ID
                         type: string
                         default: ""
                   title:
-                    description: The connection display name (shown in the UI)
                     type: string
                     default: ""
                   type:
-                    description: "The connection provider type\n\nPossible enum values:\n - `\"bitbucketOAuth\"`\n - `\"gitOAuth\"`\n - `\"github\"`\n - `\"githubEnterprise\"`\n - `\"githubEnterpriseOAuth\"`\n - `\"githubOAuth\"`\n - `\"gitlabOAuth\"`"
                     type: string
                     enum:
                     - bitbucketOAuth
@@ -167,14 +147,11 @@ spec:
                     - githubOAuth
                     - gitlabOAuth
                   url:
-                    description: The connection URL
                     type: string
                   webhook:
-                    description: Webhook configuration for this connection
                     type: object
                     properties:
                       disabled:
-                        description: Disabled disables webhook integration for this connection. When true, the GitHub App does not require webhooks:write permission and Grafana will not register or receive webhook events. Use this when Grafana is not reachable from the public internet.
                         type: boolean
               connectionRef:
                 type: object

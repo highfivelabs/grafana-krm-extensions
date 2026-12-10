@@ -51,7 +51,6 @@ spec:
               job:
                 type: string
               target:
-                description: Hostname to ping
                 type: string
               frequency:
                 type: integer

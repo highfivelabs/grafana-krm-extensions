@@ -42,7 +42,6 @@ components:
               value: {type: string}
         corsOrigins:
           type: array
-          description: Origins allowed for CORS.
           items:
             type: object
             required: [url]

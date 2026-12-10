@@ -452,12 +452,12 @@ components:
     SlackRoute:
       type: object
       properties:
-        channel_id: {type: string, nullable: true, description: The Slack channel ID.}
+        channel_id: {type: string, nullable: true}
         enabled: {type: boolean}
     ChatRoute:
       type: object
       properties:
-        id: {type: string, nullable: true, description: The channel ID.}
+        id: {type: string, nullable: true}
         enabled: {type: boolean}
     DefaultRoute:
       type: object
@@ -592,15 +592,15 @@ components:
         name: {type: string}
         preset: {type: string}
         team: {type: string}
-        url: {type: string, description: The URL called.}
+        url: {type: string}
         trigger_type: {type: string, enum: [escalation, alert group created, acknowledge, resolve, silence, unsilence, unresolve, unacknowledge, status change, personal notification]}
         http_method: {type: string, enum: [GET, POST, PUT, DELETE, OPTIONS]}
-        data: {type: string, nullable: true, description: The request body, a Jinja2 template.}
+        data: {type: string, nullable: true, a Jinja2 template.}
         username: {type: string, nullable: true}
         password: {type: string, nullable: true}
         authorization_header: {type: string, nullable: true}
         trigger_template: {type: string, nullable: true}
-        headers: {type: string, nullable: true, description: Request headers, a JSON object as a string.}
+        headers: {type: string, nullable: true, a JSON object as a string.}
         forward_all: {type: boolean, ignoring data.}
         integration_filter: {type: array, nullable: true, items: {type: string}}
         schedule_filter: {type: array, nullable: true, items: {type: string}}
@@ -625,7 +625,7 @@ components:
         required: [user_id, type]
         properties:
           user_id: {type: string}
-          important: {type: boolean, description: An important rule, used for important escalation steps.}
+          important: {type: boolean, used for important escalation steps.}
     PersonalNotificationRule:
       allOf:
       - {$ref: '#/components/schemas/PersonalNotificationRuleCreate'}

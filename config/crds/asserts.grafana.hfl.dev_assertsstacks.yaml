@@ -57,7 +57,7 @@ spec:
               grafanaToken:
                 type: string
               enabled:
-                description: true enables the stack (POST /v2/stack/datasets/auto-setup, then POST /v2/stack/enable); false disables it (POST /v2/stack/disable); deleting the object disables it.
+                description: "The state to put it in, by its call (false: POST /v2/stack/disable, true: POST /v2/stack/enable); deleting the object sets false."
                 type: string
                 enum:
                 - "false"

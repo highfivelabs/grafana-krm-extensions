@@ -62,13 +62,10 @@ spec:
                 - basic
                 - bearer
               bearer_token:
-                description: The bearer token
                 type: string
               basic_username:
-                description: The username
                 type: string
               basic_password:
-                description: The password
                 type: string
               url:
                 type: string

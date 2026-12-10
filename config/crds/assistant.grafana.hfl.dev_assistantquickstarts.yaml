@@ -56,7 +56,6 @@ spec:
               title:
                 type: string
               prompt:
-                description: The prompt.
                 type: string
               contextItems:
                 type: array

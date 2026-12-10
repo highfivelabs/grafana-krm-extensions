@@ -69,7 +69,6 @@ spec:
                 type: object
                 properties:
                   url:
-                    description: MCP server URL.
                     type: string
                   builtinId:
                     type: string

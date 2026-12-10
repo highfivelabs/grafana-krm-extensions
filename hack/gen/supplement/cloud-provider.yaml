@@ -164,7 +164,7 @@ components:
             type: object
             required: [name]
             properties:
-              name: {type: string, description: The custom namespace.}
+              name: {type: string}
               metrics: {type: array, items: {$ref: '#/components/schemas/CloudWatchMetric'}}
               scrapeIntervalSeconds: {type: integer, in seconds.}
         staticLabels: {type: object, additionalProperties: {type: string}}
@@ -210,8 +210,8 @@ components:
       properties:
         id: {type: string, readOnly: true}
         name: {type: string}
-        tenant_id: {type: string, description: The Azure tenant ID.}
-        client_id: {type: string, description: The Azure client ID.}
+        tenant_id: {type: string}
+        client_id: {type: string}
         client_secret: {type: string}
         stack_id: {type: string, readOnly: true}
         enabled: {type: boolean}
@@ -222,7 +222,7 @@ components:
             type: object
             required: [subscription_id]
             properties:
-              subscription_id: {type: string, description: The Azure subscription ID.}
+              subscription_id: {type: string}
               resource_type_configurations:
                 type: array
                 items:

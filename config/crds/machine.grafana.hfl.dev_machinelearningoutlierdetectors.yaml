@@ -71,7 +71,6 @@ spec:
                 type: object
                 properties:
                   name:
-                    description: The algorithm.
                     type: string
                     enum:
                     - mad
@@ -82,7 +81,6 @@ spec:
                     type: object
                     properties:
                       epsilon:
-                        description: DBSCAN's epsilon.
                         type: number
                 required:
                 - name

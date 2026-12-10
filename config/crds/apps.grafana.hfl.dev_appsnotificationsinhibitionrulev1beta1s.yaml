@@ -80,14 +80,10 @@ spec:
                 type: object
                 properties:
                   equal:
-                    description: 'equal specifies which labels must have equal values between source and target alerts
-
-                      for the inhibition to take effect'
                     type: array
                     items:
                       type: string
                   source_matchers:
-                    description: source_matchers define the alerts that act as inhibitors (silencing other alerts)
                     type: array
                     items:
                       type: object
@@ -108,7 +104,6 @@ spec:
                       - type
                       - value
                   target_matchers:
-                    description: target_matchers define the alerts that can be inhibited (silenced)
                     type: array
                     items:
                       type: object

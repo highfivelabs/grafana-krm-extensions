@@ -180,12 +180,12 @@ components:
           type: object
           required: [name]
           properties:
-            name: {type: string, enum: [mad, dbscan], description: The algorithm.}
+            name: {type: string, enum: [mad, dbscan]}
             sensitivity: {type: number, between 0 and 1.}
             config:
               type: object
               properties:
-                epsilon: {type: number, description: DBSCAN's epsilon.}
+                epsilon: {type: number}
     OutlierDetectorResponse:
       type: object
       properties:
