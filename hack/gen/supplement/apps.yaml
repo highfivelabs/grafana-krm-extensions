@@ -1469,13 +1469,11 @@ paths:
       required: true
       schema:
         type: string
-      description: The API group, e.g. dashboard.grafana.app.
     - in: path
       name: version
       required: true
       schema:
         type: string
-      description: The API version, e.g. v1beta1.
     - in: path
       name: namespace
       required: true
@@ -1486,7 +1484,6 @@ paths:
       required: true
       schema:
         type: string
-      description: The resource's plural name, e.g. dashboards.
     post:
       operationId: createGenericResource
       requestBody:
@@ -1508,13 +1505,11 @@ paths:
       required: true
       schema:
         type: string
-      description: The API group, e.g. dashboard.grafana.app.
     - in: path
       name: version
       required: true
       schema:
         type: string
-      description: The API version, e.g. v1beta1.
     - in: path
       name: namespace
       required: true
@@ -1525,7 +1520,6 @@ paths:
       required: true
       schema:
         type: string
-      description: The resource's plural name, e.g. dashboards.
     - in: path
       name: name
       required: true
@@ -1649,7 +1643,6 @@ components:
         metadata:
           $ref: '#/components/schemas/ObjectMeta'
         spec:
-          description: Spec is the spec of the Dashboard
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.pkg.apimachinery.apis.common.v0alpha1.Unstructured'
     DashboardDashboardV1Beta1:
@@ -1673,7 +1666,6 @@ components:
         metadata:
           $ref: '#/components/schemas/ObjectMeta'
         spec:
-          description: Spec is the spec of the Dashboard
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.pkg.apimachinery.apis.common.v0alpha1.Unstructured'
         status:
@@ -1699,14 +1691,11 @@ components:
           items:
             $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardAnnotationQueryKind'
         cursorSync:
-          description: Configuration of dashboard cursor sync behavior. "Off" for no shared crosshair or tooltip (default). "Crosshair" for shared crosshair. "Tooltip" for shared crosshair AND shared tooltip.
           type: string
           default: ''
         description:
-          description: Description of dashboard.
           type: string
         editable:
-          description: Whether a dashboard is editable or not.
           type: boolean
         elements:
           type: object
@@ -1715,23 +1704,18 @@ components:
         layout:
           $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardGridLayoutKindOrRowsLayoutKindOrAutoGridLayoutKindOrTabsLayoutKind'
         links:
-          description: Links with references to other dashboards or external websites.
           type: array
           items:
             $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardDashboardLink'
         liveNow:
-          description: When set to true, the dashboard will redraw panels at an interval matching the pixel width. This will keep data "moving left" regardless of the query refresh rate. This setting helps avoid dashboards presenting stale live data.
           type: boolean
         preload:
-          description: When set to true, the dashboard will load all panels in the dashboard when it's loaded.
           type: boolean
           default: false
         revision:
-          description: Plugins only. The version of the dashboard installed together with the plugin. This is used to determine if the dashboard should be updated when the plugin is updated.
           type: integer
           format: int32
         tags:
-          description: Tags associated with dashboard.
           type: array
           items:
             type: string
@@ -1740,11 +1724,9 @@ components:
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardTimeSettingsSpec'
         title:
-          description: Title of dashboard.
           type: string
           default: ''
         variables:
-          description: Configured template variables.
           type: array
           items:
             $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardQueryVariableKindOrTextVariableKindOrConstantVariableKindOrDatasourceVariableKindOrIntervalVariableKindOrCustomVariableKindOrGroupByVariableKindOrAdhocVariableKindOrSwitchVariableKind'
@@ -1770,7 +1752,6 @@ components:
         TextVariableKind:
           $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardTextVariableKind'
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardTextVariableKind:
-      description: Text variable kind
       type: object
       required:
       - kind
@@ -1784,7 +1765,6 @@ components:
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardTextVariableSpec'
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardTextVariableSpec:
-      description: Text variable specification
       type: object
       required:
       - name
@@ -1816,40 +1796,33 @@ components:
           type: boolean
           default: false
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardDatasourceControlSourceRef:
-      description: Source information for controls (e.g. variables or links)
       type: object
       required:
       - type
       - group
       properties:
         group:
-          description: The plugin type-id
           type: string
           default: ''
         type:
           type: string
           default: ''
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardVariableOption:
-      description: Variable option specification
       type: object
       required:
       - text
       - value
       properties:
         properties:
-          description: Additional properties for multi-props variables
           type: object
           additionalProperties:
             type: string
         selected:
-          description: Whether the option is selected or not
           type: boolean
         text:
-          description: Text to be displayed for the option
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardStringOrArrayOfString'
         value:
-          description: Value of the option
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardStringOrArrayOfString'
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardStringOrArrayOfString:
@@ -1909,7 +1882,6 @@ components:
           type: boolean
           default: false
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardQueryVariableKind:
-      description: Query variable kind
       type: object
       required:
       - kind
@@ -1923,7 +1895,6 @@ components:
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardQueryVariableSpec'
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardQueryVariableSpec:
-      description: Query variable specification
       type: object
       required:
       - name
@@ -2007,7 +1978,6 @@ components:
       - spec
       properties:
         datasource:
-          description: New type for datasource reference Not creating a new type until we figure out how to handle DS refs for group by, adhoc, and every place that uses DataSourceRef in TS.
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardV2beta1DataQueryKindDatasource'
         group:
@@ -2033,7 +2003,6 @@ components:
         name:
           type: string
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardIntervalVariableKind:
-      description: Interval variable kind
       type: object
       required:
       - kind
@@ -2047,7 +2016,6 @@ components:
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardIntervalVariableSpec'
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardIntervalVariableSpec:
-      description: Interval variable specification
       type: object
       required:
       - name
@@ -2101,7 +2069,6 @@ components:
           type: boolean
           default: false
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardGroupByVariableKind:
-      description: Group variable kind
       type: object
       required:
       - kind
@@ -2125,7 +2092,6 @@ components:
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardGroupByVariableSpec'
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardGroupByVariableSpec:
-      description: GroupBy variable specification
       type: object
       required:
       - name
@@ -2169,7 +2135,6 @@ components:
         name:
           type: string
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardDatasourceVariableKind:
-      description: Datasource variable kind
       type: object
       required:
       - kind
@@ -2183,7 +2148,6 @@ components:
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardDatasourceVariableSpec'
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardDatasourceVariableSpec:
-      description: Datasource variable specification
       type: object
       required:
       - name
@@ -2242,7 +2206,6 @@ components:
           type: boolean
           default: false
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardCustomVariableKind:
-      description: Custom variable kind
       type: object
       required:
       - kind
@@ -2256,7 +2219,6 @@ components:
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardCustomVariableSpec'
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardCustomVariableSpec:
-      description: Custom variable specification
       type: object
       required:
       - name
@@ -2309,7 +2271,6 @@ components:
         valuesFormat:
           type: string
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardConstantVariableKind:
-      description: Constant variable kind
       type: object
       required:
       - kind
@@ -2323,7 +2284,6 @@ components:
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardConstantVariableSpec'
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardConstantVariableSpec:
-      description: Constant variable specification
       type: object
       required:
       - name
@@ -2355,7 +2315,6 @@ components:
           type: boolean
           default: false
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardAdhocVariableKind:
-      description: Adhoc variable kind
       type: object
       required:
       - kind
@@ -2379,7 +2338,6 @@ components:
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardAdhocVariableSpec'
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardAdhocVariableSpec:
-      description: Adhoc variable specification
       type: object
       required:
       - name
@@ -2404,7 +2362,6 @@ components:
         description:
           type: string
         enableGroupBy:
-          description: Whether the group-by operator is enabled in the ad hoc filter combobox.
           type: boolean
         filters:
           type: array
@@ -2424,7 +2381,6 @@ components:
           type: boolean
           default: false
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardAdHocFilterWithLabels:
-      description: Define the AdHocFilterWithLabels type
       type: object
       required:
       - key
@@ -2458,7 +2414,6 @@ components:
           items:
             type: string
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardMetricFindValue:
-      description: Define the MetricFindValue type
       type: object
       required:
       - text
@@ -2486,7 +2441,6 @@ components:
         name:
           type: string
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardTimeSettingsSpec:
-      description: Time configuration It defines the default time config for the time picker, the refresh picker for the specific dashboard.
       type: object
       required:
       - from
@@ -2497,44 +2451,34 @@ components:
       - fiscalYearStartMonth
       properties:
         autoRefresh:
-          description: 'Refresh rate of dashboard. Represented via interval string, e.g. "5s", "1m", "1h", "1d". v1: refresh'
           type: string
           default: ''
         autoRefreshIntervals:
-          description: 'Interval options available in the refresh picker dropdown. v1: timepicker.refresh_intervals'
           type: array
           items:
             type: string
         fiscalYearStartMonth:
-          description: The month that the fiscal year starts on. 0 = January, 11 = December
           type: integer
           format: int64
           default: 0
         from:
-          description: Start time range for dashboard. Accepted values are relative time strings like "now-6h" or absolute time strings like "2020-07-10T08:00:00.000Z".
           type: string
           default: ''
         hideTimepicker:
-          description: 'Whether timepicker is visible or not. v1: timepicker.hidden'
           type: boolean
           default: false
         nowDelay:
-          description: 'Override the now time by entering a time delay. Use this option to accommodate known delays in data aggregation to avoid null values. v1: timepicker.nowDelay'
           type: string
         quickRanges:
-          description: 'Selectable options available in the time picker dropdown. Has no effect on provisioned dashboard. v1: timepicker.quick_ranges , not exposed in the UI'
           type: array
           items:
             $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardTimeRangeOption'
         timezone:
-          description: Timezone of dashboard. Accepted values are IANA TZDB zone ID or "browser" or "utc".
           type: string
         to:
-          description: End time range for dashboard. Accepted values are relative time strings like "now-6h" or absolute time strings like "2020-07-10T08:00:00.000Z".
           type: string
           default: ''
         weekStart:
-          description: Day when the week starts. Expressed by the name of the day in lowercase, e.g. "monday".
           type: string
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardTimeRangeOption:
       type: object
@@ -2553,7 +2497,6 @@ components:
           type: string
           default: ''
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardDashboardLink:
-      description: Links with references to other dashboards or external resources
       type: object
       required:
       - title
@@ -2567,51 +2510,39 @@ components:
       - keepTime
       properties:
         asDropdown:
-          description: If true, all dashboards links will be displayed in a dropdown. If false, all dashboards links will be displayed side by side. Only valid if the type is dashboards
           type: boolean
           default: false
         icon:
-          description: Icon name to be displayed with the link
           type: string
           default: ''
         includeVars:
-          description: If true, includes current template variables values in the link as query params
           type: boolean
           default: false
         keepTime:
-          description: If true, includes current time range in the link as query params
           type: boolean
           default: false
         origin:
-          description: The source that registered the link (if any)
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardDatasourceControlSourceRef'
         placement:
-          description: Placement can be used to display the link somewhere else on the dashboard other than above the visualisations.
           type: string
         tags:
-          description: List of tags to limit the linked dashboards. If empty, all dashboards will be displayed. Only valid if the type is dashboards
           type: array
           items:
             type: string
         targetBlank:
-          description: If true, the link will be opened in a new tab
           type: boolean
           default: false
         title:
-          description: Title to display with the link
           type: string
           default: ''
         tooltip:
-          description: Tooltip to display when the user hovers their mouse over it
           type: string
           default: ''
         type:
-          description: 'Link type. Accepted values are dashboards (to refer to another dashboard) and link (to refer to an external resource) FIXME: The type is generated as `type: DashboardLinkType | dashboardLinkType.Link;` but it should be `type: DashboardLinkType`'
           type: string
           default: ''
         url:
-          description: Link URL. Only required/valid if the type is link
           type: string
     ? com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardGridLayoutKindOrRowsLayoutKindOrAutoGridLayoutKindOrTabsLayoutKind
     : type: object
@@ -2838,12 +2769,10 @@ components:
           type: string
           default: ''
         legacyOptions:
-          description: Catch-all field for datasource-specific properties. Should not be available in as code tooling.
           type: object
           additionalProperties:
             type: object
         mappings:
-          description: Mappings define how to convert data frame fields to annotation event fields.
           type: object
           additionalProperties:
             $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardAnnotationEventFieldMapping'
@@ -2851,24 +2780,19 @@ components:
           type: string
           default: ''
         placement:
-          description: Placement can be used to display the annotation query somewhere else on the dashboard other than the default location.
           type: string
         query:
           default: {}
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardDataQueryKind'
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardAnnotationEventFieldMapping:
-      description: Annotation event field mapping. Defines how to map a data frame field to an annotation event field.
       type: object
       properties:
         regex:
-          description: Regular expression to apply to the field value
           type: string
         source:
-          description: Source type for the field value
           type: string
         value:
-          description: Constant value to use when source is "text"
           type: string
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardAnnotationPanelFilter:
       type: object
@@ -2876,10 +2800,8 @@ components:
       - ids
       properties:
         exclude:
-          description: Should the specified panels be included or excluded
           type: boolean
         ids:
-          description: Panel IDs that should be included or excluded
           type: array
           items:
             type: number
@@ -3014,7 +2936,6 @@ components:
       - element
       properties:
         element:
-          description: reference to a PanelKind from dashboard.spec.elements Expressed as JSON Schema reference
           default: {}
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardElementReference'
@@ -3145,7 +3066,6 @@ components:
           type: string
           default: ''
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardPanelKindOrLibraryPanelKind:
-      description: Supported dashboard elements |* more element types in the future
       type: object
       properties:
         LibraryPanelKind:
@@ -3179,7 +3099,6 @@ components:
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardQueryGroupKind'
         description:
-          description: Shown in a info icon tooltip next to panel title
           type: string
         id:
           type: number
@@ -3190,7 +3109,6 @@ components:
           items:
             $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardDataLink'
         subtitle:
-          description: Shown in a sub header below the title.
           type: string
         title:
           type: string
@@ -3210,7 +3128,6 @@ components:
       - spec
       properties:
         group:
-          description: The group is the plugin ID
           type: string
           default: ''
         kind:
@@ -3224,7 +3141,6 @@ components:
           type: string
           default: ''
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardVizConfigSpec:
-      description: '--- Kinds ---'
       type: object
       required:
       - options
@@ -3239,19 +3155,16 @@ components:
           additionalProperties:
             type: object
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardFieldConfigSource:
-      description: The data model used in Grafana, namely the data frame, is a columnar-oriented table structure that unifies both time series and table query results. Each column within this structure is called a field. A field can represent a single time series or table column. Field options allow you to change how the data is displayed in your visualizations.
       type: object
       required:
       - defaults
       - overrides
       properties:
         defaults:
-          description: Defaults are the options applied to all fields.
           default: {}
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardFieldConfig'
         overrides:
-          description: Overrides are the options applied to specific fields overriding the defaults.
           type: array
           items:
             $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardV2beta1FieldConfigSourceOverrides'
@@ -3262,7 +3175,6 @@ components:
       - properties
       properties:
         __systemRef:
-          description: Describes config override rules created when interacting with Grafana.
           type: string
         matcher:
           default: {}
@@ -3283,102 +3195,74 @@ components:
         value:
           type: object
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardMatcherConfig:
-      description: "Matcher is a predicate configuration. Based on the config a set of field(s) or values is filtered in order to apply override / transformation. It comes with in id ( to resolve implementation from registry) and a configuration that\u2019s specific to a particular matcher type."
       type: object
       required:
       - id
       properties:
         id:
-          description: The matcher id. This is used to find the matcher implementation from registry.
           type: string
           default: ''
         options:
-          description: The matcher options. This is specific to the matcher implementation.
           type: object
         scope:
-          description: If set, limits this matcher to fields of that type. If not set, "series" mode is used.
           type: string
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardFieldConfig:
-      description: The data model used in Grafana, namely the data frame, is a columnar-oriented table structure that unifies both time series and table query results. Each column within this structure is called a field. A field can represent a single time series or table column. Field options allow you to change how the data is displayed in your visualizations.
       type: object
       properties:
         actions:
-          description: Define interactive HTTP requests that can be triggered from data visualizations.
           type: array
           items:
             $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardAction'
         color:
-          description: Panel color configuration
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardFieldColor'
         custom:
-          description: custom is specified by the FieldConfig field in panel plugin schemas.
           type: object
           additionalProperties:
             type: object
         decimals:
-          description: Specify the number of decimals Grafana includes in the rendered value. If you leave this field blank, Grafana automatically truncates the number of decimals based on the value. For example 1.1234 will display as 1.12 and 100.456 will display as 100. To display all decimals, set the unit to `String`.
           type: number
           format: double
         description:
-          description: Human readable field metadata
           type: string
         displayName:
-          description: The display value for this field.  This supports template variables blank is auto
           type: string
         displayNameFromDS:
-          description: This can be used by data sources that return and explicit naming structure for values and labels When this property is configured, this value is used rather than the default naming strategy.
           type: string
         fieldMinMax:
-          description: Calculate min max per field
           type: boolean
         filterable:
-          description: True if data source field supports ad-hoc filters
           type: boolean
         links:
-          description: The behavior when clicking on a result
           type: array
           items:
             type: object
         mappings:
-          description: Convert input values into a display string
           type: array
           items:
             $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardValueMapOrRangeMapOrRegexMapOrSpecialValueMap'
         max:
-          description: The maximum value used in percentage threshold calculations. Leave blank for auto calculation based on all series and fields.
           type: number
           format: double
         min:
-          description: The minimum value used in percentage threshold calculations. Leave blank for auto calculation based on all series and fields.
           type: number
           format: double
         noValue:
-          description: Alternative to empty string
           type: string
         nullValueMode:
-          description: How null values should be handled when calculating field stats "null" - Include null values, "connected" - Ignore nulls, "null as zero" - Treat nulls as zero
           type: string
         path:
-          description: 'An explicit path to the field in the datasource.  When the frame meta includes a path, This will default to `${frame.meta.path}/${field.name}
-
-
-            When defined, this value can be used as an identifier within the datasource scope, and may be used to update the results'
           type: string
         thresholds:
-          description: Map numeric values to states
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardThresholdsConfig'
         unit:
-          description: 'Unit a field should use. The unit you select is applied to all fields except time. You can use the units ID available in Grafana or a custom unit. Available units in Grafana: https://github.com/grafana/grafana/blob/main/packages/grafana-data/src/valueFormats/categories.ts As custom unit, you can use the following formats: `suffix:<suffix>` for custom unit that should go after value. `prefix:<prefix>` for custom unit that should go before value. `time:<format>` For custom date time formats type for example `time:YYYY-MM-DD`. `si:<base scale><unit characters>` for custom SI units. For example: `si: mF`. This one is a bit more advanced as you can specify both a unit and the source data scale. So if your source data is represented as milli (thousands of) something prefix the unit with that SI scale character. `count:<unit>` for a custom count unit. `currency:<unit>` for custom a currency unit.'
           type: string
         varMappings:
-          description: Maps field-config property ids (e.g. `min`, `unit` or `custom.lineWidth`) to a dashboard-variable expression resolved at render time. The property's own value is the fallback when the expression doesn't resolve to a valid value for that property.
           type: object
           additionalProperties:
             type: string
         writeable:
-          description: True if data source can write a value to the path. Auth/authz are supported separately
           type: boolean
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardThresholdsConfig:
       type: object
@@ -3403,11 +3287,9 @@ components:
           type: string
           default: ''
         value:
-          description: Value null means -Infinity
           type: number
           format: double
         valueExpr:
-          description: Optional dashboard-variable expression (e.g. `$myVar`) resolved at render time; `value` is the numeric fallback when the expression cannot be resolved to a single finite number.
           type: string
     ? com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardValueMapOrRangeMapOrRegexMapOrSpecialValueMap
     : type: object
@@ -3421,14 +3303,12 @@ components:
         ValueMap:
           $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardValueMap'
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardValueMap:
-      description: Maps text values to a color or different display text and color. For example, you can configure a value mapping so that all instances of the value 10 appear as Perfection! rather than the number.
       type: object
       required:
       - type
       - options
       properties:
         options:
-          description: 'Map with <value_to_match>: ValueMappingResult. For example: { "10": { text: "Perfection!", color: "green" } }'
           type: object
           additionalProperties:
             $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardValueMappingResult'
@@ -3436,24 +3316,18 @@ components:
           type: string
           default: ''
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardValueMappingResult:
-      description: Result used as replacement with text and color when the value matches
       type: object
       properties:
         color:
-          description: Text to use when the value matches
           type: string
         icon:
-          description: Icon to display when the value matches. Only specific visualizations.
           type: string
         index:
-          description: Position in the mapping array. Only used internally.
           type: integer
           format: int32
         text:
-          description: Text to display when the value matches
           type: string
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardSpecialValueMap:
-      description: Maps special values like Null, NaN (not a number), and boolean values like true and false to a display text and color. See SpecialValueMatch to see the list of special values. For example, you can configure a special value mapping so that null values appear as N/A.
       type: object
       required:
       - type
@@ -3473,23 +3347,19 @@ components:
       - result
       properties:
         match:
-          description: Special value to match against
           type: string
           default: ''
         result:
-          description: Config to apply when the value matches the special value
           default: {}
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardValueMappingResult'
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardRegexMap:
-      description: Maps regular expressions to replacement text and a color. For example, if a value is www.example.com, you can configure a regex value mapping so that Grafana displays www and truncates the domain.
       type: object
       required:
       - type
       - options
       properties:
         options:
-          description: Regular expression to match against and the result to apply when the value matches the regex
           default: {}
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardV2beta1RegexMapOptions'
@@ -3503,23 +3373,19 @@ components:
       - result
       properties:
         pattern:
-          description: Regular expression to match against
           type: string
           default: ''
         result:
-          description: Config to apply when the value matches the regex
           default: {}
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardValueMappingResult'
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardRangeMap:
-      description: Maps numerical ranges to a display text and color. For example, if a value is within a certain range, you can configure a range value mapping to display Low or High rather than the number.
       type: object
       required:
       - type
       - options
       properties:
         options:
-          description: Range to match against and the result to apply when the value is within the range
           default: {}
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardV2beta1RangeMapOptions'
@@ -3534,36 +3400,28 @@ components:
       - result
       properties:
         from:
-          description: Min value of the range. It can be null which means -Infinity
           type: number
           format: double
         result:
-          description: Config to apply when the value is within the range
           default: {}
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardValueMappingResult'
         to:
-          description: Max value of the range. It can be null which means +Infinity
           type: number
           format: double
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardFieldColor:
-      description: Map a field to a color.
       type: object
       required:
       - mode
       properties:
         fixedColor:
-          description: The fixed color value for fixed or shades color modes.
           type: string
         gradientColorTo:
-          description: The end color for the gradient color mode (smallest value). Only used when mode is gradient.
           type: string
         mode:
-          description: The main color scheme mode.
           type: string
           default: ''
         seriesBy:
-          description: Some visualizations need to know how to assign a series color from by value color schemes.
           type: string
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardAction:
       type: object
@@ -3634,7 +3492,6 @@ components:
           type: string
           default: ''
         queryParams:
-          description: These are 2D arrays of strings, each representing a key-value pair We are defining them this way because we can't generate a go struct that that would have exactly two strings in each sub-array
           type: array
           items:
             type: array
@@ -3661,7 +3518,6 @@ components:
           type: string
           default: ''
         queryParams:
-          description: These are 2D arrays of strings, each representing a key-value pair We are defining them this way because we can't generate a go struct that that would have exactly two strings in each sub-array
           type: array
           items:
             type: array
@@ -3723,7 +3579,6 @@ components:
       - spec
       properties:
         kind:
-          description: The kind of a TransformationKind is the transformation ID
           type: string
           default: ''
         spec:
@@ -3731,31 +3586,24 @@ components:
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardDataTransformerConfig'
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardDataTransformerConfig:
-      description: 'Transformations allow to manipulate data returned by a query before the system applies a visualization. Using transformations you can: rename fields, join time series data, perform mathematical operations across queries, use the output of one transformation as the input to another transformation, etc.'
       type: object
       required:
       - id
       - options
       properties:
         disabled:
-          description: Disabled transformations are skipped
           type: boolean
         filter:
-          description: Optional frame matcher. When missing it will be applied to all results
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardMatcherConfig'
         id:
-          description: Unique identifier of transformer
           type: string
           default: ''
         options:
-          description: Options to be passed to the transformer Valid options depend on the transformer id
           type: object
         refId:
-          description: Unique identifier of the instance of the transformer
           type: string
         topic:
-          description: Where to pull DataFrames from as input to transformation
           type: string
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardQueryOptionsSpec:
       type: object
@@ -3831,7 +3679,6 @@ components:
       - libraryPanel
       properties:
         id:
-          description: Panel ID for the library panel in the dashboard
           type: number
           format: double
           default: 0
@@ -3840,22 +3687,18 @@ components:
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardLibraryPanelRef'
         title:
-          description: Title for the library panel in the dashboard
           type: string
           default: ''
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardLibraryPanelRef:
-      description: A library panel is a reusable panel that you can use in any dashboard. When you make a change to a library panel, that change propagates to all instances of where the panel is used. Library panels streamline reuse of panels across multiple dashboards.
       type: object
       required:
       - name
       - uid
       properties:
         name:
-          description: Library panel name
           type: string
           default: ''
         uid:
-          description: Library panel uid
           type: string
           default: ''
     DashboardDashboardV2Beta1Write:
@@ -3879,7 +3722,6 @@ components:
         metadata:
           $ref: '#/components/schemas/ObjectMeta'
         spec:
-          description: Spec is the spec of the Dashboard
           default: {}
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardSpec'
@@ -3904,7 +3746,6 @@ components:
         metadata:
           $ref: '#/components/schemas/ObjectMeta'
         spec:
-          description: Spec is the spec of the Dashboard
           default: {}
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2beta1.DashboardSpec'
@@ -3931,14 +3772,11 @@ components:
           items:
             $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardAnnotationQueryKind'
         cursorSync:
-          description: Configuration of dashboard cursor sync behavior. "Off" for no shared crosshair or tooltip (default). "Crosshair" for shared crosshair. "Tooltip" for shared crosshair AND shared tooltip.
           type: string
           default: ''
         description:
-          description: Description of dashboard.
           type: string
         editable:
-          description: Whether a dashboard is editable or not.
           type: boolean
         elements:
           type: object
@@ -3947,25 +3785,20 @@ components:
         layout:
           $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardGridLayoutKindOrRowsLayoutKindOrAutoGridLayoutKindOrTabsLayoutKind'
         links:
-          description: Links with references to other dashboards or external websites.
           type: array
           items:
             $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardDashboardLink'
         liveNow:
-          description: When set to true, the dashboard will redraw panels at an interval matching the pixel width. This will keep data "moving left" regardless of the query refresh rate. This setting helps avoid dashboards presenting stale live data.
           type: boolean
         preferences:
           $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardPreferences'
         preload:
-          description: When set to true, the dashboard will load all panels in the dashboard when it's loaded.
           type: boolean
           default: false
         revision:
-          description: Plugins only. The version of the dashboard installed together with the plugin. This is used to determine if the dashboard should be updated when the plugin is updated.
           type: integer
           format: int32
         tags:
-          description: Tags associated with dashboard.
           type: array
           items:
             type: string
@@ -3974,11 +3807,9 @@ components:
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardTimeSettingsSpec'
         title:
-          description: Title of dashboard.
           type: string
           default: ''
         variables:
-          description: Configured template variables.
           type: array
           items:
             $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardQueryVariableKindOrTextVariableKindOrConstantVariableKindOrDatasourceVariableKindOrIntervalVariableKindOrCustomVariableKindOrGroupByVariableKindOrAdhocVariableKindOrSwitchVariableKind'
@@ -4004,7 +3835,6 @@ components:
         TextVariableKind:
           $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardTextVariableKind'
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardTextVariableKind:
-      description: Text variable kind
       type: object
       required:
       - kind
@@ -4018,7 +3848,6 @@ components:
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardTextVariableSpec'
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardTextVariableSpec:
-      description: Text variable specification
       type: object
       required:
       - name
@@ -4050,40 +3879,33 @@ components:
           type: boolean
           default: false
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardDatasourceControlSourceRef:
-      description: Source information for controls (e.g. variables or links)
       type: object
       required:
       - type
       - group
       properties:
         group:
-          description: The plugin type-id
           type: string
           default: ''
         type:
           type: string
           default: ''
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardVariableOption:
-      description: Variable option specification
       type: object
       required:
       - text
       - value
       properties:
         properties:
-          description: Additional properties for multi-props variables
           type: object
           additionalProperties:
             type: string
         selected:
-          description: Whether the option is selected or not
           type: boolean
         text:
-          description: Text to be displayed for the option
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardStringOrArrayOfString'
         value:
-          description: Value of the option
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardStringOrArrayOfString'
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardStringOrArrayOfString:
@@ -4143,7 +3965,6 @@ components:
           type: boolean
           default: false
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardQueryVariableKind:
-      description: Query variable kind
       type: object
       required:
       - kind
@@ -4157,7 +3978,6 @@ components:
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardQueryVariableSpec'
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardQueryVariableSpec:
-      description: Query variable specification
       type: object
       required:
       - name
@@ -4241,7 +4061,6 @@ components:
       - spec
       properties:
         datasource:
-          description: New type for datasource reference Not creating a new type until we figure out how to handle DS refs for group by, adhoc, and every place that uses DataSourceRef in TS.
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardV2DataQueryKindDatasource'
         group:
@@ -4267,7 +4086,6 @@ components:
         name:
           type: string
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardIntervalVariableKind:
-      description: Interval variable kind
       type: object
       required:
       - kind
@@ -4281,7 +4099,6 @@ components:
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardIntervalVariableSpec'
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardIntervalVariableSpec:
-      description: Interval variable specification
       type: object
       required:
       - name
@@ -4335,7 +4152,6 @@ components:
           type: boolean
           default: false
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardGroupByVariableKind:
-      description: Group variable kind
       type: object
       required:
       - kind
@@ -4359,7 +4175,6 @@ components:
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardGroupByVariableSpec'
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardGroupByVariableSpec:
-      description: GroupBy variable specification
       type: object
       required:
       - name
@@ -4403,7 +4218,6 @@ components:
         name:
           type: string
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardDatasourceVariableKind:
-      description: Datasource variable kind
       type: object
       required:
       - kind
@@ -4417,7 +4231,6 @@ components:
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardDatasourceVariableSpec'
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardDatasourceVariableSpec:
-      description: Datasource variable specification
       type: object
       required:
       - name
@@ -4476,7 +4289,6 @@ components:
           type: boolean
           default: false
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardCustomVariableKind:
-      description: Custom variable kind
       type: object
       required:
       - kind
@@ -4490,7 +4302,6 @@ components:
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardCustomVariableSpec'
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardCustomVariableSpec:
-      description: Custom variable specification
       type: object
       required:
       - name
@@ -4543,7 +4354,6 @@ components:
         valuesFormat:
           type: string
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardConstantVariableKind:
-      description: Constant variable kind
       type: object
       required:
       - kind
@@ -4557,7 +4367,6 @@ components:
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardConstantVariableSpec'
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardConstantVariableSpec:
-      description: Constant variable specification
       type: object
       required:
       - name
@@ -4589,7 +4398,6 @@ components:
           type: boolean
           default: false
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardAdhocVariableKind:
-      description: Adhoc variable kind
       type: object
       required:
       - kind
@@ -4613,7 +4421,6 @@ components:
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardAdhocVariableSpec'
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardAdhocVariableSpec:
-      description: Adhoc variable specification
       type: object
       required:
       - name
@@ -4638,7 +4445,6 @@ components:
         description:
           type: string
         enableGroupBy:
-          description: Whether the group-by operator is enabled in the ad hoc filter combobox.
           type: boolean
         filters:
           type: array
@@ -4658,7 +4464,6 @@ components:
           type: boolean
           default: false
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardAdHocFilterWithLabels:
-      description: Define the AdHocFilterWithLabels type
       type: object
       required:
       - key
@@ -4692,7 +4497,6 @@ components:
           items:
             type: string
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardMetricFindValue:
-      description: Define the MetricFindValue type
       type: object
       required:
       - text
@@ -4720,7 +4524,6 @@ components:
         name:
           type: string
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardTimeSettingsSpec:
-      description: Time configuration It defines the default time config for the time picker, the refresh picker for the specific dashboard.
       type: object
       required:
       - from
@@ -4731,44 +4534,34 @@ components:
       - fiscalYearStartMonth
       properties:
         autoRefresh:
-          description: 'Refresh rate of dashboard. Represented via interval string, e.g. "5s", "1m", "1h", "1d". v1: refresh'
           type: string
           default: ''
         autoRefreshIntervals:
-          description: 'Interval options available in the refresh picker dropdown. v1: timepicker.refresh_intervals'
           type: array
           items:
             type: string
         fiscalYearStartMonth:
-          description: The month that the fiscal year starts on. 0 = January, 11 = December
           type: integer
           format: int64
           default: 0
         from:
-          description: Start time range for dashboard. Accepted values are relative time strings like "now-6h" or absolute time strings like "2020-07-10T08:00:00.000Z".
           type: string
           default: ''
         hideTimepicker:
-          description: 'Whether timepicker is visible or not. v1: timepicker.hidden'
           type: boolean
           default: false
         nowDelay:
-          description: 'Override the now time by entering a time delay. Use this option to accommodate known delays in data aggregation to avoid null values. v1: timepicker.nowDelay'
           type: string
         quickRanges:
-          description: 'Selectable options available in the time picker dropdown. Has no effect on provisioned dashboard. v1: timepicker.quick_ranges , not exposed in the UI'
           type: array
           items:
             $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardTimeRangeOption'
         timezone:
-          description: Timezone of dashboard. Accepted values are IANA TZDB zone ID or "browser" or "utc".
           type: string
         to:
-          description: End time range for dashboard. Accepted values are relative time strings like "now-6h" or absolute time strings like "2020-07-10T08:00:00.000Z".
           type: string
           default: ''
         weekStart:
-          description: Day when the week starts. Expressed by the name of the day in lowercase, e.g. "monday".
           type: string
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardTimeRangeOption:
       type: object
@@ -4787,11 +4580,9 @@ components:
           type: string
           default: ''
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardPreferences:
-      description: Dashboard specific preferences (applied per dashboard = all users using the dashboard)
       type: object
       properties:
         layout:
-          description: default layout template to be used when new containers are created
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardAutoGridLayoutKindOrGridLayoutKind'
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardAutoGridLayoutKindOrGridLayoutKind:
@@ -4846,7 +4637,6 @@ components:
       - element
       properties:
         element:
-          description: reference to a PanelKind from dashboard.spec.elements Expressed as JSON Schema reference
           default: {}
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardElementReference'
@@ -5103,7 +4893,6 @@ components:
           type: boolean
           default: false
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardDashboardLink:
-      description: Links with references to other dashboards or external resources
       type: object
       required:
       - title
@@ -5117,51 +4906,39 @@ components:
       - keepTime
       properties:
         asDropdown:
-          description: If true, all dashboards links will be displayed in a dropdown. If false, all dashboards links will be displayed side by side. Only valid if the type is dashboards
           type: boolean
           default: false
         icon:
-          description: Icon name to be displayed with the link
           type: string
           default: ''
         includeVars:
-          description: If true, includes current template variables values in the link as query params
           type: boolean
           default: false
         keepTime:
-          description: If true, includes current time range in the link as query params
           type: boolean
           default: false
         origin:
-          description: The source that registered the link (if any)
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardDatasourceControlSourceRef'
         placement:
-          description: Placement can be used to display the link somewhere else on the dashboard other than above the visualisations.
           type: string
         tags:
-          description: List of tags to limit the linked dashboards. If empty, all dashboards will be displayed. Only valid if the type is dashboards
           type: array
           items:
             type: string
         targetBlank:
-          description: If true, the link will be opened in a new tab
           type: boolean
           default: false
         title:
-          description: Title to display with the link
           type: string
           default: ''
         tooltip:
-          description: Tooltip to display when the user hovers their mouse over it
           type: string
           default: ''
         type:
-          description: 'Link type. Accepted values are dashboards (to refer to another dashboard) and link (to refer to an external resource) FIXME: The type is generated as `type: DashboardLinkType | dashboardLinkType.Link;` but it should be `type: DashboardLinkType`'
           type: string
           default: ''
         url:
-          description: Link URL. Only required/valid if the type is link
           type: string
     ? com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardGridLayoutKindOrRowsLayoutKindOrAutoGridLayoutKindOrTabsLayoutKind
     : type: object
@@ -5278,12 +5055,10 @@ components:
           type: string
           default: ''
         legacyOptions:
-          description: Catch-all field for datasource-specific properties. Should not be available in as code tooling.
           type: object
           additionalProperties:
             type: object
         mappings:
-          description: Mappings define how to convert data frame fields to annotation event fields.
           type: object
           additionalProperties:
             $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardAnnotationEventFieldMapping'
@@ -5291,24 +5066,19 @@ components:
           type: string
           default: ''
         placement:
-          description: Placement can be used to display the annotation query somewhere else on the dashboard other than the default location.
           type: string
         query:
           default: {}
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardDataQueryKind'
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardAnnotationEventFieldMapping:
-      description: Annotation event field mapping. Defines how to map a data frame field to an annotation event field.
       type: object
       properties:
         regex:
-          description: Regular expression to apply to the field value
           type: string
         source:
-          description: Source type for the field value
           type: string
         value:
-          description: Constant value to use when source is "text"
           type: string
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardAnnotationPanelFilter:
       type: object
@@ -5316,10 +5086,8 @@ components:
       - ids
       properties:
         exclude:
-          description: Should the specified panels be included or excluded
           type: boolean
         ids:
-          description: Panel IDs that should be included or excluded
           type: array
           items:
             type: number
@@ -5410,7 +5178,6 @@ components:
         TabsLayoutKind:
           $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardTabsLayoutKind'
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardPanelKindOrLibraryPanelKind:
-      description: Supported dashboard elements |* more element types in the future
       type: object
       properties:
         LibraryPanelKind:
@@ -5444,7 +5211,6 @@ components:
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardQueryGroupKind'
         description:
-          description: Shown in a info icon tooltip next to panel title
           type: string
         id:
           type: number
@@ -5455,7 +5221,6 @@ components:
           items:
             $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardDataLink'
         subtitle:
-          description: Shown in a sub header below the title.
           type: string
         title:
           type: string
@@ -5475,7 +5240,6 @@ components:
       - spec
       properties:
         group:
-          description: The group is the plugin ID
           type: string
           default: ''
         kind:
@@ -5489,7 +5253,6 @@ components:
           type: string
           default: ''
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardVizConfigSpec:
-      description: '--- Kinds ---'
       type: object
       required:
       - options
@@ -5504,19 +5267,16 @@ components:
           additionalProperties:
             type: object
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardFieldConfigSource:
-      description: The data model used in Grafana, namely the data frame, is a columnar-oriented table structure that unifies both time series and table query results. Each column within this structure is called a field. A field can represent a single time series or table column. Field options allow you to change how the data is displayed in your visualizations.
       type: object
       required:
       - defaults
       - overrides
       properties:
         defaults:
-          description: Defaults are the options applied to all fields.
           default: {}
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardFieldConfig'
         overrides:
-          description: Overrides are the options applied to specific fields overriding the defaults.
           type: array
           items:
             $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardV2FieldConfigSourceOverrides'
@@ -5527,7 +5287,6 @@ components:
       - properties
       properties:
         __systemRef:
-          description: Describes config override rules created when interacting with Grafana.
           type: string
         matcher:
           default: {}
@@ -5548,102 +5307,74 @@ components:
         value:
           type: object
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardMatcherConfig:
-      description: "Matcher is a predicate configuration. Based on the config a set of field(s) or values is filtered in order to apply override / transformation. It comes with in id ( to resolve implementation from registry) and a configuration that\u2019s specific to a particular matcher type."
       type: object
       required:
       - id
       properties:
         id:
-          description: The matcher id. This is used to find the matcher implementation from registry.
           type: string
           default: ''
         options:
-          description: The matcher options. This is specific to the matcher implementation.
           type: object
         scope:
-          description: If set, limits this matcher to fields of that type. If not set, "series" mode is used.
           type: string
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardFieldConfig:
-      description: The data model used in Grafana, namely the data frame, is a columnar-oriented table structure that unifies both time series and table query results. Each column within this structure is called a field. A field can represent a single time series or table column. Field options allow you to change how the data is displayed in your visualizations.
       type: object
       properties:
         actions:
-          description: Define interactive HTTP requests that can be triggered from data visualizations.
           type: array
           items:
             $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardAction'
         color:
-          description: Panel color configuration
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardFieldColor'
         custom:
-          description: custom is specified by the FieldConfig field in panel plugin schemas.
           type: object
           additionalProperties:
             type: object
         decimals:
-          description: Specify the number of decimals Grafana includes in the rendered value. If you leave this field blank, Grafana automatically truncates the number of decimals based on the value. For example 1.1234 will display as 1.12 and 100.456 will display as 100. To display all decimals, set the unit to `String`.
           type: number
           format: double
         description:
-          description: Human readable field metadata
           type: string
         displayName:
-          description: The display value for this field.  This supports template variables blank is auto
           type: string
         displayNameFromDS:
-          description: This can be used by data sources that return and explicit naming structure for values and labels When this property is configured, this value is used rather than the default naming strategy.
           type: string
         fieldMinMax:
-          description: Calculate min max per field
           type: boolean
         filterable:
-          description: True if data source field supports ad-hoc filters
           type: boolean
         links:
-          description: The behavior when clicking on a result
           type: array
           items:
             type: object
         mappings:
-          description: Convert input values into a display string
           type: array
           items:
             $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardValueMapOrRangeMapOrRegexMapOrSpecialValueMap'
         max:
-          description: The maximum value used in percentage threshold calculations. Leave blank for auto calculation based on all series and fields.
           type: number
           format: double
         min:
-          description: The minimum value used in percentage threshold calculations. Leave blank for auto calculation based on all series and fields.
           type: number
           format: double
         noValue:
-          description: Alternative to empty string
           type: string
         nullValueMode:
-          description: How null values should be handled when calculating field stats "null" - Include null values, "connected" - Ignore nulls, "null as zero" - Treat nulls as zero
           type: string
         path:
-          description: 'An explicit path to the field in the datasource.  When the frame meta includes a path, This will default to `${frame.meta.path}/${field.name}
-
-
-            When defined, this value can be used as an identifier within the datasource scope, and may be used to update the results'
           type: string
         thresholds:
-          description: Map numeric values to states
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardThresholdsConfig'
         unit:
-          description: 'Unit a field should use. The unit you select is applied to all fields except time. You can use the units ID available in Grafana or a custom unit. Available units in Grafana: https://github.com/grafana/grafana/blob/main/packages/grafana-data/src/valueFormats/categories.ts As custom unit, you can use the following formats: `suffix:<suffix>` for custom unit that should go after value. `prefix:<prefix>` for custom unit that should go before value. `time:<format>` For custom date time formats type for example `time:YYYY-MM-DD`. `si:<base scale><unit characters>` for custom SI units. For example: `si: mF`. This one is a bit more advanced as you can specify both a unit and the source data scale. So if your source data is represented as milli (thousands of) something prefix the unit with that SI scale character. `count:<unit>` for a custom count unit. `currency:<unit>` for custom a currency unit.'
           type: string
         varMappings:
-          description: Maps field-config property ids (e.g. `min`, `unit` or `custom.lineWidth`) to a dashboard-variable expression resolved at render time. The property's own value is the fallback when the expression doesn't resolve to a valid value for that property.
           type: object
           additionalProperties:
             type: string
         writeable:
-          description: True if data source can write a value to the path. Auth/authz are supported separately
           type: boolean
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardThresholdsConfig:
       type: object
@@ -5668,11 +5399,9 @@ components:
           type: string
           default: ''
         value:
-          description: Value null means -Infinity
           type: number
           format: double
         valueExpr:
-          description: Optional dashboard-variable expression (e.g. `$myVar`) resolved at render time; `value` is the numeric fallback when the expression cannot be resolved to a single finite number.
           type: string
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardValueMapOrRangeMapOrRegexMapOrSpecialValueMap:
       type: object
@@ -5686,14 +5415,12 @@ components:
         ValueMap:
           $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardValueMap'
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardValueMap:
-      description: Maps text values to a color or different display text and color. For example, you can configure a value mapping so that all instances of the value 10 appear as Perfection! rather than the number.
       type: object
       required:
       - type
       - options
       properties:
         options:
-          description: 'Map with <value_to_match>: ValueMappingResult. For example: { "10": { text: "Perfection!", color: "green" } }'
           type: object
           additionalProperties:
             $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardValueMappingResult'
@@ -5701,24 +5428,18 @@ components:
           type: string
           default: ''
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardValueMappingResult:
-      description: Result used as replacement with text and color when the value matches
       type: object
       properties:
         color:
-          description: Text to use when the value matches
           type: string
         icon:
-          description: Icon to display when the value matches. Only specific visualizations.
           type: string
         index:
-          description: Position in the mapping array. Only used internally.
           type: integer
           format: int32
         text:
-          description: Text to display when the value matches
           type: string
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardSpecialValueMap:
-      description: Maps special values like Null, NaN (not a number), and boolean values like true and false to a display text and color. See SpecialValueMatch to see the list of special values. For example, you can configure a special value mapping so that null values appear as N/A.
       type: object
       required:
       - type
@@ -5738,23 +5459,19 @@ components:
       - result
       properties:
         match:
-          description: Special value to match against
           type: string
           default: ''
         result:
-          description: Config to apply when the value matches the special value
           default: {}
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardValueMappingResult'
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardRegexMap:
-      description: Maps regular expressions to replacement text and a color. For example, if a value is www.example.com, you can configure a regex value mapping so that Grafana displays www and truncates the domain.
       type: object
       required:
       - type
       - options
       properties:
         options:
-          description: Regular expression to match against and the result to apply when the value matches the regex
           default: {}
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardV2RegexMapOptions'
@@ -5768,23 +5485,19 @@ components:
       - result
       properties:
         pattern:
-          description: Regular expression to match against
           type: string
           default: ''
         result:
-          description: Config to apply when the value matches the regex
           default: {}
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardValueMappingResult'
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardRangeMap:
-      description: Maps numerical ranges to a display text and color. For example, if a value is within a certain range, you can configure a range value mapping to display Low or High rather than the number.
       type: object
       required:
       - type
       - options
       properties:
         options:
-          description: Range to match against and the result to apply when the value is within the range
           default: {}
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardV2RangeMapOptions'
@@ -5799,36 +5512,28 @@ components:
       - result
       properties:
         from:
-          description: Min value of the range. It can be null which means -Infinity
           type: number
           format: double
         result:
-          description: Config to apply when the value is within the range
           default: {}
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardValueMappingResult'
         to:
-          description: Max value of the range. It can be null which means +Infinity
           type: number
           format: double
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardFieldColor:
-      description: Map a field to a color.
       type: object
       required:
       - mode
       properties:
         fixedColor:
-          description: The fixed color value for fixed or shades color modes.
           type: string
         gradientColorTo:
-          description: The end color for the gradient color mode (smallest value). Only used when mode is gradient.
           type: string
         mode:
-          description: The main color scheme mode.
           type: string
           default: ''
         seriesBy:
-          description: Some visualizations need to know how to assign a series color from by value color schemes.
           type: string
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardAction:
       type: object
@@ -5899,7 +5604,6 @@ components:
           type: string
           default: ''
         queryParams:
-          description: These are 2D arrays of strings, each representing a key-value pair We are defining them this way because we can't generate a go struct that that would have exactly two strings in each sub-array
           type: array
           items:
             type: array
@@ -5926,7 +5630,6 @@ components:
           type: string
           default: ''
         queryParams:
-          description: These are 2D arrays of strings, each representing a key-value pair We are defining them this way because we can't generate a go struct that that would have exactly two strings in each sub-array
           type: array
           items:
             type: array
@@ -5989,7 +5692,6 @@ components:
       - spec
       properties:
         group:
-          description: The group is the transformation ID
           type: string
           default: ''
         kind:
@@ -6000,26 +5702,20 @@ components:
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardTransformationSpec'
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardTransformationSpec:
-      description: 'Transformations allow to manipulate data returned by a query before the system applies a visualization. Using transformations you can: rename fields, join time series data, perform mathematical operations across queries, use the output of one transformation as the input to another transformation, etc.'
       type: object
       required:
       - options
       properties:
         disabled:
-          description: Disabled transformations are skipped
           type: boolean
         filter:
-          description: Optional frame matcher. When missing it will be applied to all results
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardMatcherConfig'
         options:
-          description: Options to be passed to the transformer Valid options depend on the transformer id
           type: object
         refId:
-          description: Unique identifier of the instance of the transformer
           type: string
         topic:
-          description: Where to pull DataFrames from as input to transformation
           type: string
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardQueryOptionsSpec:
       type: object
@@ -6095,7 +5791,6 @@ components:
       - libraryPanel
       properties:
         id:
-          description: Panel ID for the library panel in the dashboard
           type: number
           format: double
           default: 0
@@ -6104,22 +5799,18 @@ components:
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardLibraryPanelRef'
         title:
-          description: Title for the library panel in the dashboard
           type: string
           default: ''
     com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardLibraryPanelRef:
-      description: A library panel is a reusable panel that you can use in any dashboard. When you make a change to a library panel, that change propagates to all instances of where the panel is used. Library panels streamline reuse of panels across multiple dashboards.
       type: object
       required:
       - name
       - uid
       properties:
         name:
-          description: Library panel name
           type: string
           default: ''
         uid:
-          description: Library panel uid
           type: string
           default: ''
     DashboardDashboardV2Write:
@@ -6143,7 +5834,6 @@ components:
         metadata:
           $ref: '#/components/schemas/ObjectMeta'
         spec:
-          description: Spec is the spec of the Dashboard
           default: {}
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardSpec'
@@ -6168,7 +5858,6 @@ components:
         metadata:
           $ref: '#/components/schemas/ObjectMeta'
         spec:
-          description: Spec is the spec of the Dashboard
           default: {}
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.dashboard.pkg.apis.dashboard.v2.DashboardSpec'
@@ -6195,26 +5884,20 @@ components:
     com.github.grafana.grafana.apps.playlist.pkg.apis.playlist.v0alpha1.PlaylistItem:
       $ref: '#/components/schemas/com.github.grafana.grafana.apps.playlist.pkg.apis.playlist.v0alpha1.PlaylistPlaylistItem'
     com.github.grafana.grafana.apps.playlist.pkg.apis.playlist.v0alpha1.PlaylistPlaylistItem:
-      description: Shared item definition for all versions
       type: object
       required:
       - type
       - value
       properties:
         interval:
-          description: 'Optional per-item display interval (e.g. "30s", "2m"). When unset, the
-
-            playlist''s global spec.interval is used.'
           type: string
         type:
-          description: type of the item.
           type: string
           enum:
           - dashboard_by_tag
           - dashboard_by_uid
           - dashboard_by_id
         value:
-          description: "Value depends on type and describes the playlist item.\n - dashboard_by_id: The value is an internal numerical identifier set by Grafana. This\n is not portable as the numerical identifier is non-deterministic between different instances.\n Will be replaced by dashboard_by_uid in the future. (deprecated)\n - dashboard_by_tag: The value is a tag which is set on any number of dashboards. All\n dashboards behind the tag will be added to the playlist.\n - dashboard_by_uid: The value is the dashboard UID"
           type: string
       additionalProperties: false
     PlaylistPlaylistV0Alpha1Write:
@@ -6284,26 +5967,20 @@ components:
     com.github.grafana.grafana.apps.playlist.pkg.apis.playlist.v1.PlaylistItem:
       $ref: '#/components/schemas/com.github.grafana.grafana.apps.playlist.pkg.apis.playlist.v1.PlaylistPlaylistItem'
     com.github.grafana.grafana.apps.playlist.pkg.apis.playlist.v1.PlaylistPlaylistItem:
-      description: Shared item definition for all versions
       type: object
       required:
       - type
       - value
       properties:
         interval:
-          description: 'Optional per-item display interval (e.g. "30s", "2m"). When unset, the
-
-            playlist''s global spec.interval is used.'
           type: string
         type:
-          description: type of the item.
           type: string
           enum:
           - dashboard_by_tag
           - dashboard_by_uid
           - dashboard_by_id
         value:
-          description: "Value depends on type and describes the playlist item.\n - dashboard_by_id: The value is an internal numerical identifier set by Grafana. This\n is not portable as the numerical identifier is non-deterministic between different instances.\n Will be replaced by dashboard_by_uid in the future. (deprecated)\n - dashboard_by_tag: The value is a tag which is set on any number of dashboards. All\n dashboards behind the tag will be added to the playlist.\n - dashboard_by_uid: The value is the dashboard UID"
           type: string
       additionalProperties: false
     PlaylistPlaylistV1Write:
@@ -6590,19 +6267,14 @@ components:
       type: object
       properties:
         equal:
-          description: 'equal specifies which labels must have equal values between source and target alerts
-
-            for the inhibition to take effect'
           type: array
           items:
             type: string
         source_matchers:
-          description: source_matchers define the alerts that act as inhibitors (silencing other alerts)
           type: array
           items:
             $ref: '#/components/schemas/com.github.grafana.grafana.apps.alerting.notifications.pkg.apis.alertingnotifications.v1beta1.InhibitionRuleMatcher'
         target_matchers:
-          description: target_matchers define the alerts that can be inhibited (silenced)
           type: array
           items:
             $ref: '#/components/schemas/com.github.grafana.grafana.apps.alerting.notifications.pkg.apis.alertingnotifications.v1beta1.InhibitionRuleMatcher'
@@ -6821,18 +6493,10 @@ components:
           type: object
           additionalProperties: {}
         queryType:
-          description: The type of query if this is a query expression
           type: string
         relativeTimeRange:
           $ref: '#/components/schemas/com.github.grafana.grafana.apps.alerting.rules.pkg.apis.alerting.v0alpha1.AlertRuleRelativeTimeRange'
         source:
-          description: 'Used to mark the expression to be used as the final source for the rule evaluation
-
-            Only one expression in a rule can be marked as the source
-
-            For AlertRules, this is the expression that will be evaluated against the alerting condition
-
-            For RecordingRules, this is the expression that will be recorded'
           type: boolean
       additionalProperties: false
     com.github.grafana.grafana.apps.alerting.rules.pkg.apis.alerting.v0alpha1.AlertRuleRelativeTimeRange:
@@ -7054,18 +6718,10 @@ components:
           type: object
           additionalProperties: {}
         queryType:
-          description: The type of query if this is a query expression
           type: string
         relativeTimeRange:
           $ref: '#/components/schemas/com.github.grafana.grafana.apps.alerting.rules.pkg.apis.alerting.v1beta1.AlertRuleRelativeTimeRange'
         source:
-          description: 'Used to mark the expression to be used as the final source for the rule evaluation
-
-            Only one expression in a rule can be marked as the source
-
-            For AlertRules, this is the expression that will be evaluated against the alerting condition
-
-            For RecordingRules, this is the expression that will be recorded'
           type: boolean
       additionalProperties: false
     com.github.grafana.grafana.apps.alerting.rules.pkg.apis.alerting.v1beta1.AlertRuleRelativeTimeRange:
@@ -7202,18 +6858,10 @@ components:
           type: object
           additionalProperties: {}
         queryType:
-          description: The type of query if this is a query expression
           type: string
         relativeTimeRange:
           $ref: '#/components/schemas/com.github.grafana.grafana.apps.alerting.rules.pkg.apis.alerting.v0alpha1.RecordingRuleRelativeTimeRange'
         source:
-          description: 'Used to mark the expression to be used as the final source for the rule evaluation
-
-            Only one expression in a rule can be marked as the source
-
-            For AlertRules, this is the expression that will be evaluated against the alerting condition
-
-            For RecordingRules, this is the expression that will be recorded'
           type: boolean
       additionalProperties: false
     com.github.grafana.grafana.apps.alerting.rules.pkg.apis.alerting.v0alpha1.RecordingRuleRelativeTimeRange:
@@ -7340,18 +6988,10 @@ components:
           type: object
           additionalProperties: {}
         queryType:
-          description: The type of query if this is a query expression
           type: string
         relativeTimeRange:
           $ref: '#/components/schemas/com.github.grafana.grafana.apps.alerting.rules.pkg.apis.alerting.v1beta1.RecordingRuleRelativeTimeRange'
         source:
-          description: 'Used to mark the expression to be used as the final source for the rule evaluation
-
-            Only one expression in a rule can be marked as the source
-
-            For AlertRules, this is the expression that will be evaluated against the alerting condition
-
-            For RecordingRules, this is the expression that will be recorded'
           type: boolean
       additionalProperties: false
     com.github.grafana.grafana.apps.alerting.rules.pkg.apis.alerting.v1beta1.RecordingRuleRelativeTimeRange:
@@ -7603,59 +7243,45 @@ components:
       - type
       properties:
         bitbucket:
-          description: The repository on Bitbucket. Mutually exclusive with local | github | git.
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.provisioning.pkg.apis.provisioning.v0alpha1.BitbucketRepositoryConfig'
         branch:
-          description: Branch naming options. Only meaningful when Workflows includes "branch".
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.provisioning.pkg.apis.provisioning.v0alpha1.BranchOptions'
         commit:
-          description: Commit message options. Currently only contains the template used by single-resource UI operations; future siblings (bulk, sync) can live here.
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.provisioning.pkg.apis.provisioning.v0alpha1.CommitOptions'
         connection:
-          description: The connection the repository references. This means the Repository is interacting with git via a Connection.
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.provisioning.pkg.apis.provisioning.v0alpha1.ConnectionInfo'
         description:
-          description: Repository description
           type: string
         git:
-          description: The repository on Git. Mutually exclusive with local | github | git.
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.provisioning.pkg.apis.provisioning.v0alpha1.GitRepositoryConfig'
         github:
-          description: The repository on GitHub. Mutually exclusive with local | github | git.
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.provisioning.pkg.apis.provisioning.v0alpha1.GitHubRepositoryConfig'
         githubEnterprise:
-          description: The repository on a self-managed GitHub Enterprise Server (GHES). Mutually exclusive with local | github | git.
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.provisioning.pkg.apis.provisioning.v0alpha1.GitHubEnterpriseRepositoryConfig'
         gitlab:
-          description: The repository on GitLab. Mutually exclusive with local | github | git.
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.provisioning.pkg.apis.provisioning.v0alpha1.GitLabRepositoryConfig'
         local:
-          description: The repository on the local file system. Mutually exclusive with local | github.
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.provisioning.pkg.apis.provisioning.v0alpha1.LocalRepositoryConfig'
         pullRequest:
-          description: Pull request options. Only meaningful when Workflows includes "branch".
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.provisioning.pkg.apis.provisioning.v0alpha1.PullRequestOptions'
         sync:
-          description: Sync settings -- how values are pulled from the repository into grafana
           default: {}
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.provisioning.pkg.apis.provisioning.v0alpha1.SyncOptions'
         title:
-          description: The repository display name (shown in the UI)
           type: string
           default: ''
         type:
-          description: "The repository type.  When selected oneOf the values below should be non-nil\n\nPossible enum values:\n - `\"bitbucket\"`\n - `\"git\"`\n - `\"github\"`\n - `\"githubEnterprise\"`\n - `\"gitlab\"`\n - `\"local\"`"
           type: string
           default: ''
           enum:
@@ -7666,11 +7292,9 @@ components:
           - gitlab
           - local
         webhook:
-          description: Webhook settings for the repository. When specified, the base URL overrides the auto-detected Grafana public URL used to register webhooks with the external Git provider.
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.provisioning.pkg.apis.provisioning.v0alpha1.WebhookConfig'
         workflows:
-          description: UI driven Workflow that allow changes to the contends of the repository. The order is relevant for defining the precedence of the workflows. When empty, the repository does not support any edits (eg, readonly)
           type: array
           items:
             type: string
@@ -7681,10 +7305,8 @@ components:
       type: object
       properties:
         baseUrl:
-          description: Base URL of the Grafana instance used to construct the webhook endpoint registered with the external Git provider. Only the base URL should be provided (e.g. `https://grafana.example.com`); the API path, namespace, and resource name are appended automatically. Trailing slashes are stripped. Must be a valid HTTP or HTTPS URL.
           type: string
         disabled:
-          description: Disabled turns off webhook integration for this repository. When true, Grafana will not register or receive webhook events from the Git provider and will poll the repository on an interval instead. Use this when Grafana is not reachable from the public internet.
           type: boolean
     com.github.grafana.grafana.apps.provisioning.pkg.apis.provisioning.v0alpha1.SyncOptions:
       type: object
@@ -7693,15 +7315,12 @@ components:
       - target
       properties:
         enabled:
-          description: Enabled must be saved as true before any sync job will run
           type: boolean
           default: false
         intervalSeconds:
-          description: The interval between sync runs. The system defines a default value for this field, which will overwrite the user-defined one in case the latter is zero or lower than the system-defined one.
           type: integer
           format: int64
         target:
-          description: "Where values should be saved\n\nPossible enum values:\n - `\"folder\"` Resources will be saved into a folder managed by this repository It will contain a copy of everything from the remote The folder k8s name will be the same as the repository k8s name\n - `\"folderless\"` Resources are saved at the top level without a wrapper folder. Like `folder`, multiple `folderless` repositories may coexist with each other, with `folder` repositories, and with unprovisioned resources. Unlike `folder`, no repo-named container folder is created: files at the repository path root become top-level resources and subdirectories become top-level folders. Ownership is tracked per-resource via manager annotations rather than by folder containment.\n - `\"instance\"` Resources are saved in the global context Only one repository may specify the `instance` target When this exists, the UI will promote writing to the instance repo rather than the grafana database (where possible)"
           type: string
           default: ''
           enum:
@@ -7712,13 +7331,10 @@ components:
       type: object
       properties:
         enforceTemplate:
-          description: When true, the PR title field in Save drawers is read-only.
           type: boolean
         generateDashboardPreviews:
-          description: Whether we should show dashboard previews for pull requests. By default, this is false (i.e. we will not create previews).
           type: boolean
         titleTemplate:
-          description: Template for pull request titles. Supports the same variables as BranchOptions.NameTemplate ({{random}} is available but rarely useful here). When empty, the first line of the commit message is used.
           type: string
     com.github.grafana.grafana.apps.provisioning.pkg.apis.provisioning.v0alpha1.LocalRepositoryConfig:
       type: object
@@ -7731,39 +7347,27 @@ components:
       - branch
       properties:
         branch:
-          description: The branch to use in the repository.
           type: string
           default: ''
         path:
-          description: 'Path is the subdirectory for the Grafana data. If specified, Grafana will ignore anything that is outside this directory in the repository. This is usually something like `grafana/`. Trailing and leading slash are not required. They are always added when needed. The path is relative to the root of the repository, regardless of the leading slash.
-
-
-            When specifying something like `grafana-`, we will not look for `grafana-*`; we will only look for files under the directory `/grafana-/`. That means `/grafana-example.json` would not be found.'
           type: string
         repoID:
-          description: 'RepoID is the GitLab project''s immutable numeric ID. Resolved and set automatically whenever URL is set or changed; it survives a project transfer/move even if the project''s path changes. Read-only: it is always system-derived and never taken from client-supplied input.'
           type: string
         url:
-          description: The repository URL (e.g. `https://gitlab.com/example/test`).
           type: string
     com.github.grafana.grafana.apps.provisioning.pkg.apis.provisioning.v0alpha1.GitHubEnterpriseRepositoryConfig:
-      description: GitHubEnterpriseRepositoryConfig describes a repository hosted on a self-managed GitHub Enterprise Server (GHES) instance.
       type: object
       required:
       - branch
       properties:
         branch:
-          description: The branch to use in the repository.
           type: string
           default: ''
         path:
-          description: Path is the subdirectory for the Grafana data inside the repository.
           type: string
         serverUrl:
-          description: The GitHub Enterprise Server URL (e.g. `https://ghes.example.com`).
           type: string
         url:
-          description: The repository URL on the GHES server (e.g. `https://ghes.example.com/example/test`).
           type: string
     com.github.grafana.grafana.apps.provisioning.pkg.apis.provisioning.v0alpha1.GitHubRepositoryConfig:
       type: object
@@ -7771,20 +7375,13 @@ components:
       - branch
       properties:
         branch:
-          description: The branch to use in the repository.
           type: string
           default: ''
         generateDashboardPreviews:
-          description: Whether we should show dashboard previews for pull requests. By default, this is false (i.e. we will not create previews).
           type: boolean
         path:
-          description: 'Path is the subdirectory for the Grafana data. If specified, Grafana will ignore anything that is outside this directory in the repository. This is usually something like `grafana/`. Trailing and leading slash are not required. They are always added when needed. The path is relative to the root of the repository, regardless of the leading slash.
-
-
-            When specifying something like `grafana-`, we will not look for `grafana-*`; we will only look for files under the directory `/grafana-/`. That means `/grafana-example.json` would not be found.'
           type: string
         url:
-          description: The repository URL (e.g. `https://github.com/example/test`).
           type: string
     com.github.grafana.grafana.apps.provisioning.pkg.apis.provisioning.v0alpha1.GitRepositoryConfig:
       type: object
@@ -7792,20 +7389,13 @@ components:
       - branch
       properties:
         branch:
-          description: The branch to use in the repository.
           type: string
           default: ''
         path:
-          description: 'Path is the subdirectory for the Grafana data. If specified, Grafana will ignore anything that is outside this directory in the repository. This is usually something like `grafana/`. Trailing and leading slash are not required. They are always added when needed. The path is relative to the root of the repository, regardless of the leading slash.
-
-
-            When specifying something like `grafana-`, we will not look for `grafana-*`; we will only look for files under the directory `/grafana-/`. That means `/grafana-example.json` would not be found.'
           type: string
         tokenUser:
-          description: TokenUser is the user that will be used to access the repository if it's a personal access token.
           type: string
         url:
-          description: The repository URL (e.g. `https://github.com/example/test`).
           type: string
     com.github.grafana.grafana.apps.provisioning.pkg.apis.provisioning.v0alpha1.ConnectionInfo:
       type: object
@@ -7819,44 +7409,33 @@ components:
       type: object
       properties:
         authorEmail:
-          description: Email used as the commit author instead of the user who triggered the commit. Only valid when signingMethod is unset.
           type: string
         authorName:
-          description: Name used as the commit author instead of the user who triggered the commit. Only valid when signingMethod is unset.
           type: string
         enforceTemplate:
-          description: When true, the Comment field in Save drawers is pre-filled from SingleResourceMessageTemplate and rendered read-only.
           type: boolean
         signerEmail:
-          description: Email used as the commit signer. Must match the signing key's identity and a verified email on the account where the matching public key is registered. When empty, defaults to "noreply@grafana.com".
           type: string
         signerIsAuthor:
-          description: When true, commits are authored by the signer identity (signerName/signerEmail).
           type: boolean
         signerName:
-          description: Name used as the commit signer. Required for the signing key's identity to match the commit, which providers need to mark commits as Verified. When empty, defaults to "Grafana".
           type: string
         signingMethod:
-          description: "Method used to sign commits with the key in secure.commitSigningKey. One of \"gpg\", \"ssh\", or \"smime\". When empty, commits are not signed.\n\nPossible enum values:\n - `\"gpg\"`\n - `\"smime\"`\n - `\"ssh\"`"
           type: string
           enum:
           - gpg
           - smime
           - ssh
         singleResourceMessageTemplate:
-          description: 'Template for commit messages produced by single-resource UI operations (dashboard save/delete/move, folder create/rename/delete). Bulk operations and sync jobs are out of scope and build their own messages. Supports variables: {{action}}, {{resourceKind}}, {{resourceID}}, {{title}}, {{userName}}, {{userLogin}}, {{userEmail}}. When empty, a built-in default is used (e.g. "Save dashboard: <title>").'
           type: string
         smimeCertificate:
-          description: PEM-encoded X.509 certificate paired with secure.commitSigningKey when signingMethod is "smime". This is public (not a secret) and is embedded in the commit signature. Unused for the gpg and ssh formats.
           type: string
     com.github.grafana.grafana.apps.provisioning.pkg.apis.provisioning.v0alpha1.BranchOptions:
       type: object
       properties:
         enforceTemplate:
-          description: When true, the branch name field in Save drawers is read-only.
           type: boolean
         nameTemplate:
-          description: 'Template for the branch name created in branch workflow. Supports variables: {{action}}, {{resourceKind}}, {{title}}, {{userLogin}}, {{random}}. {{random}} is a 6-character alphanumeric token generated at render time to avoid collisions. The result is sanitised to a valid git ref (lowercase, alphanumeric + dashes, max 100 chars). When empty, the current auto-generated name is preserved.'
           type: string
     com.github.grafana.grafana.apps.provisioning.pkg.apis.provisioning.v0alpha1.BitbucketRepositoryConfig:
       type: object
@@ -7864,23 +7443,15 @@ components:
       - branch
       properties:
         branch:
-          description: The branch to use in the repository.
           type: string
           default: ''
         email:
-          description: Email is the Atlassian account email used to authenticate the Bitbucket REST API. Required to enable webhooks.
           type: string
         path:
-          description: 'Path is the subdirectory for the Grafana data. If specified, Grafana will ignore anything that is outside this directory in the repository. This is usually something like `grafana/`. Trailing and leading slash are not required. They are always added when needed. The path is relative to the root of the repository, regardless of the leading slash.
-
-
-            When specifying something like `grafana-`, we will not look for `grafana-*`; we will only look for files under the directory `/grafana-/`. That means `/grafana-example.json` would not be found.'
           type: string
         tokenUser:
-          description: TokenUser is the user that will be used to access the repository if it's a personal access token.
           type: string
         url:
-          description: The repository URL (e.g. `https://bitbucket.org/example/test`).
           type: string
     ProvisioningRepositoryV0Alpha1Write:
       type: object
@@ -7941,38 +7512,29 @@ components:
       - type
       properties:
         bitbucket:
-          description: Bitbucket connection configuration Only applicable when provider is "bitbucketOAuth"
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.provisioning.pkg.apis.provisioning.v0alpha1.BitbucketConnectionConfig'
         description:
-          description: The connection description
           type: string
         gitOAuth:
-          description: Generic git OAuth app connection configuration Only applicable when provider is "gitOAuth"
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.provisioning.pkg.apis.provisioning.v0alpha1.GitOAuthConnectionConfig'
         github:
-          description: GitHub connection configuration Only applicable when provider is "github"
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.provisioning.pkg.apis.provisioning.v0alpha1.GitHubConnectionConfig'
         githubEnterprise:
-          description: GitHub Enterprise Server connection configuration Only applicable when provider is "githubEnterprise"
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.provisioning.pkg.apis.provisioning.v0alpha1.GitHubEnterpriseConnectionConfig'
         githubEnterpriseOAuth:
-          description: GitHub Enterprise Server OAuth app connection configuration Only applicable when provider is "githubEnterpriseOAuth"
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.provisioning.pkg.apis.provisioning.v0alpha1.GitHubEnterpriseOAuthConnectionConfig'
         oauth:
-          description: OAuth app configuration shared by all OAuth app providers
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.provisioning.pkg.apis.provisioning.v0alpha1.ConnectionOAuthConfig'
         title:
-          description: The connection display name (shown in the UI)
           type: string
           default: ''
         type:
-          description: "The connection provider type\n\nPossible enum values:\n - `\"bitbucketOAuth\"`\n - `\"gitOAuth\"`\n - `\"github\"`\n - `\"githubEnterprise\"`\n - `\"githubEnterpriseOAuth\"`\n - `\"githubOAuth\"`\n - `\"gitlabOAuth\"`"
           type: string
           default: ''
           enum:
@@ -7984,17 +7546,14 @@ components:
           - githubOAuth
           - gitlabOAuth
         url:
-          description: The connection URL
           type: string
         webhook:
-          description: Webhook configuration for this connection
           allOf:
           - $ref: '#/components/schemas/com.github.grafana.grafana.apps.provisioning.pkg.apis.provisioning.v0alpha1.ConnectionWebhookConfig'
     com.github.grafana.grafana.apps.provisioning.pkg.apis.provisioning.v0alpha1.ConnectionWebhookConfig:
       type: object
       properties:
         disabled:
-          description: Disabled disables webhook integration for this connection. When true, the GitHub App does not require webhooks:write permission and Grafana will not register or receive webhook events. Use this when Grafana is not reachable from the public internet.
           type: boolean
     com.github.grafana.grafana.apps.provisioning.pkg.apis.provisioning.v0alpha1.ConnectionOAuthConfig:
       type: object
@@ -8002,7 +7561,6 @@ components:
       - clientID
       properties:
         clientID:
-          description: The OAuth app client ID
           type: string
           default: ''
     com.github.grafana.grafana.apps.provisioning.pkg.apis.provisioning.v0alpha1.GitHubEnterpriseOAuthConnectionConfig:
@@ -8011,11 +7569,9 @@ components:
       - serverUrl
       properties:
         serverUrl:
-          description: The GitHub Enterprise Server URL (e.g. `https://ghes.example.com`).
           type: string
           default: ''
     com.github.grafana.grafana.apps.provisioning.pkg.apis.provisioning.v0alpha1.GitHubEnterpriseConnectionConfig:
-      description: GitHubEnterpriseConnectionConfig describes a GitHub App installation against a self-managed GitHub Enterprise Server (GHES) instance.
       type: object
       required:
       - appID
@@ -8023,15 +7579,12 @@ components:
       - serverUrl
       properties:
         appID:
-          description: GitHub App ID
           type: string
           default: ''
         installationID:
-          description: GitHub App installation ID
           type: string
           default: ''
         serverUrl:
-          description: The GitHub Enterprise Server URL (e.g. `https://ghes.example.com`).
           type: string
           default: ''
     com.github.grafana.grafana.apps.provisioning.pkg.apis.provisioning.v0alpha1.GitHubConnectionConfig:
@@ -8041,31 +7594,25 @@ components:
       - installationID
       properties:
         appID:
-          description: GitHub App ID
           type: string
           default: ''
         installationID:
-          description: GitHub App installation ID
           type: string
           default: ''
     com.github.grafana.grafana.apps.provisioning.pkg.apis.provisioning.v0alpha1.GitOAuthConnectionConfig:
-      description: GitOAuthConnectionConfig describes a provider-agnostic OAuth 2.0 app used to authenticate pure git repositories.
       type: object
       required:
       - authURL
       - tokenURL
       properties:
         authURL:
-          description: The provider's OAuth authorization endpoint (e.g. `https://gitlab.example.com/oauth/authorize`).
           type: string
           default: ''
         scopes:
-          description: The OAuth scopes to request, granting git read and write access.
           type: array
           items:
             type: string
         tokenURL:
-          description: The provider's OAuth token endpoint (e.g. `https://gitlab.example.com/oauth/token`).
           type: string
           default: ''
     com.github.grafana.grafana.apps.provisioning.pkg.apis.provisioning.v0alpha1.BitbucketConnectionConfig:
@@ -8074,7 +7621,6 @@ components:
       - workspace
       properties:
         workspace:
-          description: The workspace the OAuth consumer belongs to
           type: string
           default: ''
     ProvisioningConnectionV0Alpha1Write:

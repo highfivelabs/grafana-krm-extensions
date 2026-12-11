@@ -208,6 +208,18 @@ def crud(paths, name, group, version, plural, tf):
         "delete": {"operationId": f"delete{name}", "responses": {"200": {"description": "Deleted"}}}}
 
 
+def facts_only(x):
+    """x without description or summary prose: the vendor's text is never
+    committed (HFL-1167). A property called description is a schema, not a
+    string, and stays."""
+    if isinstance(x, dict):
+        return {k: facts_only(v) for k, v in x.items() if not (
+            k in ("description", "summary") and isinstance(v, str) and (len(v.split()) > 1 or v.endswith(".")))}
+    if isinstance(x, list):
+        return [facts_only(v) for v in x]
+    return x
+
+
 def main():
     paths, schemas = {}, dict(META)
     for tf, group, version, plural, kind in FROM_SNAPSHOTS:
@@ -286,7 +298,7 @@ def main():
            "paths": paths, "components": {"schemas": schemas}}
     with open(os.path.join(HERE, "apps.yaml"), "w") as f:
         f.write(head + "\n")
-        yaml.dump(out, f, Dumper=NoAliases, sort_keys=False, width=1000)
+        yaml.dump(facts_only(out), f, Dumper=NoAliases, sort_keys=False, width=1000)
 
 
 if __name__ == "__main__":
