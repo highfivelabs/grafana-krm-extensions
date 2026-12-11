@@ -49,38 +49,29 @@ spec:
             type: object
             properties:
               deleteProtection:
-                description: protection active or not for the stack
                 nullable: true
                 type: boolean
               description:
-                description: description of the stack
                 nullable: true
                 type: string
               labels:
-                description: labels to add to the stack
                 type: object
                 additionalProperties:
                   type: string
               name:
-                description: of the stack
                 type: string
               org:
-                description: org owning the stack
                 type: string
               plugins:
-                description: plugins to install to the stack
                 nullable: true
                 type: array
                 items:
                   type: string
               region:
-                description: region of the stack
                 type: string
               slug:
-                description: slug of the stack
                 type: string
               url:
-                description: url for the stack
                 nullable: true
                 type: string
               connectionRef:

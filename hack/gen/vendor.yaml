@@ -474,3 +474,9 @@ hardBlocks:
     alert rules, creates a folder, the dashboards and the rules in Grafana, then records
     the install (`POST .../integrations/{slug}/install`); uninstalling deletes them the
     same way. Not one API resource.
+
+# CRD descriptions in our own words, for behaviour a schema can't say
+# (krm-rest-runtime's describe:). Never a vendor's text (HFL-1167).
+describe:
+  AssertsStack:
+    spec.enabled: true runs the stack's auto-setup and then enables it; false, or deleting the object, disables it.

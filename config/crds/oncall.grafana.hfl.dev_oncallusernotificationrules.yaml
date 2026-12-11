@@ -69,7 +69,6 @@ spec:
               user_id:
                 type: string
               important:
-                description: An important rule
                 type: boolean
               connectionRef:
                 type: object

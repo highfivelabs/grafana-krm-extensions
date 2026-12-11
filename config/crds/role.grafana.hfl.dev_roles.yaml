@@ -63,7 +63,6 @@ spec:
               permissions:
                 type: array
                 items:
-                  description: Permission is the model for access control permissions
                   type: object
                   properties:
                     action:

@@ -155,7 +155,6 @@ spec:
                     type: object
                     properties:
                       channel_id:
-                        description: The Slack channel ID.
                         nullable: true
                         type: string
                       enabled:
@@ -164,7 +163,6 @@ spec:
                     type: object
                     properties:
                       id:
-                        description: The channel ID.
                         nullable: true
                         type: string
                       enabled:
@@ -173,7 +171,6 @@ spec:
                     type: object
                     properties:
                       id:
-                        description: The channel ID.
                         nullable: true
                         type: string
                       enabled:

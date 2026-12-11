@@ -457,7 +457,6 @@ components:
           type: string
         prompt:
           type: string
-          description: The prompt.
         contextItems:
           type: array
           items:
@@ -512,7 +511,6 @@ components:
           properties:
             url:
               type: string
-              description: MCP server URL.
             builtinId:
               type: string
             toolPreferences:
@@ -567,7 +565,6 @@ components:
           type: string
         description:
           type: string
-          description: Optional description.
         prompt:
           type: string
         enabled:
@@ -595,7 +592,6 @@ components:
                 type: string
               type:
                 type: string
-                description: Backend trigger type.
               config:
                 type: object
                 additionalProperties: true
@@ -603,7 +599,6 @@ components:
           type: object
           additionalProperties:
             type: string
-          description: Operator labels.
         contextItems:
           type: array
           items:

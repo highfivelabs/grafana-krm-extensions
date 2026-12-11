@@ -51,7 +51,6 @@ spec:
               name:
                 type: string
               description:
-                description: Optional description.
                 type: string
               prompt:
                 type: string
@@ -75,7 +74,6 @@ spec:
                     id:
                       type: string
                     type:
-                      description: Backend trigger type.
                       type: string
                     config:
                       type: object
@@ -85,7 +83,6 @@ spec:
                   - id
                   - type
               labels:
-                description: Operator labels.
                 type: object
                 additionalProperties:
                   type: string

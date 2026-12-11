@@ -52,10 +52,8 @@ spec:
                 type: string
                 description: Fills {project_id} in /cloud/v6/load_tests/{id}.
               name:
-                description: Unique name of the test within the project.
                 type: string
               script:
-                description: Test script in the form of a UTF-8 encoded text or a k6 .tar archive.
                 type: object
                 properties:
                   name:
@@ -71,7 +69,6 @@ spec:
                     description: MIME type for the multipart part.
                     type: string
               k6_version:
-                description: Identifier of the k6 version used to run the test.
                 nullable: true
                 type: integer
               connectionRef:

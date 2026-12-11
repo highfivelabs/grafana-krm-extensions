@@ -90,7 +90,6 @@ spec:
                           type: object
                           x-kubernetes-preserve-unknown-fields: true
                         queryType:
-                          description: The type of query if this is a query expression
                           type: string
                         relativeTimeRange:
                           type: object
@@ -103,13 +102,6 @@ spec:
                           - from
                           - to
                         source:
-                          description: 'Used to mark the expression to be used as the final source for the rule evaluation
-
-                            Only one expression in a rule can be marked as the source
-
-                            For AlertRules, this is the expression that will be evaluated against the alerting condition
-
-                            For RecordingRules, this is the expression that will be recorded'
                           type: boolean
                       required:
                       - model
@@ -135,7 +127,6 @@ spec:
                 required:
                 - expressions
                 - metric
-                - targetDatasourceUID
                 - title
                 - trigger
               connectionRef:
@@ -184,6 +175,8 @@ spec:
               message: spec.namespace is required (or set it from spec.fieldRefs.namespace)
             - rule: has(self.spec) || (has(self.fieldRefs) && 'spec' in self.fieldRefs) || (has(self.secretRefs) && 'spec' in self.secretRefs)
               message: spec.spec is required (or set it from spec.fieldRefs.spec or spec.secretRefs.spec)
+            - rule: "!has(self.spec) || has(self.spec.targetDatasourceUID) || (has(self.fieldRefs) && 'spec.targetDatasourceUID' in self.fieldRefs)"
+              message: spec.spec.targetDatasourceUID is required (or set it from spec.fieldRefs.spec.targetDatasourceUID)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

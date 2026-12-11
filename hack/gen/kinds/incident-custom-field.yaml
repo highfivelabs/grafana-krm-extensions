@@ -16,7 +16,7 @@ fields:
       type: object
       required: [value]
       properties:
-        value: {type: string, which names it.}
+        value: {type: string}
         label: {type: string}
         description: {type: string}
         color: {type: string}

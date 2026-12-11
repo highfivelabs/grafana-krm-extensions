@@ -2,8 +2,8 @@ terraform: [grafana_fleet_management_pipeline]
 kind: FleetManagementPipeline
 shape: crud
 fields:
-  name: {type: string, unique among the stack's pipelines.}
-  contents: {type: string, or OpenTelemetry Collector YAML).}
+  name: {type: string}
+  contents: {type: string}
   matchers:
     type: array
     items: {type: string}

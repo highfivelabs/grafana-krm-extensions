@@ -101,7 +101,6 @@ spec:
                           type: object
                           x-kubernetes-preserve-unknown-fields: true
                         queryType:
-                          description: The type of query if this is a query expression
                           type: string
                         relativeTimeRange:
                           type: object
@@ -114,13 +113,6 @@ spec:
                           - from
                           - to
                         source:
-                          description: 'Used to mark the expression to be used as the final source for the rule evaluation
-
-                            Only one expression in a rule can be marked as the source
-
-                            For AlertRules, this is the expression that will be evaluated against the alerting condition
-
-                            For RecordingRules, this is the expression that will be recorded'
                           type: boolean
                       required:
                       - model

@@ -3,7 +3,7 @@ kind: IncidentSeverity
 shape: crud
 fields:
   displayLabel: {type: string}
-  level: {type: integer, minimum: 1, maximum: 5, 1 to 5; lower is more severe. Unique in the organization; cannot be changed.}
+  level: {type: integer, minimum: 1, maximum: 5}
   description: {type: string}
   iconName: {type: string, enum: ["", angle-double-down, angle-double-up, bolt, bug, exclamation, exclamation-triangle, fire, question-circle, shield]}
   darkColor: {type: string}

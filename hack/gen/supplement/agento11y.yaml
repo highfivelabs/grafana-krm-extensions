@@ -131,7 +131,7 @@ components:
       type: object
       required: [evaluator_id, version, kind, config, output_keys]
       properties:
-        evaluator_id: {type: string, description: The evaluator's ID, chosen by the caller.}
+        evaluator_id: {type: string}
         version: {type: string}
         kind: {type: string}
         description: {type: string}
@@ -152,7 +152,7 @@ components:
         enabled: {type: boolean}
         selector: {type: string}
         match: {type: object, additionalProperties: true}
-        sample_rate: {type: number, 0 to 1.}
+        sample_rate: {type: number}
         evaluator_ids: {type: array, items: {type: string}}
         execution_mode: {type: string}
         alert_rule_uids: {type: array, items: {type: string}}
@@ -164,7 +164,7 @@ components:
       - type: object
         required: [rule_id, evaluator_ids]
         properties:
-          rule_id: {type: string, description: The rule's ID, chosen by the caller.}
+          rule_id: {type: string}
     Rule:
       allOf:
       - {$ref: '#/components/schemas/RuleWrite'}
