@@ -3,17 +3,17 @@
  "generatedBy": "factory upjet sync (upjet/README.md in highfivelabs/factory)",
  "provider": {
   "repo": "grafana/crossplane-provider-grafana",
-  "tag": "v2.18.1",
-  "commit": "45a4bbc8511a6b24c47e83a2bb1c8b1427045ed7",
-  "commitDate": "2026-11-09T10:18:41Z",
+  "tag": "v2.19.0",
+  "commit": "6aea73b87b5aa6fe57e58b69dd2210b81e04839b",
+  "commitDate": "2026-12-03T13:56:02Z",
   "licence": "Apache-2.0"
  },
  "join": "types.yaml terraform",
  "counts": {
   "ours": 111,
-  "matched": 109,
-  "references": 115,
-  "referencesOur": 81,
+  "matched": 111,
+  "references": 272,
+  "referencesOur": 121,
   "handExamples": 4,
   "notTested": 0
  },
@@ -225,11 +225,45 @@
     "kind": "AlertenrichmentV1Beta1",
     "tested": true,
     "generated": true,
+    "references": [
+     {
+      "field": "metadata.folder_uid",
+      "target": "grafana_folder",
+      "targetKind": "oss.grafana.crossplane.io/Folder",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"uid\")",
+      "source": "inferred",
+      "at": "apis/cluster/alerting/v1alpha1/zz_alertenrichmentv1beta1_types.go:954"
+     },
+     {
+      "field": "spec.step.conditional.else.step.data_source.logs_query.data_source_uid",
+      "target": "grafana_data_source",
+      "targetKind": "oss.grafana.crossplane.io/DataSource",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"uid\")",
+      "source": "inferred",
+      "at": "apis/cluster/alerting/v1alpha1/zz_alertenrichmentv1beta1_types.go:865"
+     },
+     {
+      "field": "spec.step.conditional.then.step.data_source.logs_query.data_source_uid",
+      "target": "grafana_data_source",
+      "targetKind": "oss.grafana.crossplane.io/DataSource",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"uid\")",
+      "source": "inferred",
+      "at": "apis/cluster/alerting/v1alpha1/zz_alertenrichmentv1beta1_types.go:358"
+     },
+     {
+      "field": "spec.step.data_source.logs_query.data_source_uid",
+      "target": "grafana_data_source",
+      "targetKind": "oss.grafana.crossplane.io/DataSource",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"uid\")",
+      "source": "inferred",
+      "at": "apis/cluster/alerting/v1alpha1/zz_alertenrichmentv1beta1_types.go:1478"
+     }
+    ],
     "customCode": [
      {
       "what": "helper",
       "expr": "ujconfig.TraverseSchemas",
-      "at": "config/grafana/oss.go:143"
+      "at": "config/grafana/oss.go:183"
      }
     ],
     "examples": [
@@ -276,7 +310,6 @@
        "spec.step.data_source",
        "spec.step.data_source.logs_query",
        "spec.step.data_source.logs_query.data_source_type",
-       "spec.step.data_source.logs_query.data_source_uid",
        "spec.step.data_source.logs_query.expr",
        "spec.step.data_source.logs_query.max_lines",
        "spec.step.data_source.raw_query",
@@ -306,6 +339,16 @@
     "kind": "DashboardV1Beta1",
     "tested": true,
     "generated": true,
+    "references": [
+     {
+      "field": "metadata.folder_uid",
+      "target": "grafana_folder",
+      "targetKind": "oss.grafana.crossplane.io/Folder",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"uid\")",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_dashboardv1beta1_types.go:143"
+     }
+    ],
     "examples": [
      {
       "id": "oss/v1alpha1/dashboardv1beta1",
@@ -334,6 +377,16 @@
     "kind": "DashboardV2",
     "tested": true,
     "generated": true,
+    "references": [
+     {
+      "field": "metadata.folder_uid",
+      "target": "grafana_folder",
+      "targetKind": "oss.grafana.crossplane.io/Folder",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"uid\")",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_dashboardv2_types.go:107"
+     }
+    ],
     "examples": [
      {
       "id": "oss/v1alpha1/dashboardv2",
@@ -362,6 +415,16 @@
     "kind": "DashboardV2Beta1",
     "tested": true,
     "generated": true,
+    "references": [
+     {
+      "field": "metadata.folder_uid",
+      "target": "grafana_folder",
+      "targetKind": "oss.grafana.crossplane.io/Folder",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"uid\")",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_dashboardv2beta1_types.go:107"
+     }
+    ],
     "examples": [
      {
       "id": "oss/v1alpha1/dashboardv2beta1",
@@ -414,6 +477,16 @@
     "kind": "InhibitionruleV1Beta1",
     "tested": true,
     "generated": true,
+    "references": [
+     {
+      "field": "metadata.folder_uid",
+      "target": "grafana_folder",
+      "targetKind": "oss.grafana.crossplane.io/Folder",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"uid\")",
+      "source": "inferred",
+      "at": "apis/cluster/alerting/v1alpha1/zz_inhibitionrulev1beta1_types.go:107"
+     }
+    ],
     "examples": [
      {
       "id": "alerting/v1alpha1/inhibitionrulev1beta1",
@@ -488,6 +561,38 @@
   },
   {
    "ours": {
+    "kind": "AppsNotificationsTimeintervalV1beta1",
+    "group": "apps.grafana.hfl.dev"
+   },
+   "facts": {
+    "terraform": "grafana_apps_notifications_timeinterval_v1beta1",
+    "group": "alerting.grafana.crossplane.io",
+    "version": "v1alpha1",
+    "kind": "TimeintervalV1Beta1",
+    "tested": true,
+    "generated": true,
+    "examples": [
+     {
+      "id": "alerting/v1alpha1/timeintervalv1beta1",
+      "at": "examples-generated/cluster/alerting/v1alpha1/timeintervalv1beta1.yaml",
+      "origin": "generated",
+      "fields": [
+       "metadata",
+       "metadata.uid",
+       "spec",
+       "spec.name",
+       "spec.time_intervals",
+       "spec.time_intervals.times",
+       "spec.time_intervals.times.end_time",
+       "spec.time_intervals.times.start_time",
+       "spec.time_intervals.weekdays"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "ours": {
     "kind": "AppsPlaylistPlaylistV0alpha1",
     "group": "apps.grafana.hfl.dev"
    },
@@ -498,6 +603,16 @@
     "kind": "PlaylistV0Alpha1",
     "tested": true,
     "generated": true,
+    "references": [
+     {
+      "field": "metadata.folder_uid",
+      "target": "grafana_folder",
+      "targetKind": "oss.grafana.crossplane.io/Folder",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"uid\")",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_playlistv0alpha1_types.go:136"
+     }
+    ],
     "examples": [
      {
       "id": "oss/v1alpha1/playlistv0alpha1",
@@ -529,6 +644,16 @@
     "kind": "PlaylistV1",
     "tested": true,
     "generated": true,
+    "references": [
+     {
+      "field": "metadata.folder_uid",
+      "target": "grafana_folder",
+      "targetKind": "oss.grafana.crossplane.io/Folder",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"uid\")",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_playlistv1_types.go:107"
+     }
+    ],
     "examples": [
      {
       "id": "oss/v1alpha1/playlistv1",
@@ -641,6 +766,16 @@
     "kind": "ConnectionV0Alpha1",
     "tested": true,
     "generated": true,
+    "references": [
+     {
+      "field": "metadata.folder_uid",
+      "target": "grafana_folder",
+      "targetKind": "oss.grafana.crossplane.io/Folder",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"uid\")",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_connectionv0alpha1_types.go:115"
+     }
+    ],
     "examples": [
      {
       "id": "oss/v1alpha1/connectionv0alpha1",
@@ -677,6 +812,24 @@
     "kind": "RepositoryV0Alpha1",
     "tested": true,
     "generated": true,
+    "references": [
+     {
+      "field": "metadata.folder_uid",
+      "target": "grafana_folder",
+      "targetKind": "oss.grafana.crossplane.io/Folder",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"uid\")",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_repositoryv0alpha1_types.go:584"
+     },
+     {
+      "field": "spec.connection.name",
+      "target": "grafana_apps_provisioning_connection_v0alpha1",
+      "targetKind": "oss.grafana.crossplane.io/ConnectionV0Alpha1",
+      "extractor": "fieldExtractor(\"metadata.uid\")",
+      "source": "both",
+      "at": "config/grafana/apps.go:40"
+     }
+    ],
     "examples": [
      {
       "id": "oss/v1alpha1/repositoryv0alpha1",
@@ -705,6 +858,11 @@
        "spec.workflows"
       ]
      }
+    ]
+   },
+   "targetsOurs": {
+    "grafana_apps_provisioning_connection_v0alpha1": [
+     "apps.grafana.hfl.dev/AppsProvisioningConnectionV0alpha1"
     ]
    }
   },
@@ -752,6 +910,16 @@
     "kind": "AlertruleV0Alpha1",
     "tested": true,
     "generated": true,
+    "references": [
+     {
+      "field": "metadata.folder_uid",
+      "target": "grafana_folder",
+      "targetKind": "oss.grafana.crossplane.io/Folder",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"uid\")",
+      "source": "inferred",
+      "at": "apis/cluster/alerting/v1alpha1/zz_alertrulev0alpha1_types.go:107"
+     }
+    ],
     "examples": [
      {
       "id": "alerting/v1alpha1/alertrulev0alpha1",
@@ -762,7 +930,6 @@
       ],
       "fields": [
        "metadata",
-       "metadata.folder_uid",
        "metadata.uid",
        "spec",
        "spec.annotations",
@@ -844,6 +1011,24 @@
     "kind": "RecordingruleV0Alpha1",
     "tested": true,
     "generated": true,
+    "references": [
+     {
+      "field": "metadata.folder_uid",
+      "target": "grafana_folder",
+      "targetKind": "oss.grafana.crossplane.io/Folder",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"uid\")",
+      "source": "inferred",
+      "at": "apis/cluster/alerting/v1alpha1/zz_recordingrulev0alpha1_types.go:107"
+     },
+     {
+      "field": "spec.target_datasource_uid",
+      "target": "grafana_data_source",
+      "targetKind": "oss.grafana.crossplane.io/DataSource",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"uid\")",
+      "source": "inferred",
+      "at": "apis/cluster/alerting/v1alpha1/zz_recordingrulev0alpha1_types.go:305"
+     }
+    ],
     "examples": [
      {
       "id": "alerting/v1alpha1/recordingrulev0alpha1",
@@ -855,14 +1040,12 @@
       "fields": [
        "?provider",
        "metadata",
-       "metadata.folder_uid",
        "metadata.uid",
        "spec",
        "spec.expressions",
        "spec.labels",
        "spec.metric",
        "spec.paused",
-       "spec.target_datasource_uid",
        "spec.title",
        "spec.trigger",
        "spec.trigger.interval"
@@ -996,7 +1179,17 @@
     "version": "v1alpha1",
     "kind": "KeeperActivationV1Beta1",
     "tested": true,
-    "generated": true
+    "generated": true,
+    "references": [
+     {
+      "field": "metadata.folder_uid",
+      "target": "grafana_folder",
+      "targetKind": "oss.grafana.crossplane.io/Folder",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"uid\")",
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_keeperactivationv1beta1_types.go:101"
+     }
+    ]
    }
   },
   {
@@ -1010,7 +1203,17 @@
     "version": "v1alpha1",
     "kind": "KeeperV1Beta1",
     "tested": true,
-    "generated": true
+    "generated": true,
+    "references": [
+     {
+      "field": "metadata.folder_uid",
+      "target": "grafana_folder",
+      "targetKind": "oss.grafana.crossplane.io/Folder",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"uid\")",
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_keeperv1beta1_types.go:151"
+     }
+    ]
    }
   },
   {
@@ -1024,7 +1227,17 @@
     "version": "v1alpha1",
     "kind": "SecurevalueV1Beta1",
     "tested": true,
-    "generated": true
+    "generated": true,
+    "references": [
+     {
+      "field": "metadata.folder_uid",
+      "target": "grafana_folder",
+      "targetKind": "oss.grafana.crossplane.io/Folder",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"uid\")",
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_securevaluev1beta1_types.go:93"
+     }
+    ]
    }
   },
   {
@@ -1104,13 +1317,22 @@
     "kind": "LogConfig",
     "tested": true,
     "generated": true,
+    "references": [
+     {
+      "field": "data_source_uid",
+      "target": "grafana_data_source",
+      "targetKind": "oss.grafana.crossplane.io/DataSource",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"uid\")",
+      "source": "inferred",
+      "at": "apis/cluster/asserts/v1alpha1/zz_logconfig_types.go:128"
+     }
+    ],
     "examples": [
      {
       "id": "asserts/v1alpha1/logconfig",
       "at": "examples-generated/cluster/asserts/v1alpha1/logconfig.yaml",
       "origin": "generated",
       "fields": [
-       "data_source_uid",
        "default_config",
        "entity_property_to_log_label_mapping",
        "error_label",
@@ -1165,13 +1387,22 @@
     "kind": "ProfileConfig",
     "tested": true,
     "generated": true,
+    "references": [
+     {
+      "field": "data_source_uid",
+      "target": "grafana_data_source",
+      "targetKind": "oss.grafana.crossplane.io/DataSource",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"uid\")",
+      "source": "inferred",
+      "at": "apis/cluster/asserts/v1alpha1/zz_profileconfig_types.go:152"
+     }
+    ],
     "examples": [
      {
       "id": "asserts/v1alpha1/profileconfig",
       "at": "examples-generated/cluster/asserts/v1alpha1/profileconfig.yaml",
       "origin": "generated",
       "fields": [
-       "data_source_uid",
        "default_config",
        "entity_property_to_profile_label_mapping",
        "match",
@@ -1321,13 +1552,22 @@
     "kind": "TraceConfig",
     "tested": true,
     "generated": true,
+    "references": [
+     {
+      "field": "data_source_uid",
+      "target": "grafana_data_source",
+      "targetKind": "oss.grafana.crossplane.io/DataSource",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"uid\")",
+      "source": "inferred",
+      "at": "apis/cluster/asserts/v1alpha1/zz_traceconfig_types.go:152"
+     }
+    ],
     "examples": [
      {
       "id": "asserts/v1alpha1/traceconfig",
       "at": "examples-generated/cluster/asserts/v1alpha1/traceconfig.yaml",
       "origin": "generated",
       "fields": [
-       "data_source_uid",
        "default_config",
        "entity_property_to_trace_label_mapping",
        "match",
@@ -1474,6 +1714,16 @@
     "kind": "Skill",
     "tested": true,
     "generated": true,
+    "references": [
+     {
+      "field": "allowed_tools.integration_id",
+      "target": "grafana_assistant_mcp_server",
+      "targetKind": "assistant.grafana.crossplane.io/McpServer",
+      "extractor": "computedFieldExtractor(\"id\")",
+      "source": "both",
+      "at": "config/grafana/assistant.go:11"
+     }
+    ],
     "examples": [
      {
       "id": "assistant/v1alpha1/skill",
@@ -1486,6 +1736,11 @@
        "scope"
       ]
      }
+    ]
+   },
+   "targetsOurs": {
+    "grafana_assistant_mcp_server": [
+     "assistant.grafana.hfl.dev/AssistantMcpServer"
     ]
    }
   },
@@ -1532,7 +1787,7 @@
       "targetKind": "cloud.grafana.crossplane.io/Stack",
       "extractor": "computedFieldExtractor(\"id\")",
       "source": "both",
-      "at": "config/grafana/cloud.go:19"
+      "at": "config/grafana/cloud.go:33"
      }
     ],
     "examples": [
@@ -1618,7 +1873,7 @@
       "targetKind": "cloud.grafana.crossplane.io/Stack",
       "extractor": "computedFieldExtractor(\"id\")",
       "source": "both",
-      "at": "config/grafana/cloud.go:235"
+      "at": "config/grafana/cloud.go:262"
      }
     ],
     "examples": [
@@ -1655,6 +1910,16 @@
     "kind": "AccessPolicyRotatingToken",
     "tested": true,
     "generated": true,
+    "references": [
+     {
+      "field": "access_policy_id",
+      "target": "grafana_cloud_access_policy",
+      "targetKind": "cloud.grafana.crossplane.io/AccessPolicy",
+      "extractor": "computedFieldExtractor(\"policyId\")",
+      "source": "both",
+      "at": "config/grafana/cloud.go:25"
+     }
+    ],
     "examples": [
      {
       "id": "cloud/v1alpha1/accesspolicyrotatingtoken",
@@ -1664,14 +1929,21 @@
        "grafana_cloud_access_policy"
       ],
       "fields": [
-       "access_policy_id",
        "display_name",
        "early_rotation_window",
        "expire_after",
        "name_prefix",
        "region"
+      ],
+      "refFields": [
+       "access_policy_id"
       ]
      }
+    ]
+   },
+   "targetsOurs": {
+    "grafana_cloud_access_policy": [
+     "cloud.grafana.hfl.dev/CloudAccessPolicy"
     ]
    }
   },
@@ -1694,13 +1966,13 @@
       "targetKind": "cloud.grafana.crossplane.io/AccessPolicy",
       "extractor": "computedFieldExtractor(\"policyId\")",
       "source": "both",
-      "at": "config/grafana/cloud.go:27"
+      "at": "config/grafana/cloud.go:41"
      }
     ],
     "customCode": [
      {
       "what": "connection details",
-      "at": "config/grafana/cloud.go:33"
+      "at": "config/grafana/cloud.go:47"
      }
     ],
     "examples": [
@@ -1748,7 +2020,7 @@
       "targetKind": "cloud.grafana.crossplane.io/PrivateDataSourceConnectNetwork",
       "extractor": "computedFieldExtractor(\"pdcNetworkId\")",
       "source": "both",
-      "at": "config/grafana/cloud.go:243"
+      "at": "config/grafana/cloud.go:270"
      }
     ],
     "examples": [
@@ -1787,7 +2059,16 @@
     "version": "v1alpha1",
     "kind": "OrgMember",
     "tested": true,
-    "generated": true
+    "generated": true,
+    "references": [
+     {
+      "field": "org",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/cloud/v1alpha1.Organization",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/cloud/v1alpha1/zz_orgmember_types.go:67"
+     }
+    ]
    }
   },
   {
@@ -1809,7 +2090,7 @@
       "targetKind": "cloud.grafana.crossplane.io/Stack",
       "extractor": "fieldExtractor(\"slug\")",
       "source": "both",
-      "at": "config/grafana/cloud.go:55"
+      "at": "config/grafana/cloud.go:69"
      }
     ],
     "examples": [
@@ -1842,6 +2123,16 @@
     "kind": "AwsAccount",
     "tested": true,
     "generated": true,
+    "references": [
+     {
+      "field": "stack_id",
+      "target": "grafana_cloud_stack",
+      "targetKind": "cloud.grafana.crossplane.io/Stack",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.ComputedFieldExtractor(\"id\")",
+      "source": "inferred",
+      "at": "apis/cluster/cloudprovider/v1alpha1/zz_awsaccount_types.go:108"
+     }
+    ],
     "examples": [
      {
       "id": "cloudprovider/v1alpha1/awsaccount",
@@ -1849,10 +2140,14 @@
       "origin": "generated",
       "fields": [
        "regions",
-       "role_arn",
-       "stack_id"
+       "role_arn"
       ]
      }
+    ]
+   },
+   "targetsOurs": {
+    "grafana_cloud_stack": [
+     "cloud.grafana.hfl.dev/CloudStack"
     ]
    }
   },
@@ -1868,6 +2163,24 @@
     "kind": "AwsCloudwatchScrapeJob",
     "tested": true,
     "generated": true,
+    "references": [
+     {
+      "field": "aws_account_resource_id",
+      "target": "grafana_cloud_provider_aws_account",
+      "targetKind": "cloudprovider.grafana.crossplane.io/AwsAccount",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.ComputedFieldExtractor(\"resourceId\")",
+      "source": "inferred",
+      "at": "apis/cluster/cloudprovider/v1alpha1/zz_awscloudwatchscrapejob_types.go:142"
+     },
+     {
+      "field": "stack_id",
+      "target": "grafana_cloud_stack",
+      "targetKind": "cloud.grafana.crossplane.io/Stack",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.ComputedFieldExtractor(\"id\")",
+      "source": "inferred",
+      "at": "apis/cluster/cloudprovider/v1alpha1/zz_awscloudwatchscrapejob_types.go:194"
+     }
+    ],
     "examples": [
      {
       "id": "cloudprovider/v1alpha1/awscloudwatchscrapejob",
@@ -1877,7 +2190,6 @@
        "grafana_cloud_provider_aws_account"
       ],
       "fields": [
-       "aws_account_resource_id",
        "custom_namespace",
        "custom_namespace.metric",
        "custom_namespace.metric.name",
@@ -1896,10 +2208,17 @@
        "service.resource_discovery_tag_filter.value",
        "service.scrape_interval_seconds",
        "service.tags_to_add_to_metrics",
-       "stack_id",
        "static_labels"
       ]
      }
+    ]
+   },
+   "targetsOurs": {
+    "grafana_cloud_provider_aws_account": [
+     "cloud.grafana.hfl.dev/CloudProviderAwsAccount"
+    ],
+    "grafana_cloud_stack": [
+     "cloud.grafana.hfl.dev/CloudStack"
     ]
    }
   },
@@ -1915,6 +2234,24 @@
     "kind": "AwsResourceMetadataScrapeJob",
     "tested": true,
     "generated": true,
+    "references": [
+     {
+      "field": "aws_account_resource_id",
+      "target": "grafana_cloud_provider_aws_account",
+      "targetKind": "cloudprovider.grafana.crossplane.io/AwsAccount",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.ComputedFieldExtractor(\"resourceId\")",
+      "source": "inferred",
+      "at": "apis/cluster/cloudprovider/v1alpha1/zz_awsresourcemetadatascrapejob_types.go:126"
+     },
+     {
+      "field": "stack_id",
+      "target": "grafana_cloud_stack",
+      "targetKind": "cloud.grafana.crossplane.io/Stack",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.ComputedFieldExtractor(\"id\")",
+      "source": "inferred",
+      "at": "apis/cluster/cloudprovider/v1alpha1/zz_awsresourcemetadatascrapejob_types.go:168"
+     }
+    ],
     "examples": [
      {
       "id": "cloudprovider/v1alpha1/awsresourcemetadatascrapejob",
@@ -1924,7 +2261,6 @@
        "grafana_cloud_provider_aws_account"
       ],
       "fields": [
-       "aws_account_resource_id",
        "name",
        "service",
        "service.name",
@@ -1932,10 +2268,17 @@
        "service.resource_discovery_tag_filter.key",
        "service.resource_discovery_tag_filter.value",
        "service.scrape_interval_seconds",
-       "stack_id",
        "static_labels"
       ]
      }
+    ]
+   },
+   "targetsOurs": {
+    "grafana_cloud_provider_aws_account": [
+     "cloud.grafana.hfl.dev/CloudProviderAwsAccount"
+    ],
+    "grafana_cloud_stack": [
+     "cloud.grafana.hfl.dev/CloudStack"
     ]
    }
   },
@@ -1951,6 +2294,16 @@
     "kind": "AzureCredential",
     "tested": true,
     "generated": true,
+    "references": [
+     {
+      "field": "stack_id",
+      "target": "grafana_cloud_stack",
+      "targetKind": "cloud.grafana.crossplane.io/Stack",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.ComputedFieldExtractor(\"id\")",
+      "source": "inferred",
+      "at": "apis/cluster/cloudprovider/v1alpha1/zz_azurecredential_types.go:209"
+     }
+    ],
     "examples": [
      {
       "id": "cloudprovider/v1alpha1/azurecredential",
@@ -1971,11 +2324,15 @@
        "resource_discovery_tag_filter.key",
        "resource_discovery_tag_filter.value",
        "resource_tags_to_add_to_metrics",
-       "stack_id",
        "static_labels",
        "tenant_id"
       ]
      }
+    ]
+   },
+   "targetsOurs": {
+    "grafana_cloud_stack": [
+     "cloud.grafana.hfl.dev/CloudStack"
     ]
    }
   },
@@ -1994,20 +2351,20 @@
     "externalName": {
      "style": "custom",
      "expr": "ujconfig.ExternalName{ SetIdentifierArgumentFn: ujconfig.NopSetIdentifierArgument, GetExternalNameFn: func(tfstate map[string]any) (string, error) { slug, ok := tfstate[\"slug\"].(string) if !ok { return \"\", errors.New(\"cannot get slug attribute\") } return slug, nil }, GetIDFn: ujconfig.ExternalNameAsID, DisableNameInitializer: true, }",
-     "at": "config/grafana/cloud.go:69"
+     "at": "config/grafana/cloud.go:83"
     },
     "async": {
-     "at": "config/grafana/cloud.go:63"
+     "at": "config/grafana/cloud.go:77"
     },
     "customCode": [
      {
       "what": "connection details",
-      "at": "config/grafana/cloud.go:81"
+      "at": "config/grafana/cloud.go:95"
      },
      {
       "what": "custom diff",
       "expr": "func literal",
-      "at": "config/grafana/cloud.go:175"
+      "at": "config/grafana/cloud.go:189"
      }
     ],
     "examples": [
@@ -2065,7 +2422,7 @@
       "targetKind": "cloud.grafana.crossplane.io/Stack",
       "extractor": "fieldExtractor(\"slug\")",
       "source": "both",
-      "at": "config/grafana/cloud.go:196"
+      "at": "config/grafana/cloud.go:210"
      }
     ],
     "examples": [
@@ -2099,6 +2456,23 @@
     "kind": "StackServiceAccountRotatingToken",
     "tested": true,
     "generated": true,
+    "references": [
+     {
+      "field": "service_account_id",
+      "target": "grafana_cloud_stack_service_account",
+      "targetKind": "cloud.grafana.crossplane.io/StackServiceAccount",
+      "source": "both",
+      "at": "config/grafana/cloud.go:255"
+     },
+     {
+      "field": "stack_slug",
+      "target": "grafana_cloud_stack",
+      "targetKind": "cloud.grafana.crossplane.io/Stack",
+      "extractor": "fieldExtractor(\"slug\")",
+      "source": "both",
+      "at": "config/grafana/cloud.go:249"
+     }
+    ],
     "examples": [
      {
       "id": "cloud/v1alpha1/stackserviceaccountrotatingtoken",
@@ -2110,11 +2484,20 @@
       "fields": [
        "early_rotation_window_seconds",
        "name_prefix",
-       "seconds_to_live",
-       "service_account_id",
-       "stack_slug"
+       "seconds_to_live"
+      ],
+      "refFields": [
+       "service_account_id"
       ]
      }
+    ]
+   },
+   "targetsOurs": {
+    "grafana_cloud_stack": [
+     "cloud.grafana.hfl.dev/CloudStack"
+    ],
+    "grafana_cloud_stack_service_account": [
+     "cloud.grafana.hfl.dev/CloudStackServiceAccount"
     ]
    }
   },
@@ -2136,7 +2519,7 @@
       "target": "grafana_cloud_stack_service_account",
       "targetKind": "cloud.grafana.crossplane.io/StackServiceAccount",
       "source": "both",
-      "at": "config/grafana/cloud.go:210"
+      "at": "config/grafana/cloud.go:224"
      },
      {
       "field": "stack_slug",
@@ -2144,13 +2527,13 @@
       "targetKind": "cloud.grafana.crossplane.io/Stack",
       "extractor": "fieldExtractor(\"slug\")",
       "source": "both",
-      "at": "config/grafana/cloud.go:204"
+      "at": "config/grafana/cloud.go:218"
      }
     ],
     "customCode": [
      {
       "what": "connection details",
-      "at": "config/grafana/cloud.go:215"
+      "at": "config/grafana/cloud.go:229"
      }
     ],
     "examples": [
@@ -2191,6 +2574,16 @@
     "kind": "MetricsEndpointScrapeJob",
     "tested": true,
     "generated": true,
+    "references": [
+     {
+      "field": "stack_id",
+      "target": "grafana_cloud_stack",
+      "targetKind": "cloud.grafana.crossplane.io/Stack",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.ComputedFieldExtractor(\"id\")",
+      "source": "inferred",
+      "at": "apis/cluster/connections/v1alpha1/zz_metricsendpointscrapejob_types.go:163"
+     }
+    ],
     "examples": [
      {
       "id": "connections/v1alpha1/metricsendpointscrapejob",
@@ -2202,11 +2595,15 @@
        "enabled",
        "name",
        "scrape_interval_seconds",
-       "stack_id",
        "static_labels",
        "url"
       ]
      }
+    ]
+   },
+   "targetsOurs": {
+    "grafana_cloud_stack": [
+     "cloud.grafana.hfl.dev/CloudStack"
     ]
    }
   },
@@ -2229,7 +2626,7 @@
       "targetKind": "oss.grafana.crossplane.io/Dashboard",
       "extractor": "optionalFieldExtractor(\"uid\")",
       "source": "both",
-      "at": "config/grafana/oss.go:40"
+      "at": "config/grafana/oss.go:57"
      },
      {
       "field": "org_id",
@@ -2239,18 +2636,51 @@
       "at": "apis/cluster/oss/v1alpha1/zz_dashboardpermission_types.go:97"
      },
      {
+      "field": "permissions.observed_organization_user_id",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.OrganizationUser",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_dashboardpermission_types.go:242"
+     },
+     {
+      "field": "permissions.observed_team_id",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.Team",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_dashboardpermission_types.go:259"
+     },
+     {
+      "field": "permissions.observed_user_id",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.User",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_dashboardpermission_types.go:276"
+     },
+     {
       "field": "permissions.team_id",
       "target": "grafana_team",
       "targetKind": "oss.grafana.crossplane.io/Team",
-      "source": "both",
-      "at": "config/grafana/oss.go:46"
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_dashboardpermission_types.go:302"
      },
      {
       "field": "permissions.user_id",
       "target": "grafana_user",
       "targetKind": "oss.grafana.crossplane.io/User",
-      "source": "both",
-      "at": "config/grafana/oss.go:51"
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_dashboardpermission_types.go:318"
+     }
+    ],
+    "customCode": [
+     {
+      "what": "helper",
+      "expr": "addObservedReference",
+      "at": "config/grafana/oss.go:63"
+     },
+     {
+      "what": "helper",
+      "expr": "addUserReferences",
+      "at": "config/grafana/oss.go:68"
      }
     ],
     "examples": [
@@ -2357,11 +2787,19 @@
     "generated": true,
     "references": [
      {
+      "field": "datasource_uid",
+      "target": "grafana_data_source",
+      "targetKind": "oss.grafana.crossplane.io/DataSource",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"uid\")",
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcecacheconfig_types.go:113"
+     },
+     {
       "field": "org_id",
       "target": "grafana_organization",
       "targetKind": "oss.grafana.crossplane.io/Organization",
       "source": "inferred",
-      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcecacheconfig_types.go:102"
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcecacheconfig_types.go:126"
      }
     ],
     "examples": [
@@ -2373,7 +2811,6 @@
        "grafana_data_source"
       ],
       "fields": [
-       "datasource_uid",
        "enabled",
        "ttl_queries_ms",
        "ttl_resources_ms",
@@ -2442,6 +2879,16 @@
     "kind": "DataSourceConfigLbacRules",
     "tested": true,
     "generated": true,
+    "references": [
+     {
+      "field": "datasource_uid",
+      "target": "grafana_data_source",
+      "targetKind": "oss.grafana.crossplane.io/DataSource",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"uid\")",
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourceconfiglbacrules_types.go:70"
+     }
+    ],
     "examples": [
      {
       "id": "enterprise/v1alpha1/datasourceconfiglbacrules",
@@ -2452,7 +2899,6 @@
        "grafana_team"
       ],
       "fields": [
-       "datasource_uid",
        "rules"
       ]
      }
@@ -2530,7 +2976,7 @@
       "targetKind": "oss.grafana.crossplane.io/Folder",
       "extractor": "optionalFieldExtractor(\"uid\")",
       "source": "both",
-      "at": "config/grafana/oss.go:66"
+      "at": "config/grafana/oss.go:79"
      },
      {
       "field": "org_id",
@@ -2540,18 +2986,51 @@
       "at": "apis/cluster/oss/v1alpha1/zz_folderpermission_types.go:97"
      },
      {
+      "field": "permissions.observed_organization_user_id",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.OrganizationUser",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_folderpermission_types.go:242"
+     },
+     {
+      "field": "permissions.observed_team_id",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.Team",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_folderpermission_types.go:259"
+     },
+     {
+      "field": "permissions.observed_user_id",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.User",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_folderpermission_types.go:276"
+     },
+     {
       "field": "permissions.team_id",
       "target": "grafana_team",
       "targetKind": "oss.grafana.crossplane.io/Team",
-      "source": "both",
-      "at": "config/grafana/oss.go:72"
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_folderpermission_types.go:302"
      },
      {
       "field": "permissions.user_id",
       "target": "grafana_user",
       "targetKind": "oss.grafana.crossplane.io/User",
-      "source": "both",
-      "at": "config/grafana/oss.go:77"
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_folderpermission_types.go:318"
+     }
+    ],
+    "customCode": [
+     {
+      "what": "helper",
+      "expr": "addObservedReference",
+      "at": "config/grafana/oss.go:85"
+     },
+     {
+      "what": "helper",
+      "expr": "addUserReferences",
+      "at": "config/grafana/oss.go:90"
      }
     ],
     "examples": [
@@ -2600,6 +3079,16 @@
     "kind": "App",
     "tested": true,
     "generated": true,
+    "references": [
+     {
+      "field": "stack_id",
+      "target": "grafana_cloud_stack",
+      "targetKind": "cloud.grafana.crossplane.io/Stack",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.ComputedFieldExtractor(\"id\")",
+      "source": "inferred",
+      "at": "apis/cluster/frontendobservability/v1alpha1/zz_app_types.go:124"
+     }
+    ],
     "examples": [
      {
       "id": "frontendobservability/v1alpha1/app",
@@ -2610,8 +3099,44 @@
        "allowed_origins",
        "extra_log_attributes",
        "name",
-       "settings",
-       "stack_id"
+       "settings"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "grafana_cloud_stack": [
+     "cloud.grafana.hfl.dev/CloudStack"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "IncidentCustomField",
+    "group": "incident.grafana.hfl.dev"
+   },
+   "facts": {
+    "terraform": "grafana_incident_custom_field",
+    "group": "incident.grafana.crossplane.io",
+    "version": "v1alpha1",
+    "kind": "CustomField",
+    "tested": true,
+    "generated": true,
+    "examples": [
+     {
+      "id": "incident/v1alpha1/customfield",
+      "at": "examples-generated/cluster/incident/v1alpha1/customfield.yaml",
+      "origin": "generated",
+      "fields": [
+       "description",
+       "name",
+       "select_option",
+       "select_option.archived",
+       "select_option.description",
+       "select_option.label",
+       "select_option.value",
+       "slug",
+       "type"
       ]
      }
     ]
@@ -2691,7 +3216,7 @@
       "target": "grafana_k6_project",
       "targetKind": "k6.grafana.crossplane.io/Project",
       "source": "both",
-      "at": "config/grafana/k6.go:20"
+      "at": "config/grafana/k6.go:30"
      }
     ],
     "examples": [
@@ -2754,6 +3279,15 @@
     "kind": "ProjectAllowedLoadZones",
     "tested": true,
     "generated": true,
+    "references": [
+     {
+      "field": "project_id",
+      "target": "grafana_k6_project",
+      "targetKind": "k6.grafana.crossplane.io/Project",
+      "source": "both",
+      "at": "config/grafana/k6.go:16"
+     }
+    ],
     "examples": [
      {
       "id": "k6/v1alpha1/projectallowedloadzones",
@@ -2763,10 +3297,17 @@
        "grafana_k6_project"
       ],
       "fields": [
-       "allowed_load_zones",
+       "allowed_load_zones"
+      ],
+      "refFields": [
        "project_id"
       ]
      }
+    ]
+   },
+   "targetsOurs": {
+    "grafana_k6_project": [
+     "k6.grafana.hfl.dev/K6Project"
     ]
    }
   },
@@ -2788,7 +3329,7 @@
       "target": "grafana_k6_project",
       "targetKind": "k6.grafana.crossplane.io/Project",
       "source": "both",
-      "at": "config/grafana/k6.go:13"
+      "at": "config/grafana/k6.go:23"
      }
     ],
     "examples": [
@@ -2829,6 +3370,15 @@
     "kind": "Schedule",
     "tested": true,
     "generated": true,
+    "references": [
+     {
+      "field": "load_test_id",
+      "target": "grafana_k6_load_test",
+      "targetKind": "k6.grafana.crossplane.io/LoadTest",
+      "source": "both",
+      "at": "config/grafana/k6.go:37"
+     }
+    ],
     "examples": [
      {
       "id": "k6/v1alpha1/schedule",
@@ -2842,10 +3392,17 @@
        "cron",
        "cron.schedule",
        "cron.timezone",
-       "load_test_id",
        "starts"
+      ],
+      "refFields": [
+       "load_test_id"
       ]
      }
+    ]
+   },
+   "targetsOurs": {
+    "grafana_k6_load_test": [
+     "k6.grafana.hfl.dev/K6LoadTest"
     ]
    }
   },
@@ -2861,6 +3418,22 @@
     "kind": "Alert",
     "tested": true,
     "generated": true,
+    "references": [
+     {
+      "field": "job_id",
+      "target": "grafana_machine_learning_job",
+      "targetKind": "ml.grafana.crossplane.io/Job",
+      "source": "both",
+      "at": "config/grafana/ml.go:13"
+     },
+     {
+      "field": "outlier_id",
+      "target": "grafana_machine_learning_outlier_detector",
+      "targetKind": "ml.grafana.crossplane.io/OutlierDetector",
+      "source": "both",
+      "at": "config/grafana/ml.go:18"
+     }
+    ],
     "examples": [
      {
       "id": "ml/v1alpha1/alert",
@@ -2871,13 +3444,23 @@
       ],
       "fields": [
        "anomaly_condition",
-       "job_id",
        "no_data_state",
        "threshold",
        "title",
        "window"
+      ],
+      "refFields": [
+       "job_id"
       ]
      }
+    ]
+   },
+   "targetsOurs": {
+    "grafana_machine_learning_job": [
+     "machine.grafana.hfl.dev/MachineLearningJob"
+    ],
+    "grafana_machine_learning_outlier_detector": [
+     "machine.grafana.hfl.dev/MachineLearningOutlierDetector"
     ]
    }
   },
@@ -2927,7 +3510,7 @@
       "targetKind": "oss.grafana.crossplane.io/DataSource",
       "extractor": "optionalFieldExtractor(\"uid\")",
       "source": "both",
-      "at": "config/grafana/ml.go:13"
+      "at": "config/grafana/ml.go:26"
      }
     ],
     "examples": [
@@ -2967,7 +3550,7 @@
       "targetKind": "oss.grafana.crossplane.io/DataSource",
       "extractor": "optionalFieldExtractor(\"uid\")",
       "source": "both",
-      "at": "config/grafana/ml.go:22"
+      "at": "config/grafana/ml.go:35"
      }
     ],
     "examples": [
@@ -3010,14 +3593,14 @@
       "target": "grafana_oncall_outgoing_webhook",
       "targetKind": "oncall.grafana.crossplane.io/OutgoingWebhook",
       "source": "both",
-      "at": "config/grafana/oncall.go:40"
+      "at": "config/grafana/oncall.go:25"
      },
      {
       "field": "escalation_chain_id",
       "target": "grafana_oncall_escalation_chain",
       "targetKind": "oncall.grafana.crossplane.io/EscalationChain",
       "source": "both",
-      "at": "config/grafana/oncall.go:35"
+      "at": "config/grafana/oncall.go:20"
      },
      {
       "field": "group_to_notify",
@@ -3031,7 +3614,7 @@
       "target": "grafana_oncall_schedule",
       "targetKind": "oncall.grafana.crossplane.io/Schedule",
       "source": "both",
-      "at": "config/grafana/oncall.go:45"
+      "at": "config/grafana/oncall.go:30"
      },
      {
       "field": "notify_to_team_members",
@@ -3141,21 +3724,21 @@
       "target": "grafana_oncall_escalation_chain",
       "targetKind": "oncall.grafana.crossplane.io/EscalationChain",
       "source": "both",
-      "at": "config/grafana/oncall.go:61"
+      "at": "config/grafana/oncall.go:46"
      },
      {
       "field": "default_route.slack.channel_id",
       "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oncall/v1alpha1.SlackChannel",
       "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
       "source": "inferred",
-      "at": "apis/cluster/oncall/v1alpha1/zz_integration_types.go:477"
+      "at": "apis/cluster/oncall/v1alpha1/zz_integration_types.go:490"
      },
      {
       "field": "team_id",
       "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oncall/v1alpha1.Team",
       "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
       "source": "inferred",
-      "at": "apis/cluster/oncall/v1alpha1/zz_integration_types.go:251"
+      "at": "apis/cluster/oncall/v1alpha1/zz_integration_types.go:264"
      }
     ],
     "examples": [
@@ -3251,7 +3834,7 @@
       "target": "grafana_oncall_integration",
       "targetKind": "oncall.grafana.crossplane.io/Integration",
       "source": "both",
-      "at": "config/grafana/oncall.go:88"
+      "at": "config/grafana/oncall.go:73"
      },
      {
       "field": "team_id",
@@ -3301,14 +3884,14 @@
       "target": "grafana_oncall_escalation_chain",
       "targetKind": "oncall.grafana.crossplane.io/EscalationChain",
       "source": "both",
-      "at": "config/grafana/oncall.go:96"
+      "at": "config/grafana/oncall.go:81"
      },
      {
       "field": "integration_id",
       "target": "grafana_oncall_integration",
       "targetKind": "oncall.grafana.crossplane.io/Integration",
       "source": "both",
-      "at": "config/grafana/oncall.go:101"
+      "at": "config/grafana/oncall.go:86"
      },
      {
       "field": "slack.channel_id",
@@ -3373,28 +3956,28 @@
       "target": "grafana_oncall_on_call_shift",
       "targetKind": "oncall.grafana.crossplane.io/OnCallShift",
       "source": "both",
-      "at": "config/grafana/oncall.go:110"
+      "at": "config/grafana/oncall.go:95"
      },
      {
       "field": "slack.channel_id",
       "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oncall/v1alpha1.SlackChannel",
       "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
       "source": "inferred",
-      "at": "apis/cluster/oncall/v1alpha1/zz_schedule_types.go:249"
+      "at": "apis/cluster/oncall/v1alpha1/zz_schedule_types.go:291"
      },
      {
       "field": "slack.user_group_id",
       "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oncall/v1alpha1.UserGroup",
       "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
       "source": "inferred",
-      "at": "apis/cluster/oncall/v1alpha1/zz_schedule_types.go:274"
+      "at": "apis/cluster/oncall/v1alpha1/zz_schedule_types.go:316"
      },
      {
       "field": "team_id",
       "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oncall/v1alpha1.Team",
       "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
       "source": "inferred",
-      "at": "apis/cluster/oncall/v1alpha1/zz_schedule_types.go:173"
+      "at": "apis/cluster/oncall/v1alpha1/zz_schedule_types.go:215"
      }
     ],
     "examples": [
@@ -3496,20 +4079,166 @@
     "kind": "Organization",
     "tested": true,
     "generated": true,
+    "references": [
+     {
+      "field": "admin_user",
+      "target": "grafana_user",
+      "targetKind": "oss.grafana.crossplane.io/User",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.FieldExtractor(\"login\")",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_organization_types.go:534"
+     },
+     {
+      "field": "admins",
+      "target": "grafana_user",
+      "targetKind": "oss.grafana.crossplane.io/User",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.FieldExtractor(\"email\")",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_organization_types.go:556"
+     },
+     {
+      "field": "editors",
+      "target": "grafana_user",
+      "targetKind": "oss.grafana.crossplane.io/User",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.FieldExtractor(\"email\")",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_organization_types.go:595"
+     },
+     {
+      "field": "observed_organization_user_admin_user",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.OrganizationUser",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"login\")",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_organization_types.go:645"
+     },
+     {
+      "field": "observed_organization_user_admins",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.OrganizationUser",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"email\")",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_organization_types.go:667"
+     },
+     {
+      "field": "observed_organization_user_editors",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.OrganizationUser",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"email\")",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_organization_types.go:689"
+     },
+     {
+      "field": "observed_organization_user_viewers",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.OrganizationUser",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"email\")",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_organization_types.go:719"
+     },
+     {
+      "field": "observed_organization_users_without_access",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.OrganizationUser",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"email\")",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_organization_types.go:733"
+     },
+     {
+      "field": "observed_user_admin_user",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.User",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"login\")",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_organization_types.go:746"
+     },
+     {
+      "field": "observed_user_admins",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.User",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"email\")",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_organization_types.go:760"
+     },
+     {
+      "field": "observed_user_editors",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.User",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"email\")",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_organization_types.go:774"
+     },
+     {
+      "field": "observed_user_viewers",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.User",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"email\")",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_organization_types.go:788"
+     },
+     {
+      "field": "observed_users_without_access",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.User",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"email\")",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_organization_types.go:810"
+     },
+     {
+      "field": "users_without_access",
+      "target": "grafana_user",
+      "targetKind": "oss.grafana.crossplane.io/User",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.FieldExtractor(\"email\")",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_organization_types.go:840"
+     },
+     {
+      "field": "viewers",
+      "target": "grafana_user",
+      "targetKind": "oss.grafana.crossplane.io/User",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.FieldExtractor(\"email\")",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_organization_types.go:862"
+     }
+    ],
+    "customCode": [
+     {
+      "what": "helper",
+      "expr": "addUserReferences",
+      "at": "config/grafana/oss.go:174"
+     },
+     {
+      "what": "helper",
+      "expr": "addUserReferences",
+      "at": "config/grafana/oss.go:175"
+     },
+     {
+      "what": "helper",
+      "expr": "addUserReferences",
+      "at": "config/grafana/oss.go:176"
+     },
+     {
+      "what": "helper",
+      "expr": "addUserReferences",
+      "at": "config/grafana/oss.go:177"
+     },
+     {
+      "what": "helper",
+      "expr": "addUserReferences",
+      "at": "config/grafana/oss.go:178"
+     }
+    ],
     "examples": [
      {
       "id": "oss/v1alpha1/organization",
       "at": "examples-generated/cluster/oss/v1alpha1/organization.yaml",
       "origin": "generated",
       "fields": [
+       "create_users",
+       "name"
+      ],
+      "refFields": [
        "admin_user",
        "admins",
-       "create_users",
        "editors",
-       "name",
        "viewers"
       ]
      }
+    ]
+   },
+   "targetsOurs": {
+    "grafana_user": [
+     "user.grafana.hfl.dev/User"
     ]
    }
   },
@@ -3527,11 +4256,19 @@
     "generated": true,
     "references": [
      {
+      "field": "home_dashboard_uid",
+      "target": "grafana_dashboard",
+      "targetKind": "oss.grafana.crossplane.io/Dashboard",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"uid\")",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_organizationpreferences_types.go:105"
+     },
+     {
       "field": "org_id",
       "target": "grafana_organization",
       "targetKind": "oss.grafana.crossplane.io/Organization",
       "source": "inferred",
-      "at": "apis/cluster/oss/v1alpha1/zz_organizationpreferences_types.go:89"
+      "at": "apis/cluster/oss/v1alpha1/zz_organizationpreferences_types.go:113"
      }
     ],
     "examples": [
@@ -3567,11 +4304,66 @@
     "generated": true,
     "references": [
      {
+      "field": "dashboard_uid",
+      "target": "grafana_dashboard",
+      "targetKind": "oss.grafana.crossplane.io/Dashboard",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"uid\")",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_dashboardpermissionitem_types.go:195"
+     },
+     {
+      "field": "observed_organization_user",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.OrganizationUser",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_dashboardpermissionitem_types.go:204"
+     },
+     {
+      "field": "observed_team",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.Team",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_dashboardpermissionitem_types.go:221"
+     },
+     {
+      "field": "observed_user",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.User",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_dashboardpermissionitem_types.go:238"
+     },
+     {
       "field": "org_id",
       "target": "grafana_organization",
       "targetKind": "oss.grafana.crossplane.io/Organization",
       "source": "inferred",
-      "at": "apis/cluster/oss/v1alpha1/zz_dashboardpermissionitem_types.go:97"
+      "at": "apis/cluster/oss/v1alpha1/zz_dashboardpermissionitem_types.go:254"
+     },
+     {
+      "field": "team",
+      "target": "grafana_team",
+      "targetKind": "oss.grafana.crossplane.io/Team",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_dashboardpermissionitem_types.go:280"
+     },
+     {
+      "field": "user",
+      "target": "grafana_user",
+      "targetKind": "oss.grafana.crossplane.io/User",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_dashboardpermissionitem_types.go:296"
+     }
+    ],
+    "customCode": [
+     {
+      "what": "helper",
+      "expr": "addObservedReference",
+      "at": "config/grafana/oss.go:41"
+     },
+     {
+      "what": "helper",
+      "expr": "addUserReferences",
+      "at": "config/grafana/oss.go:46"
      }
     ],
     "examples": [
@@ -3585,7 +4377,6 @@
        "grafana_user"
       ],
       "fields": [
-       "dashboard_uid",
        "permission",
        "role"
       ]
@@ -3595,6 +4386,12 @@
    "targetsOurs": {
     "grafana_organization": [
      "organization.grafana.hfl.dev/Organization"
+    ],
+    "grafana_team": [
+     "team.grafana.hfl.dev/Team"
+    ],
+    "grafana_user": [
+     "user.grafana.hfl.dev/User"
     ]
    }
   },
@@ -3617,7 +4414,7 @@
       "targetKind": "oss.grafana.crossplane.io/DataSource",
       "extractor": "optionalFieldExtractor(\"uid\")",
       "source": "both",
-      "at": "config/grafana/enterprise.go:18"
+      "at": "config/grafana/enterprise.go:20"
      },
      {
       "field": "org_id",
@@ -3627,18 +4424,51 @@
       "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermission_types.go:110"
      },
      {
+      "field": "permissions.observed_organization_user_id",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.OrganizationUser",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermission_types.go:260"
+     },
+     {
+      "field": "permissions.observed_team_id",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.Team",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermission_types.go:277"
+     },
+     {
+      "field": "permissions.observed_user_id",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.User",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermission_types.go:294"
+     },
+     {
       "field": "permissions.team_id",
       "target": "grafana_team",
       "targetKind": "oss.grafana.crossplane.io/Team",
-      "source": "both",
-      "at": "config/grafana/enterprise.go:24"
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermission_types.go:315"
      },
      {
       "field": "permissions.user_id",
       "target": "grafana_user",
       "targetKind": "oss.grafana.crossplane.io/User",
-      "source": "both",
-      "at": "config/grafana/enterprise.go:29"
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermission_types.go:331"
+     }
+    ],
+    "customCode": [
+     {
+      "what": "helper",
+      "expr": "addObservedReference",
+      "at": "config/grafana/enterprise.go:26"
+     },
+     {
+      "what": "helper",
+      "expr": "addUserReferences",
+      "at": "config/grafana/enterprise.go:31"
      }
     ],
     "examples": [
@@ -3695,28 +4525,61 @@
       "targetKind": "oss.grafana.crossplane.io/DataSource",
       "extractor": "optionalFieldExtractor(\"uid\")",
       "source": "both",
-      "at": "config/grafana/enterprise.go:36"
+      "at": "config/grafana/enterprise.go:34"
+     },
+     {
+      "field": "observed_organization_user",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.OrganizationUser",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermissionitem_types.go:217"
+     },
+     {
+      "field": "observed_team",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.Team",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermissionitem_types.go:234"
+     },
+     {
+      "field": "observed_user",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.User",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermissionitem_types.go:251"
      },
      {
       "field": "org_id",
       "target": "grafana_organization",
       "targetKind": "oss.grafana.crossplane.io/Organization",
       "source": "inferred",
-      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermissionitem_types.go:156"
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermissionitem_types.go:267"
      },
      {
       "field": "team",
       "target": "grafana_team",
       "targetKind": "oss.grafana.crossplane.io/Team",
-      "source": "both",
-      "at": "config/grafana/enterprise.go:42"
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermissionitem_types.go:293"
      },
      {
       "field": "user",
       "target": "grafana_user",
       "targetKind": "oss.grafana.crossplane.io/User",
-      "source": "both",
-      "at": "config/grafana/enterprise.go:47"
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermissionitem_types.go:309"
+     }
+    ],
+    "customCode": [
+     {
+      "what": "helper",
+      "expr": "addObservedReference",
+      "at": "config/grafana/enterprise.go:40"
+     },
+     {
+      "what": "helper",
+      "expr": "addUserReferences",
+      "at": "config/grafana/enterprise.go:45"
      }
     ],
     "examples": [
@@ -3765,11 +4628,66 @@
     "generated": true,
     "references": [
      {
+      "field": "folder_uid",
+      "target": "grafana_folder",
+      "targetKind": "oss.grafana.crossplane.io/Folder",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"uid\")",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_folderpermissionitem_types.go:195"
+     },
+     {
+      "field": "observed_organization_user",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.OrganizationUser",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_folderpermissionitem_types.go:204"
+     },
+     {
+      "field": "observed_team",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.Team",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_folderpermissionitem_types.go:221"
+     },
+     {
+      "field": "observed_user",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.User",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_folderpermissionitem_types.go:238"
+     },
+     {
       "field": "org_id",
       "target": "grafana_organization",
       "targetKind": "oss.grafana.crossplane.io/Organization",
       "source": "inferred",
-      "at": "apis/cluster/oss/v1alpha1/zz_folderpermissionitem_types.go:97"
+      "at": "apis/cluster/oss/v1alpha1/zz_folderpermissionitem_types.go:254"
+     },
+     {
+      "field": "team",
+      "target": "grafana_team",
+      "targetKind": "oss.grafana.crossplane.io/Team",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_folderpermissionitem_types.go:280"
+     },
+     {
+      "field": "user",
+      "target": "grafana_user",
+      "targetKind": "oss.grafana.crossplane.io/User",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_folderpermissionitem_types.go:296"
+     }
+    ],
+    "customCode": [
+     {
+      "what": "helper",
+      "expr": "addObservedReference",
+      "at": "config/grafana/oss.go:94"
+     },
+     {
+      "what": "helper",
+      "expr": "addUserReferences",
+      "at": "config/grafana/oss.go:99"
      }
     ],
     "examples": [
@@ -3783,7 +4701,6 @@
        "grafana_user"
       ],
       "fields": [
-       "folder_uid",
        "permission",
        "role"
       ]
@@ -3793,6 +4710,12 @@
    "targetsOurs": {
     "grafana_organization": [
      "organization.grafana.hfl.dev/Organization"
+    ],
+    "grafana_team": [
+     "team.grafana.hfl.dev/Team"
+    ],
+    "grafana_user": [
+     "user.grafana.hfl.dev/User"
     ]
    }
   },
@@ -3817,25 +4740,58 @@
       "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermission_types.go:79"
      },
      {
+      "field": "permissions.observed_organization_user_id",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.OrganizationUser",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermission_types.go:232"
+     },
+     {
+      "field": "permissions.observed_team_id",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.Team",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermission_types.go:249"
+     },
+     {
+      "field": "permissions.observed_user_id",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.User",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermission_types.go:266"
+     },
+     {
       "field": "permissions.team_id",
       "target": "grafana_team",
       "targetKind": "oss.grafana.crossplane.io/Team",
-      "source": "both",
-      "at": "config/grafana/oss.go:97"
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermission_types.go:287"
      },
      {
       "field": "permissions.user_id",
       "target": "grafana_user",
       "targetKind": "oss.grafana.crossplane.io/User",
-      "source": "both",
-      "at": "config/grafana/oss.go:102"
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermission_types.go:303"
      },
      {
       "field": "service_account_id",
       "target": "grafana_service_account",
       "targetKind": "oss.grafana.crossplane.io/ServiceAccount",
       "source": "both",
-      "at": "config/grafana/oss.go:92"
+      "at": "config/grafana/oss.go:110"
+     }
+    ],
+    "customCode": [
+     {
+      "what": "helper",
+      "expr": "addObservedReference",
+      "at": "config/grafana/oss.go:115"
+     },
+     {
+      "what": "helper",
+      "expr": "addUserReferences",
+      "at": "config/grafana/oss.go:120"
      }
     ],
     "examples": [
@@ -3886,11 +4842,65 @@
     "generated": true,
     "references": [
      {
+      "field": "observed_organization_user",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.OrganizationUser",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermissionitem_types.go:178"
+     },
+     {
+      "field": "observed_team",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.Team",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermissionitem_types.go:195"
+     },
+     {
+      "field": "observed_user",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.User",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermissionitem_types.go:212"
+     },
+     {
       "field": "org_id",
       "target": "grafana_organization",
       "targetKind": "oss.grafana.crossplane.io/Organization",
       "source": "inferred",
-      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermissionitem_types.go:84"
+      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermissionitem_types.go:228"
+     },
+     {
+      "field": "service_account_id",
+      "target": "grafana_service_account",
+      "targetKind": "oss.grafana.crossplane.io/ServiceAccount",
+      "source": "both",
+      "at": "config/grafana/oss.go:123"
+     },
+     {
+      "field": "team",
+      "target": "grafana_team",
+      "targetKind": "oss.grafana.crossplane.io/Team",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermissionitem_types.go:265"
+     },
+     {
+      "field": "user",
+      "target": "grafana_user",
+      "targetKind": "oss.grafana.crossplane.io/User",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermissionitem_types.go:281"
+     }
+    ],
+    "customCode": [
+     {
+      "what": "helper",
+      "expr": "addObservedReference",
+      "at": "config/grafana/oss.go:128"
+     },
+     {
+      "what": "helper",
+      "expr": "addUserReferences",
+      "at": "config/grafana/oss.go:133"
      }
     ],
     "examples": [
@@ -3904,7 +4914,9 @@
        "grafana_user"
       ],
       "fields": [
-       "permission",
+       "permission"
+      ],
+      "refFields": [
        "service_account_id",
        "team"
       ]
@@ -3914,6 +4926,12 @@
    "targetsOurs": {
     "grafana_organization": [
      "organization.grafana.hfl.dev/Organization"
+    ],
+    "grafana_team": [
+     "team.grafana.hfl.dev/Team"
+    ],
+    "grafana_user": [
+     "user.grafana.hfl.dev/User"
     ]
    }
   },
@@ -3931,11 +4949,66 @@
     "generated": true,
     "references": [
      {
+      "field": "dashboard_uid",
+      "target": "grafana_dashboard",
+      "targetKind": "oss.grafana.crossplane.io/Dashboard",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"uid\")",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_dashboardpermissionitem_types.go:195"
+     },
+     {
+      "field": "observed_organization_user",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.OrganizationUser",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_dashboardpermissionitem_types.go:204"
+     },
+     {
+      "field": "observed_team",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.Team",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_dashboardpermissionitem_types.go:221"
+     },
+     {
+      "field": "observed_user",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.User",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_dashboardpermissionitem_types.go:238"
+     },
+     {
       "field": "org_id",
       "target": "grafana_organization",
       "targetKind": "oss.grafana.crossplane.io/Organization",
       "source": "inferred",
-      "at": "apis/cluster/oss/v1alpha1/zz_dashboardpermissionitem_types.go:97"
+      "at": "apis/cluster/oss/v1alpha1/zz_dashboardpermissionitem_types.go:254"
+     },
+     {
+      "field": "team",
+      "target": "grafana_team",
+      "targetKind": "oss.grafana.crossplane.io/Team",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_dashboardpermissionitem_types.go:280"
+     },
+     {
+      "field": "user",
+      "target": "grafana_user",
+      "targetKind": "oss.grafana.crossplane.io/User",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_dashboardpermissionitem_types.go:296"
+     }
+    ],
+    "customCode": [
+     {
+      "what": "helper",
+      "expr": "addObservedReference",
+      "at": "config/grafana/oss.go:41"
+     },
+     {
+      "what": "helper",
+      "expr": "addUserReferences",
+      "at": "config/grafana/oss.go:46"
      }
     ],
     "examples": [
@@ -3949,7 +5022,6 @@
        "grafana_user"
       ],
       "fields": [
-       "dashboard_uid",
        "permission",
        "role"
       ]
@@ -3959,6 +5031,12 @@
    "targetsOurs": {
     "grafana_organization": [
      "organization.grafana.hfl.dev/Organization"
+    ],
+    "grafana_team": [
+     "team.grafana.hfl.dev/Team"
+    ],
+    "grafana_user": [
+     "user.grafana.hfl.dev/User"
     ]
    }
   },
@@ -3981,7 +5059,7 @@
       "targetKind": "oss.grafana.crossplane.io/DataSource",
       "extractor": "optionalFieldExtractor(\"uid\")",
       "source": "both",
-      "at": "config/grafana/enterprise.go:18"
+      "at": "config/grafana/enterprise.go:20"
      },
      {
       "field": "org_id",
@@ -3991,18 +5069,51 @@
       "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermission_types.go:110"
      },
      {
+      "field": "permissions.observed_organization_user_id",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.OrganizationUser",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermission_types.go:260"
+     },
+     {
+      "field": "permissions.observed_team_id",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.Team",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermission_types.go:277"
+     },
+     {
+      "field": "permissions.observed_user_id",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.User",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermission_types.go:294"
+     },
+     {
       "field": "permissions.team_id",
       "target": "grafana_team",
       "targetKind": "oss.grafana.crossplane.io/Team",
-      "source": "both",
-      "at": "config/grafana/enterprise.go:24"
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermission_types.go:315"
      },
      {
       "field": "permissions.user_id",
       "target": "grafana_user",
       "targetKind": "oss.grafana.crossplane.io/User",
-      "source": "both",
-      "at": "config/grafana/enterprise.go:29"
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermission_types.go:331"
+     }
+    ],
+    "customCode": [
+     {
+      "what": "helper",
+      "expr": "addObservedReference",
+      "at": "config/grafana/enterprise.go:26"
+     },
+     {
+      "what": "helper",
+      "expr": "addUserReferences",
+      "at": "config/grafana/enterprise.go:31"
      }
     ],
     "examples": [
@@ -4059,28 +5170,61 @@
       "targetKind": "oss.grafana.crossplane.io/DataSource",
       "extractor": "optionalFieldExtractor(\"uid\")",
       "source": "both",
-      "at": "config/grafana/enterprise.go:36"
+      "at": "config/grafana/enterprise.go:34"
+     },
+     {
+      "field": "observed_organization_user",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.OrganizationUser",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermissionitem_types.go:217"
+     },
+     {
+      "field": "observed_team",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.Team",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermissionitem_types.go:234"
+     },
+     {
+      "field": "observed_user",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.User",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermissionitem_types.go:251"
      },
      {
       "field": "org_id",
       "target": "grafana_organization",
       "targetKind": "oss.grafana.crossplane.io/Organization",
       "source": "inferred",
-      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermissionitem_types.go:156"
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermissionitem_types.go:267"
      },
      {
       "field": "team",
       "target": "grafana_team",
       "targetKind": "oss.grafana.crossplane.io/Team",
-      "source": "both",
-      "at": "config/grafana/enterprise.go:42"
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermissionitem_types.go:293"
      },
      {
       "field": "user",
       "target": "grafana_user",
       "targetKind": "oss.grafana.crossplane.io/User",
-      "source": "both",
-      "at": "config/grafana/enterprise.go:47"
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermissionitem_types.go:309"
+     }
+    ],
+    "customCode": [
+     {
+      "what": "helper",
+      "expr": "addObservedReference",
+      "at": "config/grafana/enterprise.go:40"
+     },
+     {
+      "what": "helper",
+      "expr": "addUserReferences",
+      "at": "config/grafana/enterprise.go:45"
      }
     ],
     "examples": [
@@ -4129,11 +5273,66 @@
     "generated": true,
     "references": [
      {
+      "field": "folder_uid",
+      "target": "grafana_folder",
+      "targetKind": "oss.grafana.crossplane.io/Folder",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"uid\")",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_folderpermissionitem_types.go:195"
+     },
+     {
+      "field": "observed_organization_user",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.OrganizationUser",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_folderpermissionitem_types.go:204"
+     },
+     {
+      "field": "observed_team",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.Team",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_folderpermissionitem_types.go:221"
+     },
+     {
+      "field": "observed_user",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.User",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_folderpermissionitem_types.go:238"
+     },
+     {
       "field": "org_id",
       "target": "grafana_organization",
       "targetKind": "oss.grafana.crossplane.io/Organization",
       "source": "inferred",
-      "at": "apis/cluster/oss/v1alpha1/zz_folderpermissionitem_types.go:97"
+      "at": "apis/cluster/oss/v1alpha1/zz_folderpermissionitem_types.go:254"
+     },
+     {
+      "field": "team",
+      "target": "grafana_team",
+      "targetKind": "oss.grafana.crossplane.io/Team",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_folderpermissionitem_types.go:280"
+     },
+     {
+      "field": "user",
+      "target": "grafana_user",
+      "targetKind": "oss.grafana.crossplane.io/User",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_folderpermissionitem_types.go:296"
+     }
+    ],
+    "customCode": [
+     {
+      "what": "helper",
+      "expr": "addObservedReference",
+      "at": "config/grafana/oss.go:94"
+     },
+     {
+      "what": "helper",
+      "expr": "addUserReferences",
+      "at": "config/grafana/oss.go:99"
      }
     ],
     "examples": [
@@ -4147,7 +5346,6 @@
        "grafana_user"
       ],
       "fields": [
-       "folder_uid",
        "permission",
        "role"
       ]
@@ -4157,6 +5355,12 @@
    "targetsOurs": {
     "grafana_organization": [
      "organization.grafana.hfl.dev/Organization"
+    ],
+    "grafana_team": [
+     "team.grafana.hfl.dev/Team"
+    ],
+    "grafana_user": [
+     "user.grafana.hfl.dev/User"
     ]
    }
   },
@@ -4181,25 +5385,58 @@
       "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermission_types.go:79"
      },
      {
+      "field": "permissions.observed_organization_user_id",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.OrganizationUser",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermission_types.go:232"
+     },
+     {
+      "field": "permissions.observed_team_id",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.Team",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermission_types.go:249"
+     },
+     {
+      "field": "permissions.observed_user_id",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.User",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermission_types.go:266"
+     },
+     {
       "field": "permissions.team_id",
       "target": "grafana_team",
       "targetKind": "oss.grafana.crossplane.io/Team",
-      "source": "both",
-      "at": "config/grafana/oss.go:97"
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermission_types.go:287"
      },
      {
       "field": "permissions.user_id",
       "target": "grafana_user",
       "targetKind": "oss.grafana.crossplane.io/User",
-      "source": "both",
-      "at": "config/grafana/oss.go:102"
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermission_types.go:303"
      },
      {
       "field": "service_account_id",
       "target": "grafana_service_account",
       "targetKind": "oss.grafana.crossplane.io/ServiceAccount",
       "source": "both",
-      "at": "config/grafana/oss.go:92"
+      "at": "config/grafana/oss.go:110"
+     }
+    ],
+    "customCode": [
+     {
+      "what": "helper",
+      "expr": "addObservedReference",
+      "at": "config/grafana/oss.go:115"
+     },
+     {
+      "what": "helper",
+      "expr": "addUserReferences",
+      "at": "config/grafana/oss.go:120"
      }
     ],
     "examples": [
@@ -4250,11 +5487,65 @@
     "generated": true,
     "references": [
      {
+      "field": "observed_organization_user",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.OrganizationUser",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermissionitem_types.go:178"
+     },
+     {
+      "field": "observed_team",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.Team",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermissionitem_types.go:195"
+     },
+     {
+      "field": "observed_user",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.User",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermissionitem_types.go:212"
+     },
+     {
       "field": "org_id",
       "target": "grafana_organization",
       "targetKind": "oss.grafana.crossplane.io/Organization",
       "source": "inferred",
-      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermissionitem_types.go:84"
+      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermissionitem_types.go:228"
+     },
+     {
+      "field": "service_account_id",
+      "target": "grafana_service_account",
+      "targetKind": "oss.grafana.crossplane.io/ServiceAccount",
+      "source": "both",
+      "at": "config/grafana/oss.go:123"
+     },
+     {
+      "field": "team",
+      "target": "grafana_team",
+      "targetKind": "oss.grafana.crossplane.io/Team",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermissionitem_types.go:265"
+     },
+     {
+      "field": "user",
+      "target": "grafana_user",
+      "targetKind": "oss.grafana.crossplane.io/User",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermissionitem_types.go:281"
+     }
+    ],
+    "customCode": [
+     {
+      "what": "helper",
+      "expr": "addObservedReference",
+      "at": "config/grafana/oss.go:128"
+     },
+     {
+      "what": "helper",
+      "expr": "addUserReferences",
+      "at": "config/grafana/oss.go:133"
      }
     ],
     "examples": [
@@ -4268,7 +5559,9 @@
        "grafana_user"
       ],
       "fields": [
-       "permission",
+       "permission"
+      ],
+      "refFields": [
        "service_account_id",
        "team"
       ]
@@ -4278,6 +5571,12 @@
    "targetsOurs": {
     "grafana_organization": [
      "organization.grafana.hfl.dev/Organization"
+    ],
+    "grafana_team": [
+     "team.grafana.hfl.dev/Team"
+    ],
+    "grafana_user": [
+     "user.grafana.hfl.dev/User"
     ]
    }
   },
@@ -4295,11 +5594,66 @@
     "generated": true,
     "references": [
      {
+      "field": "dashboard_uid",
+      "target": "grafana_dashboard",
+      "targetKind": "oss.grafana.crossplane.io/Dashboard",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"uid\")",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_dashboardpermissionitem_types.go:195"
+     },
+     {
+      "field": "observed_organization_user",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.OrganizationUser",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_dashboardpermissionitem_types.go:204"
+     },
+     {
+      "field": "observed_team",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.Team",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_dashboardpermissionitem_types.go:221"
+     },
+     {
+      "field": "observed_user",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.User",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_dashboardpermissionitem_types.go:238"
+     },
+     {
       "field": "org_id",
       "target": "grafana_organization",
       "targetKind": "oss.grafana.crossplane.io/Organization",
       "source": "inferred",
-      "at": "apis/cluster/oss/v1alpha1/zz_dashboardpermissionitem_types.go:97"
+      "at": "apis/cluster/oss/v1alpha1/zz_dashboardpermissionitem_types.go:254"
+     },
+     {
+      "field": "team",
+      "target": "grafana_team",
+      "targetKind": "oss.grafana.crossplane.io/Team",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_dashboardpermissionitem_types.go:280"
+     },
+     {
+      "field": "user",
+      "target": "grafana_user",
+      "targetKind": "oss.grafana.crossplane.io/User",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_dashboardpermissionitem_types.go:296"
+     }
+    ],
+    "customCode": [
+     {
+      "what": "helper",
+      "expr": "addObservedReference",
+      "at": "config/grafana/oss.go:41"
+     },
+     {
+      "what": "helper",
+      "expr": "addUserReferences",
+      "at": "config/grafana/oss.go:46"
      }
     ],
     "examples": [
@@ -4313,7 +5667,6 @@
        "grafana_user"
       ],
       "fields": [
-       "dashboard_uid",
        "permission",
        "role"
       ]
@@ -4323,6 +5676,12 @@
    "targetsOurs": {
     "grafana_organization": [
      "organization.grafana.hfl.dev/Organization"
+    ],
+    "grafana_team": [
+     "team.grafana.hfl.dev/Team"
+    ],
+    "grafana_user": [
+     "user.grafana.hfl.dev/User"
     ]
    }
   },
@@ -4345,7 +5704,7 @@
       "targetKind": "oss.grafana.crossplane.io/DataSource",
       "extractor": "optionalFieldExtractor(\"uid\")",
       "source": "both",
-      "at": "config/grafana/enterprise.go:18"
+      "at": "config/grafana/enterprise.go:20"
      },
      {
       "field": "org_id",
@@ -4355,18 +5714,51 @@
       "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermission_types.go:110"
      },
      {
+      "field": "permissions.observed_organization_user_id",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.OrganizationUser",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermission_types.go:260"
+     },
+     {
+      "field": "permissions.observed_team_id",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.Team",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermission_types.go:277"
+     },
+     {
+      "field": "permissions.observed_user_id",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.User",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermission_types.go:294"
+     },
+     {
       "field": "permissions.team_id",
       "target": "grafana_team",
       "targetKind": "oss.grafana.crossplane.io/Team",
-      "source": "both",
-      "at": "config/grafana/enterprise.go:24"
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermission_types.go:315"
      },
      {
       "field": "permissions.user_id",
       "target": "grafana_user",
       "targetKind": "oss.grafana.crossplane.io/User",
-      "source": "both",
-      "at": "config/grafana/enterprise.go:29"
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermission_types.go:331"
+     }
+    ],
+    "customCode": [
+     {
+      "what": "helper",
+      "expr": "addObservedReference",
+      "at": "config/grafana/enterprise.go:26"
+     },
+     {
+      "what": "helper",
+      "expr": "addUserReferences",
+      "at": "config/grafana/enterprise.go:31"
      }
     ],
     "examples": [
@@ -4423,28 +5815,61 @@
       "targetKind": "oss.grafana.crossplane.io/DataSource",
       "extractor": "optionalFieldExtractor(\"uid\")",
       "source": "both",
-      "at": "config/grafana/enterprise.go:36"
+      "at": "config/grafana/enterprise.go:34"
+     },
+     {
+      "field": "observed_organization_user",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.OrganizationUser",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermissionitem_types.go:217"
+     },
+     {
+      "field": "observed_team",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.Team",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermissionitem_types.go:234"
+     },
+     {
+      "field": "observed_user",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.User",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermissionitem_types.go:251"
      },
      {
       "field": "org_id",
       "target": "grafana_organization",
       "targetKind": "oss.grafana.crossplane.io/Organization",
       "source": "inferred",
-      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermissionitem_types.go:156"
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermissionitem_types.go:267"
      },
      {
       "field": "team",
       "target": "grafana_team",
       "targetKind": "oss.grafana.crossplane.io/Team",
-      "source": "both",
-      "at": "config/grafana/enterprise.go:42"
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermissionitem_types.go:293"
      },
      {
       "field": "user",
       "target": "grafana_user",
       "targetKind": "oss.grafana.crossplane.io/User",
-      "source": "both",
-      "at": "config/grafana/enterprise.go:47"
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_datasourcepermissionitem_types.go:309"
+     }
+    ],
+    "customCode": [
+     {
+      "what": "helper",
+      "expr": "addObservedReference",
+      "at": "config/grafana/enterprise.go:40"
+     },
+     {
+      "what": "helper",
+      "expr": "addUserReferences",
+      "at": "config/grafana/enterprise.go:45"
      }
     ],
     "examples": [
@@ -4493,11 +5918,66 @@
     "generated": true,
     "references": [
      {
+      "field": "folder_uid",
+      "target": "grafana_folder",
+      "targetKind": "oss.grafana.crossplane.io/Folder",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"uid\")",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_folderpermissionitem_types.go:195"
+     },
+     {
+      "field": "observed_organization_user",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.OrganizationUser",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_folderpermissionitem_types.go:204"
+     },
+     {
+      "field": "observed_team",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.Team",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_folderpermissionitem_types.go:221"
+     },
+     {
+      "field": "observed_user",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.User",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_folderpermissionitem_types.go:238"
+     },
+     {
       "field": "org_id",
       "target": "grafana_organization",
       "targetKind": "oss.grafana.crossplane.io/Organization",
       "source": "inferred",
-      "at": "apis/cluster/oss/v1alpha1/zz_folderpermissionitem_types.go:97"
+      "at": "apis/cluster/oss/v1alpha1/zz_folderpermissionitem_types.go:254"
+     },
+     {
+      "field": "team",
+      "target": "grafana_team",
+      "targetKind": "oss.grafana.crossplane.io/Team",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_folderpermissionitem_types.go:280"
+     },
+     {
+      "field": "user",
+      "target": "grafana_user",
+      "targetKind": "oss.grafana.crossplane.io/User",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_folderpermissionitem_types.go:296"
+     }
+    ],
+    "customCode": [
+     {
+      "what": "helper",
+      "expr": "addObservedReference",
+      "at": "config/grafana/oss.go:94"
+     },
+     {
+      "what": "helper",
+      "expr": "addUserReferences",
+      "at": "config/grafana/oss.go:99"
      }
     ],
     "examples": [
@@ -4511,7 +5991,6 @@
        "grafana_user"
       ],
       "fields": [
-       "folder_uid",
        "permission",
        "role"
       ]
@@ -4521,6 +6000,12 @@
    "targetsOurs": {
     "grafana_organization": [
      "organization.grafana.hfl.dev/Organization"
+    ],
+    "grafana_team": [
+     "team.grafana.hfl.dev/Team"
+    ],
+    "grafana_user": [
+     "user.grafana.hfl.dev/User"
     ]
    }
   },
@@ -4545,25 +6030,58 @@
       "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermission_types.go:79"
      },
      {
+      "field": "permissions.observed_organization_user_id",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.OrganizationUser",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermission_types.go:232"
+     },
+     {
+      "field": "permissions.observed_team_id",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.Team",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermission_types.go:249"
+     },
+     {
+      "field": "permissions.observed_user_id",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.User",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermission_types.go:266"
+     },
+     {
       "field": "permissions.team_id",
       "target": "grafana_team",
       "targetKind": "oss.grafana.crossplane.io/Team",
-      "source": "both",
-      "at": "config/grafana/oss.go:97"
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermission_types.go:287"
      },
      {
       "field": "permissions.user_id",
       "target": "grafana_user",
       "targetKind": "oss.grafana.crossplane.io/User",
-      "source": "both",
-      "at": "config/grafana/oss.go:102"
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermission_types.go:303"
      },
      {
       "field": "service_account_id",
       "target": "grafana_service_account",
       "targetKind": "oss.grafana.crossplane.io/ServiceAccount",
       "source": "both",
-      "at": "config/grafana/oss.go:92"
+      "at": "config/grafana/oss.go:110"
+     }
+    ],
+    "customCode": [
+     {
+      "what": "helper",
+      "expr": "addObservedReference",
+      "at": "config/grafana/oss.go:115"
+     },
+     {
+      "what": "helper",
+      "expr": "addUserReferences",
+      "at": "config/grafana/oss.go:120"
      }
     ],
     "examples": [
@@ -4614,11 +6132,65 @@
     "generated": true,
     "references": [
      {
+      "field": "observed_organization_user",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.OrganizationUser",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermissionitem_types.go:178"
+     },
+     {
+      "field": "observed_team",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.Team",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermissionitem_types.go:195"
+     },
+     {
+      "field": "observed_user",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.User",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermissionitem_types.go:212"
+     },
+     {
       "field": "org_id",
       "target": "grafana_organization",
       "targetKind": "oss.grafana.crossplane.io/Organization",
       "source": "inferred",
-      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermissionitem_types.go:84"
+      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermissionitem_types.go:228"
+     },
+     {
+      "field": "service_account_id",
+      "target": "grafana_service_account",
+      "targetKind": "oss.grafana.crossplane.io/ServiceAccount",
+      "source": "both",
+      "at": "config/grafana/oss.go:123"
+     },
+     {
+      "field": "team",
+      "target": "grafana_team",
+      "targetKind": "oss.grafana.crossplane.io/Team",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermissionitem_types.go:265"
+     },
+     {
+      "field": "user",
+      "target": "grafana_user",
+      "targetKind": "oss.grafana.crossplane.io/User",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_serviceaccountpermissionitem_types.go:281"
+     }
+    ],
+    "customCode": [
+     {
+      "what": "helper",
+      "expr": "addObservedReference",
+      "at": "config/grafana/oss.go:128"
+     },
+     {
+      "what": "helper",
+      "expr": "addUserReferences",
+      "at": "config/grafana/oss.go:133"
      }
     ],
     "examples": [
@@ -4632,7 +6204,9 @@
        "grafana_user"
       ],
       "fields": [
-       "permission",
+       "permission"
+      ],
+      "refFields": [
        "service_account_id",
        "team"
       ]
@@ -4642,6 +6216,12 @@
    "targetsOurs": {
     "grafana_organization": [
      "organization.grafana.hfl.dev/Organization"
+    ],
+    "grafana_team": [
+     "team.grafana.hfl.dev/Team"
+    ],
+    "grafana_user": [
+     "user.grafana.hfl.dev/User"
     ]
    }
   },
@@ -4702,18 +6282,19 @@
     "generated": true,
     "references": [
      {
-      "field": "dashboard_uid",
+      "field": "dashboards.uid",
       "target": "grafana_dashboard",
-      "extractor": "optionalFieldExtractor(\"uid\")",
-      "source": "config",
-      "at": "config/grafana/enterprise.go:54"
+      "targetKind": "oss.grafana.crossplane.io/Dashboard",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"uid\")",
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_report_types.go:88"
      },
      {
       "field": "org_id",
       "target": "grafana_organization",
       "targetKind": "oss.grafana.crossplane.io/Organization",
       "source": "inferred",
-      "at": "apis/cluster/enterprise/v1alpha1/zz_report_types.go:229"
+      "at": "apis/cluster/enterprise/v1alpha1/zz_report_types.go:253"
      }
     ],
     "examples": [
@@ -4726,7 +6307,6 @@
       ],
       "fields": [
        "dashboards",
-       "dashboards.uid",
        "name",
        "recipients",
        "schedule",
@@ -4766,7 +6346,7 @@
      {
       "what": "initializers",
       "expr": "append(r.InitializerFns, createroleInitializer)",
-      "at": "config/grafana/enterprise.go:62"
+      "at": "config/grafana/enterprise.go:51"
      }
     ],
     "examples": [
@@ -4807,15 +6387,36 @@
     "externalName": {
      "style": "custom",
      "expr": "ujconfig.ExternalName{ SetIdentifierArgumentFn: ujconfig.NopSetIdentifierArgument, GetExternalNameFn: func(tfstate map[string]any) (string, error) { roleUID, ok := tfstate[\"role_uid\"].(string) if !ok { return \"\", errors.New(\"cannot get role_uid attribute\") } return roleUID, nil }, GetIDFn: ujconfig.ExternalNameAsID, DisableNameInitializer: true, }",
-     "at": "config/grafana/enterprise.go:86"
+     "at": "config/grafana/enterprise.go:71"
     },
     "references": [
+     {
+      "field": "observed_organization_users",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.OrganizationUser",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OrgLocalIDExtractor()",
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_roleassignment_types.go:211"
+     },
+     {
+      "field": "observed_teams",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.Team",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_roleassignment_types.go:229"
+     },
+     {
+      "field": "observed_users",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.User",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OrgLocalIDExtractor()",
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_roleassignment_types.go:247"
+     },
      {
       "field": "org_id",
       "target": "grafana_organization",
       "targetKind": "oss.grafana.crossplane.io/Organization",
       "source": "inferred",
-      "at": "apis/cluster/enterprise/v1alpha1/zz_roleassignment_types.go:135"
+      "at": "apis/cluster/enterprise/v1alpha1/zz_roleassignment_types.go:255"
      },
      {
       "field": "role_uid",
@@ -4823,28 +6424,40 @@
       "targetKind": "enterprise.grafana.crossplane.io/Role",
       "extractor": "optionalFieldExtractor(\"uid\")",
       "source": "both",
-      "at": "config/grafana/enterprise.go:65"
+      "at": "config/grafana/enterprise.go:54"
      },
      {
       "field": "service_accounts",
       "target": "grafana_service_account",
       "targetKind": "oss.grafana.crossplane.io/ServiceAccount",
       "source": "both",
-      "at": "config/grafana/enterprise.go:71"
+      "at": "config/grafana/enterprise.go:60"
      },
      {
       "field": "teams",
       "target": "grafana_team",
       "targetKind": "oss.grafana.crossplane.io/Team",
-      "source": "both",
-      "at": "config/grafana/enterprise.go:76"
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_roleassignment_types.go:314"
      },
      {
       "field": "users",
       "target": "grafana_user",
       "targetKind": "oss.grafana.crossplane.io/User",
-      "source": "both",
-      "at": "config/grafana/enterprise.go:81"
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_roleassignment_types.go:331"
+     }
+    ],
+    "customCode": [
+     {
+      "what": "helper",
+      "expr": "addObservedListReference",
+      "at": "config/grafana/enterprise.go:65"
+     },
+     {
+      "what": "helper",
+      "expr": "addUserReferences",
+      "at": "config/grafana/enterprise.go:70"
      }
     ],
     "examples": [
@@ -4896,15 +6509,36 @@
     "externalName": {
      "style": "custom",
      "expr": "ujconfig.ExternalName{ SetIdentifierArgumentFn: ujconfig.NopSetIdentifierArgument, GetExternalNameFn: func(tfstate map[string]any) (string, error) { roleUID, ok := tfstate[\"role_uid\"].(string) if !ok { return \"\", errors.New(\"cannot get role_uid attribute\") } if serviceAccountID, ok := tfstate[\"service_account_id\"].(string); ok { return fmt.Sprintf(\"%s:service_account:%s\", roleUID, serviceAccountID…",
-     "at": "config/grafana/enterprise.go:138"
+     "at": "config/grafana/enterprise.go:119"
     },
     "references": [
+     {
+      "field": "observed_organization_user_id",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.OrganizationUser",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OrgLocalIDExtractor()",
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_roleassignmentitem_types.go:190"
+     },
+     {
+      "field": "observed_team_id",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.Team",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_roleassignmentitem_types.go:207"
+     },
+     {
+      "field": "observed_user_id",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.User",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OrgLocalIDExtractor()",
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_roleassignmentitem_types.go:224"
+     },
      {
       "field": "org_id",
       "target": "grafana_organization",
       "targetKind": "oss.grafana.crossplane.io/Organization",
       "source": "inferred",
-      "at": "apis/cluster/enterprise/v1alpha1/zz_roleassignmentitem_types.go:129"
+      "at": "apis/cluster/enterprise/v1alpha1/zz_roleassignmentitem_types.go:240"
      },
      {
       "field": "role_uid",
@@ -4912,35 +6546,45 @@
       "targetKind": "enterprise.grafana.crossplane.io/Role",
       "extractor": "optionalFieldExtractor(\"uid\")",
       "source": "both",
-      "at": "config/grafana/enterprise.go:100"
+      "at": "config/grafana/enterprise.go:85"
      },
      {
       "field": "service_account_id",
       "target": "grafana_service_account",
       "targetKind": "oss.grafana.crossplane.io/ServiceAccount",
       "source": "both",
-      "at": "config/grafana/enterprise.go:106"
+      "at": "config/grafana/enterprise.go:91"
      },
      {
       "field": "team_id",
       "target": "grafana_team",
       "targetKind": "oss.grafana.crossplane.io/Team",
-      "source": "both",
-      "at": "config/grafana/enterprise.go:111"
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_roleassignmentitem_types.go:289"
      },
      {
       "field": "user_id",
       "target": "grafana_user",
       "targetKind": "oss.grafana.crossplane.io/User",
-      "source": "both",
-      "at": "config/grafana/enterprise.go:116"
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_roleassignmentitem_types.go:305"
      }
     ],
     "customCode": [
      {
+      "what": "helper",
+      "expr": "addObservedReference",
+      "at": "config/grafana/enterprise.go:96"
+     },
+     {
+      "what": "helper",
+      "expr": "addUserReferences",
+      "at": "config/grafana/enterprise.go:101"
+     },
+     {
       "what": "custom diff",
       "expr": "func literal",
-      "at": "config/grafana/enterprise.go:121"
+      "at": "config/grafana/enterprise.go:102"
      }
     ],
     "examples": [
@@ -5027,6 +6671,15 @@
     "kind": "ServiceAccountRotatingToken",
     "tested": true,
     "generated": true,
+    "references": [
+     {
+      "field": "service_account_id",
+      "target": "grafana_service_account",
+      "targetKind": "oss.grafana.crossplane.io/ServiceAccount",
+      "source": "both",
+      "at": "config/grafana/oss.go:136"
+     }
+    ],
     "examples": [
      {
       "id": "oss/v1alpha1/serviceaccountrotatingtoken",
@@ -5038,7 +6691,9 @@
       "fields": [
        "early_rotation_window_seconds",
        "name_prefix",
-       "seconds_to_live",
+       "seconds_to_live"
+      ],
+      "refFields": [
        "service_account_id"
       ]
      }
@@ -5064,7 +6719,15 @@
       "targetKind": "oss.grafana.crossplane.io/DataSource",
       "extractor": "optionalFieldExtractor(\"uid\")",
       "source": "both",
-      "at": "config/grafana/slo.go:13"
+      "at": "config/grafana/slo.go:14"
+     },
+     {
+      "field": "folder_uid",
+      "target": "grafana_folder",
+      "targetKind": "oss.grafana.crossplane.io/Folder",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"uid\")",
+      "source": "inferred",
+      "at": "apis/cluster/slo/v1alpha1/zz_slo_types.go:780"
      }
     ],
     "examples": [
@@ -5150,6 +6813,16 @@
     "kind": "Check",
     "tested": true,
     "generated": true,
+    "references": [
+     {
+      "field": "folder_uid",
+      "target": "grafana_folder",
+      "targetKind": "oss.grafana.crossplane.io/Folder",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"uid\")",
+      "source": "inferred",
+      "at": "apis/cluster/sm/v1alpha1/zz_check_types.go:384"
+     }
+    ],
     "examples": [
      {
       "id": "sm/v1alpha1/check",
@@ -5187,7 +6860,7 @@
       "targetKind": "sm.grafana.crossplane.io/Check",
       "extractor": "optionalFieldExtractor(\"id\")",
       "source": "both",
-      "at": "config/grafana/sm.go:43"
+      "at": "config/grafana/sm.go:47"
      }
     ],
     "examples": [
@@ -5262,16 +6935,45 @@
       "field": "members",
       "target": "grafana_user",
       "targetKind": "oss.grafana.crossplane.io/User",
-      "extractor": "fieldExtractor(\"email\")",
-      "source": "both",
-      "at": "config/grafana/oss.go:133"
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.FieldExtractor(\"email\")",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_team_types.go:289"
+     },
+     {
+      "field": "observed_organization_user_members",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.OrganizationUser",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"email\")",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_team_types.go:320"
+     },
+     {
+      "field": "observed_user_members",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.User",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"email\")",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_team_types.go:330"
      },
      {
       "field": "org_id",
       "target": "grafana_organization",
       "targetKind": "oss.grafana.crossplane.io/Organization",
       "source": "inferred",
-      "at": "apis/cluster/oss/v1alpha1/zz_team_types.go:234"
+      "at": "apis/cluster/oss/v1alpha1/zz_team_types.go:338"
+     },
+     {
+      "field": "preferences.home_dashboard_uid",
+      "target": "grafana_dashboard",
+      "targetKind": "oss.grafana.crossplane.io/Dashboard",
+      "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OptionalFieldExtractor(\"uid\")",
+      "source": "inferred",
+      "at": "apis/cluster/oss/v1alpha1/zz_team_types.go:83"
+     }
+    ],
+    "customCode": [
+     {
+      "what": "helper",
+      "expr": "addUserReferences",
+      "at": "config/grafana/oss.go:170"
      }
     ],
     "examples": [
@@ -5354,11 +7056,25 @@
     "generated": true,
     "references": [
      {
+      "field": "observed_team_id",
+      "targetKind": "github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.Team",
+      "extractor": "github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()",
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_teamexternalgroup_types.go:89"
+     },
+     {
       "field": "team_id",
       "target": "grafana_team",
       "targetKind": "oss.grafana.crossplane.io/Team",
-      "source": "both",
-      "at": "config/grafana/enterprise.go:176"
+      "source": "inferred",
+      "at": "apis/cluster/enterprise/v1alpha1/zz_teamexternalgroup_types.go:105"
+     }
+    ],
+    "customCode": [
+     {
+      "what": "helper",
+      "expr": "addObservedReference",
+      "at": "config/grafana/enterprise.go:157"
      }
     ],
     "examples": [
@@ -5411,9 +7127,5 @@
     ]
    }
   }
- ],
- "noUpjet": [
-  "apps.grafana.hfl.dev/AppsNotificationsTimeintervalV1beta1",
-  "incident.grafana.hfl.dev/IncidentCustomField"
  ]
 }
