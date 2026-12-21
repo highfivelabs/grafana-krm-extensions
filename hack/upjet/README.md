@@ -17,7 +17,7 @@ Terraform's documentation, only the field paths are kept.
 
 | File | Provider | Release | Commit | Licence |
 | --- | --- | --- | --- | --- |
-| [`crossplane-provider-grafana.json`](crossplane-provider-grafana.json) | [grafana/crossplane-provider-grafana](https://github.com/grafana/crossplane-provider-grafana) | v2.19.0 | `6aea73b87b5a` | Apache-2.0 |
+| [`crossplane-provider-grafana.json`](crossplane-provider-grafana.json) | [grafana/crossplane-provider-grafana](https://github.com/grafana/crossplane-provider-grafana) | v2.21.0 | `473e789b0096` | Apache-2.0 |
 
 Each provider is its authors' work, licensed under the licence named
 above; the facts here are derived from its source at the commit named.

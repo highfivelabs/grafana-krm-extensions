@@ -3,9 +3,9 @@
  "generatedBy": "factory upjet sync (upjet/README.md in highfivelabs/factory)",
  "provider": {
   "repo": "grafana/crossplane-provider-grafana",
-  "tag": "v2.19.0",
-  "commit": "6aea73b87b5aa6fe57e58b69dd2210b81e04839b",
-  "commitDate": "2026-12-03T13:56:02Z",
+  "tag": "v2.21.0",
+  "commit": "473e789b00962b188b51ad59c1274dd5c3bf7d13",
+  "commitDate": "2026-12-09T15:30:43Z",
   "licence": "Apache-2.0"
  },
  "join": "types.yaml terraform",
@@ -3086,7 +3086,7 @@
       "targetKind": "cloud.grafana.crossplane.io/Stack",
       "extractor": "github.com/grafana/crossplane-provider-grafana/v2/config/grafana.ComputedFieldExtractor(\"id\")",
       "source": "inferred",
-      "at": "apis/cluster/frontendobservability/v1alpha1/zz_app_types.go:124"
+      "at": "apis/cluster/frontendobservability/v1alpha1/zz_app_types.go:137"
      }
     ],
     "examples": [
