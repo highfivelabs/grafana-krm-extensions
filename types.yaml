@@ -3493,6 +3493,382 @@ kinds:
     uid: example-uid
     updatedAt: '2000-01-01T00:00:00Z'
   readiness: live
+- kind: AssertsGraphDisplayConfig
+  group: asserts.grafana.hfl.dev
+  version: v1alpha1
+  plural: assertsgraphdisplayconfigs
+  shape: settings
+  read:
+    method: GET
+    path: /v1/config/display/graph
+  update:
+    method: POST
+    path: /v1/config/display/graph
+  terraform: []
+  sample:
+    entities:
+      Service:
+        color: "#3274d9"
+        shape: ellipse
+  readiness: fake
+- kind: AssertsKpiDisplayConfig
+  group: asserts.grafana.hfl.dev
+  version: v1alpha1
+  plural: assertskpidisplayconfigs
+  shape: settings
+  read:
+    method: GET
+    path: /v1/config/display/kpi
+  update:
+    method: POST
+    path: /v1/config/display/kpi
+  terraform: []
+  sample:
+    k8sAppView: true
+    logsView: true
+  readiness: fake
+- kind: AssertsModelMapping
+  group: asserts.grafana.hfl.dev
+  version: v1alpha1
+  plural: assertsmodelmappings
+  shape: upsert
+  read:
+    method: GET
+    path: /v1/config/model-mapping/{name}
+  update:
+    method: PUT
+    path: /v1/config/model-mapping/{name}
+  delete:
+    method: DELETE
+    path: /v1/config/model-mapping/{name}
+  params:
+  - name: name
+    field: name
+  terraform: []
+  sample:
+    name: example-name
+    entities:
+    - entityType: Service
+      signals:
+      - kind: ModelMappingRequestRateDto
+        entityNameLabel: service
+        metricSource: prometheus
+        requestType: inbound
+        metricName: http_requests_total
+        metricType: counter
+  readiness: fake
+- kind: AssertsOtelCollectorConfig
+  group: asserts.grafana.hfl.dev
+  version: v1alpha1
+  plural: assertsotelcollectorconfigs
+  shape: upsert
+  read:
+    method: GET
+    path: /v1/config/otel-collector
+  update:
+    method: POST
+    path: /v1/config/otel-collector
+  delete:
+    method: DELETE
+    path: /v1/config/otel-collector
+  terraform: []
+  sample:
+    capture_metrics: true
+    attributes_as_metric_labels:
+    - deployment.environment
+  readiness: fake
+- kind: AssertsRelabelRulesEpilogue
+  group: asserts.grafana.hfl.dev
+  version: v1alpha1
+  plural: assertsrelabelrulesepilogues
+  shape: upsert
+  read:
+    method: GET
+    path: /v2/config/relabel-rules/epilogue
+  update:
+    method: PUT
+    path: /v2/config/relabel-rules/epilogue
+  delete:
+    method: DELETE
+    path: /v2/config/relabel-rules/epilogue
+  terraform: []
+  sample:
+    name: epilogue
+    rules:
+    - selector: "{job=\"checkout\"}"
+      target_label: tier
+      replacement: critical
+  readiness: fake
+- kind: AssertsRelabelRulesPrologue
+  group: asserts.grafana.hfl.dev
+  version: v1alpha1
+  plural: assertsrelabelrulesprologues
+  shape: upsert
+  read:
+    method: GET
+    path: /v2/config/relabel-rules/prologue
+  update:
+    method: PUT
+    path: /v2/config/relabel-rules/prologue
+  delete:
+    method: DELETE
+    path: /v2/config/relabel-rules/prologue
+  terraform: []
+  sample:
+    name: prologue
+    rules:
+    - selector: "{job=\"checkout\"}"
+      target_label: team
+      replacement: checkout
+  readiness: fake
+- kind: AssertsSearchDefinition
+  group: asserts.grafana.hfl.dev
+  version: v1alpha1
+  plural: assertssearchdefinitions
+  shape: crud
+  create:
+    method: POST
+    path: /v1/search/definition
+  read:
+    method: GET
+    path: /v1/search/definition/{id}
+  update:
+    method: PUT
+    path: /v1/search/definition/{id}
+    carry:
+    - id
+  delete:
+    method: DELETE
+    path: /v1/search/definition/{id}
+  id:
+    param: id
+    from: id
+  terraform: []
+  sample:
+    description: Services with an active assertion
+    describedQuery: Show all services with assertions
+    filterCriteria:
+    - entityType: Service
+      havingAssertion: true
+  readiness: fake
+- kind: AssertsSlo
+  group: asserts.grafana.hfl.dev
+  version: v1alpha1
+  plural: assertsslos
+  shape: crud
+  create:
+    method: POST
+    path: /v1/config/slo
+  read:
+    method: GET
+    path: /v1/config/slo/{name}
+  update:
+    method: POST
+    path: /v1/config/slo
+  delete:
+    method: DELETE
+    path: /v1/config/slo/{name}
+  id:
+    param: name
+    from: name
+  writeOnly:
+  - apiVersion
+  createOnly:
+  - name
+  updateID: name
+  terraform: []
+  sample:
+    name: checkout-availability
+    entitySearch: Show Service checkout
+    indicator:
+      kind: RequestSliConfigDto
+      badEventCount: sum(rate(http_requests_total{code=~"5.."}[5m]))
+      totalEventCount: sum(rate(http_requests_total[5m]))
+    objectives:
+    - name: availability
+      ratio: 0.99
+      window:
+        kind: SloRollingWindowConfigDto
+        days: 30
+  serverFields:
+    active: true
+    status: example-status
+  readiness: fake
+- kind: CloudOrgSettings
+  group: cloud.grafana.hfl.dev
+  version: v1alpha1
+  plural: cloudorgsettingses
+  shape: settings
+  read:
+    method: GET
+    path: /orgs/{slugOrId}/settings
+  update:
+    method: POST
+    path: /orgs/{slugOrId}/settings
+  params:
+  - name: slugOrId
+    field: slugorid
+  writeOnly:
+  - allowedInviteDomains
+  terraform: []
+  sample:
+    slugorid: example-slugOrId
+    mfaRequired: true
+    maxTokenExpirationDays: 90
+    allowedInviteDomains: example.com
+  readiness: fake
+- kind: K6LoadZoneAllowedProjects
+  group: k6.grafana.hfl.dev
+  version: v1alpha1
+  plural: k6loadzoneallowedprojectses
+  shape: settings
+  read:
+    method: GET
+    path: /cloud/v6/load_zones/{id}/allowed_projects
+  update:
+    method: PUT
+    path: /cloud/v6/load_zones/{id}/allowed_projects
+  params:
+  - name: id
+    field: loadZoneID
+  terraform: []
+  sample:
+    loadZoneID: example-id
+    value:
+    - id: 123456
+  readiness: fake
+- kind: K6ProjectLabels
+  group: k6.grafana.hfl.dev
+  version: v1alpha1
+  plural: k6projectlabelses
+  shape: settings
+  read:
+    method: GET
+    path: /cloud/v6/projects/{project_id}/labels
+  update:
+    method: PUT
+    path: /cloud/v6/projects/{project_id}/labels
+  params:
+  - name: project_id
+    field: projectID
+  terraform: []
+  sample:
+    projectID: example-project-id
+    value:
+    - key: team
+      value: checkout
+  readiness: fake
+- kind: OrganizationCurrent
+  group: organization.grafana.hfl.dev
+  version: v1alpha1
+  plural: organizationcurrents
+  shape: settings
+  read:
+    method: GET
+    path: /org
+  update:
+    method: PUT
+    path: /org
+  terraform: []
+  sample:
+    name: platform
+  serverFields:
+    address: {}
+  readiness: fake
+- kind: RecordingRuleWriteTarget
+  group: recording.grafana.hfl.dev
+  version: v1alpha1
+  plural: recordingrulewritetargets
+  shape: upsert
+  read:
+    method: GET
+    path: /recording-rules/writer
+  update:
+    method: POST
+    path: /recording-rules/writer
+  delete:
+    method: DELETE
+    path: /recording-rules/writer
+  terraform: []
+  sample:
+    data_source_uid: prometheus
+    remote_write_path: /api/v1/write
+  readiness: fake
+- kind: ReportSettings
+  group: report.grafana.hfl.dev
+  version: v1alpha1
+  plural: reportsettingses
+  shape: settings
+  read:
+    method: GET
+    path: /reports/settings
+  update:
+    method: POST
+    path: /reports/settings
+  terraform: []
+  sample:
+    pdfTheme: light
+    branding:
+      emailFooterMode: sent-by
+      emailFooterText: Platform team
+      emailFooterLink: https://example.com
+  readiness: fake
+- kind: SloReport
+  group: slo.grafana.hfl.dev
+  version: v1alpha1
+  plural: sloreports
+  shape: crud
+  create:
+    method: POST
+    path: /v1/report
+  read:
+    method: GET
+    path: /v1/report/{id}
+  update:
+    method: PUT
+    path: /v1/report/{id}
+    carry:
+    - uuid
+  delete:
+    method: DELETE
+    path: /v1/report/{id}
+  id:
+    param: id
+    from: uuid
+  terraform: []
+  sample:
+    name: checkout-slos
+    description: Monthly report of the checkout SLOs
+    timeSpan: calendarMonth
+    reportDefinition:
+      slos:
+      - sloUuid: 0b9d4f3e-7c1a-4b52-9a57-2f1f7f6a9c11
+  readiness: fake
+- kind: TeamPreferences
+  group: team.grafana.hfl.dev
+  version: v1alpha1
+  plural: teampreferenceses
+  shape: settings
+  read:
+    method: GET
+    path: /teams/{team_id}/preferences
+  update:
+    method: PUT
+    path: /teams/{team_id}/preferences
+  params:
+  - name: team_id
+    field: teamID
+  writeOnly:
+  - homeDashboardId
+  terraform: []
+  sample:
+    teamID: example-team-id
+    theme: dark
+    timezone: utc
+    weekStart: monday
+  serverFields:
+    homeURL: example-homeURL
+  readiness: fake
 - kind: AppsSecretKeeperActivationV1beta1
   group: apps.grafana.hfl.dev
   version: v1alpha1

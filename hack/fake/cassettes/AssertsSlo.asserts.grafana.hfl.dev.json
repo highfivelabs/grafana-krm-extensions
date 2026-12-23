@@ -1,0 +1,90 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "sa": 280000022,
+    "team": "rehearsal-team",
+    "user": 280000006
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v1/config/slo",
+      "body": "{\"entitySearch\":\"Show Service checkout\",\"indicator\":{\"badEventCount\":\"sum(rate(http_requests_total{code=~\\\"5..\\\"}[5m]))\",\"kind\":\"RequestSliConfigDto\",\"totalEventCount\":\"sum(rate(http_requests_total[5m]))\"},\"name\":\"checkout-availability\",\"objectives\":[{\"name\":\"availability\",\"ratio\":0.99,\"window\":{\"days\":30,\"kind\":\"SloRollingWindowConfigDto\"}}]}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"active\":true,\"entitySearch\":\"Show Service checkout\",\"indicator\":{\"badEventCount\":\"sum(rate(http_requests_total{code=~\\\"5..\\\"}[5m]))\",\"kind\":\"RequestSliConfigDto\",\"totalEventCount\":\"sum(rate(http_requests_total[5m]))\"},\"name\":\"checkout-availability\",\"objectives\":[{\"name\":\"availability\",\"ratio\":0.99,\"window\":{\"days\":30,\"kind\":\"SloRollingWindowConfigDto\"}}],\"status\":\"example-status\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/config/slo/checkout-availability",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"active\":true,\"entitySearch\":\"Show Service checkout\",\"indicator\":{\"badEventCount\":\"sum(rate(http_requests_total{code=~\\\"5..\\\"}[5m]))\",\"kind\":\"RequestSliConfigDto\",\"totalEventCount\":\"sum(rate(http_requests_total[5m]))\"},\"name\":\"checkout-availability\",\"objectives\":[{\"name\":\"availability\",\"ratio\":0.99,\"window\":{\"days\":30,\"kind\":\"SloRollingWindowConfigDto\"}}],\"status\":\"example-status\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/config/slo/checkout-availability",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"active\":true,\"entitySearch\":\"Show Service checkout\",\"indicator\":{\"badEventCount\":\"sum(rate(http_requests_total{code=~\\\"5..\\\"}[5m]))\",\"kind\":\"RequestSliConfigDto\",\"totalEventCount\":\"sum(rate(http_requests_total[5m]))\"},\"name\":\"checkout-availability\",\"objectives\":[{\"name\":\"availability\",\"ratio\":0.99,\"window\":{\"days\":30,\"kind\":\"SloRollingWindowConfigDto\"}}],\"status\":\"example-status\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/config/slo",
+      "body": "{\"entitySearch\":\"changed-entitySearch\",\"indicator\":{\"badEventCount\":\"sum(rate(http_requests_total{code=~\\\"5..\\\"}[5m]))\",\"kind\":\"RequestSliConfigDto\",\"totalEventCount\":\"sum(rate(http_requests_total[5m]))\"},\"name\":\"checkout-availability\",\"objectives\":[{\"name\":\"availability\",\"ratio\":0.99,\"window\":{\"days\":30,\"kind\":\"SloRollingWindowConfigDto\"}}]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"active\":true,\"entitySearch\":\"changed-entitySearch\",\"indicator\":{\"badEventCount\":\"sum(rate(http_requests_total{code=~\\\"5..\\\"}[5m]))\",\"kind\":\"RequestSliConfigDto\",\"totalEventCount\":\"sum(rate(http_requests_total[5m]))\"},\"name\":\"checkout-availability\",\"objectives\":[{\"name\":\"availability\",\"ratio\":0.99,\"window\":{\"days\":30,\"kind\":\"SloRollingWindowConfigDto\"}}],\"status\":\"example-status\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/config/slo/checkout-availability",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"active\":true,\"entitySearch\":\"changed-entitySearch\",\"indicator\":{\"badEventCount\":\"sum(rate(http_requests_total{code=~\\\"5..\\\"}[5m]))\",\"kind\":\"RequestSliConfigDto\",\"totalEventCount\":\"sum(rate(http_requests_total[5m]))\"},\"name\":\"checkout-availability\",\"objectives\":[{\"name\":\"availability\",\"ratio\":0.99,\"window\":{\"days\":30,\"kind\":\"SloRollingWindowConfigDto\"}}],\"status\":\"example-status\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/config/slo",
+      "body": "{\"entitySearch\":\"hfl-live-drift\",\"name\":\"checkout-availability\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"active\":true,\"entitySearch\":\"hfl-live-drift\",\"indicator\":{\"badEventCount\":\"sum(rate(http_requests_total{code=~\\\"5..\\\"}[5m]))\",\"kind\":\"RequestSliConfigDto\",\"totalEventCount\":\"sum(rate(http_requests_total[5m]))\"},\"name\":\"checkout-availability\",\"objectives\":[{\"name\":\"availability\",\"ratio\":0.99,\"window\":{\"days\":30,\"kind\":\"SloRollingWindowConfigDto\"}}],\"status\":\"example-status\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/config/slo/checkout-availability",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"active\":true,\"entitySearch\":\"hfl-live-drift\",\"indicator\":{\"badEventCount\":\"sum(rate(http_requests_total{code=~\\\"5..\\\"}[5m]))\",\"kind\":\"RequestSliConfigDto\",\"totalEventCount\":\"sum(rate(http_requests_total[5m]))\"},\"name\":\"checkout-availability\",\"objectives\":[{\"name\":\"availability\",\"ratio\":0.99,\"window\":{\"days\":30,\"kind\":\"SloRollingWindowConfigDto\"}}],\"status\":\"example-status\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/config/slo",
+      "body": "{\"entitySearch\":\"changed-entitySearch\",\"indicator\":{\"badEventCount\":\"sum(rate(http_requests_total{code=~\\\"5..\\\"}[5m]))\",\"kind\":\"RequestSliConfigDto\",\"totalEventCount\":\"sum(rate(http_requests_total[5m]))\"},\"name\":\"checkout-availability\",\"objectives\":[{\"name\":\"availability\",\"ratio\":0.99,\"window\":{\"days\":30,\"kind\":\"SloRollingWindowConfigDto\"}}]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"active\":true,\"entitySearch\":\"changed-entitySearch\",\"indicator\":{\"badEventCount\":\"sum(rate(http_requests_total{code=~\\\"5..\\\"}[5m]))\",\"kind\":\"RequestSliConfigDto\",\"totalEventCount\":\"sum(rate(http_requests_total[5m]))\"},\"name\":\"checkout-availability\",\"objectives\":[{\"name\":\"availability\",\"ratio\":0.99,\"window\":{\"days\":30,\"kind\":\"SloRollingWindowConfigDto\"}}],\"status\":\"example-status\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/config/slo/checkout-availability",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"active\":true,\"entitySearch\":\"changed-entitySearch\",\"indicator\":{\"badEventCount\":\"sum(rate(http_requests_total{code=~\\\"5..\\\"}[5m]))\",\"kind\":\"RequestSliConfigDto\",\"totalEventCount\":\"sum(rate(http_requests_total[5m]))\"},\"name\":\"checkout-availability\",\"objectives\":[{\"name\":\"availability\",\"ratio\":0.99,\"window\":{\"days\":30,\"kind\":\"SloRollingWindowConfigDto\"}}],\"status\":\"example-status\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/config/slo/checkout-availability",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v1/config/slo/checkout-availability",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

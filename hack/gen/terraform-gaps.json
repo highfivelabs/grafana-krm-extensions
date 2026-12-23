@@ -17,6 +17,17 @@
    "grafana_service_account",
    "grafana_service_account_token"
   ],
+  "covered": [
+   "grafana_contact_point",
+   "grafana_folder",
+   "grafana_library_panel",
+   "grafana_message_template",
+   "grafana_mute_timing",
+   "grafana_notification_policy",
+   "grafana_rule_group",
+   "grafana_service_account",
+   "grafana_service_account_token"
+  ],
   "gaps": [
    "grafana_agento11y_collection",
    "grafana_agento11y_evaluation_rule",

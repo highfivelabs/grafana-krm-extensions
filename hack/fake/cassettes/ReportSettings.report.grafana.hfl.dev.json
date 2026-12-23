@@ -1,0 +1,100 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "sa": 280000022,
+    "team": "rehearsal-team",
+    "user": 280000006
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/reports/settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/reports/settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/reports/settings",
+      "body": "{\"branding\":{\"emailFooterLink\":\"https://example.com\",\"emailFooterMode\":\"sent-by\",\"emailFooterText\":\"Platform team\"},\"pdfTheme\":\"light\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"branding\":{\"emailFooterLink\":\"https://example.com\",\"emailFooterMode\":\"sent-by\",\"emailFooterText\":\"Platform team\"},\"pdfTheme\":\"light\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/reports/settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"branding\":{\"emailFooterLink\":\"https://example.com\",\"emailFooterMode\":\"sent-by\",\"emailFooterText\":\"Platform team\"},\"pdfTheme\":\"light\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/reports/settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"branding\":{\"emailFooterLink\":\"https://example.com\",\"emailFooterMode\":\"sent-by\",\"emailFooterText\":\"Platform team\"},\"pdfTheme\":\"light\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/reports/settings",
+      "body": "{\"branding\":{\"emailFooterLink\":\"https://example.com\",\"emailFooterMode\":\"sent-by\",\"emailFooterText\":\"Platform team\"},\"pdfTheme\":\"changed-pdfTheme\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"branding\":{\"emailFooterLink\":\"https://example.com\",\"emailFooterMode\":\"sent-by\",\"emailFooterText\":\"Platform team\"},\"pdfTheme\":\"changed-pdfTheme\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/reports/settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"branding\":{\"emailFooterLink\":\"https://example.com\",\"emailFooterMode\":\"sent-by\",\"emailFooterText\":\"Platform team\"},\"pdfTheme\":\"changed-pdfTheme\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/reports/settings",
+      "body": "{\"pdfTheme\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"branding\":{\"emailFooterLink\":\"https://example.com\",\"emailFooterMode\":\"sent-by\",\"emailFooterText\":\"Platform team\"},\"pdfTheme\":\"hfl-live-drift\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/reports/settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"branding\":{\"emailFooterLink\":\"https://example.com\",\"emailFooterMode\":\"sent-by\",\"emailFooterText\":\"Platform team\"},\"pdfTheme\":\"hfl-live-drift\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/reports/settings",
+      "body": "{\"branding\":{\"emailFooterLink\":\"https://example.com\",\"emailFooterMode\":\"sent-by\",\"emailFooterText\":\"Platform team\"},\"pdfTheme\":\"changed-pdfTheme\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"branding\":{\"emailFooterLink\":\"https://example.com\",\"emailFooterMode\":\"sent-by\",\"emailFooterText\":\"Platform team\"},\"pdfTheme\":\"changed-pdfTheme\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/reports/settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"branding\":{\"emailFooterLink\":\"https://example.com\",\"emailFooterMode\":\"sent-by\",\"emailFooterText\":\"Platform team\"},\"pdfTheme\":\"changed-pdfTheme\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/reports/settings",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"branding\":{\"emailFooterLink\":\"https://example.com\",\"emailFooterMode\":\"sent-by\",\"emailFooterText\":\"Platform team\"},\"pdfTheme\":\"changed-pdfTheme\"}\n"
+    }
+  ]
+}

@@ -78,7 +78,73 @@ envelope: {}
 # cache config (POST /datasources/{uid}/cache), a dashboard's or folder's
 # permissions (POST /dashboards/uid/{uid}/permissions, which replaces them).
 postUpdates: true
+# terraform-gaps.json has two lists of what Grafana's operator covers.
+# covered_by_operators is all of it. covered is what the coverage page counts:
+# the same less grafana_dashboard and grafana_data_source, which the generator
+# would match to another type's path (public dashboards, the collection).
 overrides:
+  # Kinds for API paths no Terraform type stands for (hack/gen/api-kinds.patch).
+  apiKinds:
+    /org: OrganizationCurrent
+    /orgs/{slugOrId}/settings: CloudOrgSettings
+    /teams/{team_id}/preferences: TeamPreferences
+    /reports/settings: ReportSettings
+    /recording-rules/writer: RecordingRuleWriteTarget
+    /v1/report/{id}: SloReport
+    /cloud/v6/load_zones/{id}/allowed_projects: K6LoadZoneAllowedProjects
+    /cloud/v6/projects/{project_id}/labels: K6ProjectLabels
+    /v1/config/display/graph: AssertsGraphDisplayConfig
+    /v1/config/display/kpi: AssertsKpiDisplayConfig
+    /v1/config/model-mapping/{name}: AssertsModelMapping
+    /v1/config/otel-collector: AssertsOtelCollectorConfig
+    /v1/config/slo/{name}: AssertsSlo
+    /v1/search/definition/{id}: AssertsSearchDefinition
+    /v2/config/relabel-rules/prologue: AssertsRelabelRulesPrologue
+    /v2/config/relabel-rules/epilogue: AssertsRelabelRulesEpilogue
+  apiSamples:
+    /org: {name: platform}
+    /orgs/{slugOrId}/settings: {mfaRequired: true, maxTokenExpirationDays: 90, allowedInviteDomains: example.com}
+    /teams/{team_id}/preferences: {theme: dark, timezone: utc, weekStart: monday}
+    /reports/settings:
+      pdfTheme: light
+      branding: {emailFooterMode: sent-by, emailFooterText: Platform team, emailFooterLink: "https://example.com"}
+    /recording-rules/writer: {data_source_uid: prometheus, remote_write_path: /api/v1/write}
+    /v1/report/{id}:
+      name: checkout-slos
+      description: Monthly report of the checkout SLOs
+      timeSpan: calendarMonth
+      reportDefinition: {slos: [{sloUuid: 0b9d4f3e-7c1a-4b52-9a57-2f1f7f6a9c11}]}
+    /cloud/v6/load_zones/{id}/allowed_projects: {value: [{id: 123456}]}
+    /cloud/v6/projects/{project_id}/labels: {value: [{key: team, value: checkout}]}
+    /v1/config/display/graph:
+      entities: {Service: {color: "#3274d9", shape: ellipse}}
+    /v1/config/display/kpi: {k8sAppView: true, logsView: true}
+    /v1/config/model-mapping/{name}:
+      entities:
+      - entityType: Service
+        signals:
+        - kind: ModelMappingRequestRateDto
+          entityNameLabel: service
+          metricSource: prometheus
+          requestType: inbound
+          metricName: http_requests_total
+          metricType: counter
+    /v1/config/otel-collector: {capture_metrics: true, attributes_as_metric_labels: [deployment.environment]}
+    /v1/config/slo/{name}:
+      name: checkout-availability
+      entitySearch: Show Service checkout
+      indicator: {kind: RequestSliConfigDto, badEventCount: 'sum(rate(http_requests_total{code=~"5.."}[5m]))', totalEventCount: "sum(rate(http_requests_total[5m]))"}
+      objectives: [{name: availability, ratio: 0.99, window: {kind: SloRollingWindowConfigDto, days: 30}}]
+    /v1/search/definition/{id}:
+      description: Services with an active assertion
+      describedQuery: Show all services with assertions
+      filterCriteria: [{entityType: Service, havingAssertion: true}]
+    /v2/config/relabel-rules/prologue:
+      name: prologue
+      rules: [{selector: '{job="checkout"}', target_label: team, replacement: checkout}]
+    /v2/config/relabel-rules/epilogue:
+      name: epilogue
+      rules: [{selector: '{job="checkout"}', target_label: tier, replacement: critical}]
   map:
     # Terraform's grafana_user is a user the server administrator makes
     # (POST /admin/users), not the caller's own profile at /user.
@@ -335,10 +401,14 @@ overrides:
     /api/v1/check/{id}: {tenantId: '{current.tenantId}'}
     /api/v1/probe/{id}: {tenantId: '{current.tenantId}'}
   updates:
+    # An Asserts SLO is made and replaced, by name, by the same POST to the
+    # collection.
+    /v1/config/slo/{name}: {path: /v1/config/slo, method: post}
     /api/v1/check/{id}: {path: /api/v1/check/update, method: post}
     /api/v1/probe/{id}: {path: /api/v1/probe/update, method: post}
     /v1/config/prom-rules/{name}: {path: /v1/config/prom-rules, method: put}
   updateID:
+    /v1/config/slo/{name}: name
     /api/v1/check/{id}: id
     /api/v1/probe/{id}: id
     /v1/config/prom-rules/{name}: name
@@ -401,8 +471,13 @@ overrides:
   # answers 400 "object's metadata.name should be empty"; the provider's
   # docs: 13.4 takes a name the client sets), so the create leaves it out.
   serverNamed:
+    # The server assigns a search definition's id and an SLO report's uuid.
+    /v1/search/definition/{id}: id
+    /v1/report/{id}: uuid
     /apis/notifications.alerting.grafana.app/v1beta1/namespaces/{namespace}/timeintervals/{name}: metadata.name
   createOnly:
+    # An Asserts SLO is named once; the POST that replaces it names it again.
+    /v1/config/slo/{name}: [name]
     # An access policy's and a token's update bodies have no name (nor a
     # token its policy).
     /v1/accesspolicies/{id}: [name]
@@ -428,6 +503,8 @@ overrides:
   # SAML single logout, not a service level objective.
   - /saml/slo
   writeOnly:
+    # Written as one string, read back as a list.
+    /orgs/{slugOrId}/settings: [allowedInviteDomains]
     # A read answers every secret in settings as "*********".
     /v1/sso-settings/{key}: [settings.clientSecret, settings.tlsClientKey]
     # OnCall: credentials an outgoing webhook sends (Terraform: sensitive).
@@ -478,5 +555,7 @@ hardBlocks:
 # CRD descriptions in our own words, for behaviour a schema can't say
 # (krm-rest-runtime's describe:). Never a vendor's text (HFL-1167).
 describe:
+  K6ProjectLabels:
+    "spec.value[].key": Name the label key by key. A read never answers key_id, so a label set by key_id shows as drift.
   AssertsStack:
     spec.enabled: true runs the stack's auto-setup and then enables it; false, or deleting the object, disables it.

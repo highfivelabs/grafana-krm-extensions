@@ -1,0 +1,97 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "sa": 280000022,
+    "team": "rehearsal-team",
+    "user": 280000006
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v1/report",
+      "body": "{\"description\":\"Monthly report of the checkout SLOs\",\"name\":\"checkout-slos\",\"reportDefinition\":{\"slos\":[{\"sloUuid\":\"0b9d4f3e-7c1a-4b52-9a57-2f1f7f6a9c11\"}]},\"timeSpan\":\"calendarMonth\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"description\":\"Monthly report of the checkout SLOs\",\"name\":\"checkout-slos\",\"reportDefinition\":{\"slos\":[{\"sloUuid\":\"0b9d4f3e-7c1a-4b52-9a57-2f1f7f6a9c11\"}]},\"timeSpan\":\"calendarMonth\",\"uuid\":270000081}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/report/270000081",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"description\":\"Monthly report of the checkout SLOs\",\"name\":\"checkout-slos\",\"reportDefinition\":{\"slos\":[{\"sloUuid\":\"0b9d4f3e-7c1a-4b52-9a57-2f1f7f6a9c11\"}]},\"timeSpan\":\"calendarMonth\",\"uuid\":270000081}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/report/270000081",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"description\":\"Monthly report of the checkout SLOs\",\"name\":\"checkout-slos\",\"reportDefinition\":{\"slos\":[{\"sloUuid\":\"0b9d4f3e-7c1a-4b52-9a57-2f1f7f6a9c11\"}]},\"timeSpan\":\"calendarMonth\",\"uuid\":270000081}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/report/270000081",
+      "body": "{\"description\":\"changed-description\",\"name\":\"checkout-slos\",\"reportDefinition\":{\"slos\":[{\"sloUuid\":\"0b9d4f3e-7c1a-4b52-9a57-2f1f7f6a9c11\"}]},\"timeSpan\":\"calendarMonth\",\"uuid\":270000081}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"description\":\"changed-description\",\"name\":\"checkout-slos\",\"reportDefinition\":{\"slos\":[{\"sloUuid\":\"0b9d4f3e-7c1a-4b52-9a57-2f1f7f6a9c11\"}]},\"timeSpan\":\"calendarMonth\",\"uuid\":270000081}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/report/270000081",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"description\":\"changed-description\",\"name\":\"checkout-slos\",\"reportDefinition\":{\"slos\":[{\"sloUuid\":\"0b9d4f3e-7c1a-4b52-9a57-2f1f7f6a9c11\"}]},\"timeSpan\":\"calendarMonth\",\"uuid\":270000081}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/report/270000081",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"description\":\"changed-description\",\"name\":\"checkout-slos\",\"reportDefinition\":{\"slos\":[{\"sloUuid\":\"0b9d4f3e-7c1a-4b52-9a57-2f1f7f6a9c11\"}]},\"timeSpan\":\"calendarMonth\",\"uuid\":270000081}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/report/270000081",
+      "body": "{\"description\":\"hfl-live-drift\",\"uuid\":270000081}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"description\":\"hfl-live-drift\",\"name\":\"checkout-slos\",\"reportDefinition\":{\"slos\":[{\"sloUuid\":\"0b9d4f3e-7c1a-4b52-9a57-2f1f7f6a9c11\"}]},\"timeSpan\":\"calendarMonth\",\"uuid\":270000081}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/report/270000081",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"description\":\"hfl-live-drift\",\"name\":\"checkout-slos\",\"reportDefinition\":{\"slos\":[{\"sloUuid\":\"0b9d4f3e-7c1a-4b52-9a57-2f1f7f6a9c11\"}]},\"timeSpan\":\"calendarMonth\",\"uuid\":270000081}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/report/270000081",
+      "body": "{\"description\":\"changed-description\",\"name\":\"checkout-slos\",\"reportDefinition\":{\"slos\":[{\"sloUuid\":\"0b9d4f3e-7c1a-4b52-9a57-2f1f7f6a9c11\"}]},\"timeSpan\":\"calendarMonth\",\"uuid\":270000081}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"description\":\"changed-description\",\"name\":\"checkout-slos\",\"reportDefinition\":{\"slos\":[{\"sloUuid\":\"0b9d4f3e-7c1a-4b52-9a57-2f1f7f6a9c11\"}]},\"timeSpan\":\"calendarMonth\",\"uuid\":270000081}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/report/270000081",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"description\":\"changed-description\",\"name\":\"checkout-slos\",\"reportDefinition\":{\"slos\":[{\"sloUuid\":\"0b9d4f3e-7c1a-4b52-9a57-2f1f7f6a9c11\"}]},\"timeSpan\":\"calendarMonth\",\"uuid\":270000081}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/report/270000081",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v1/report/270000081",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}
