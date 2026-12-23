@@ -78,6 +78,10 @@ envelope: {}
 # cache config (POST /datasources/{uid}/cache), a dashboard's or folder's
 # permissions (POST /dashboards/uid/{uid}/permissions, which replaces them).
 postUpdates: true
+# terraform-gaps.json has two lists of what Grafana's operator covers.
+# covered_by_operators is all of it. covered is what the coverage page counts:
+# the same less grafana_dashboard and grafana_data_source, which the generator
+# would match to another type's path (public dashboards, the collection).
 overrides:
   # Kinds for API paths no Terraform type stands for (hack/gen/api-kinds.patch).
   apiKinds:

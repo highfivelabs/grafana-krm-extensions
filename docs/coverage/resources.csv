@@ -62,9 +62,9 @@ cloudmigration,/cloudmigration/migration/{uid},crud,,,
 collections,/collections/{collection_id},crud,grafana_agento11y_collection,,Agento11yCollection
 convert,/convert/api/prom/rules/{NamespaceTitle},crud,,,
 convert,/convert/prometheus/config/v1/rules/{NamespaceTitle},crud,,,
-dashboards,/dashboards/uid/{dashboardUid}/public-dashboards/{uid},crud,grafana_dashboard_public,grafana_dashboard,DashboardPublic
+dashboards,/dashboards/uid/{dashboardUid}/public-dashboards/{uid},crud,grafana_dashboard_public,,DashboardPublic
 dashboards,/dashboards/uid/{uid}/permissions,settings,grafana_dashboard_permission,,DashboardPermission
-datasources,/datasources,settings,,grafana_data_source,
+datasources,/datasources,settings,,,
 datasources,/datasources/proxy/uid/{uid}/{datasource_proxy_route},upsert,,,
 datasources,/datasources/uid/{uid},upsert,grafana_data_source_config,,DataSourceConfig
 datasources,/datasources/uid/{uid}/lbac/teams,settings,grafana_data_source_config_lbac_rules,,DataSourceConfigLbacRules

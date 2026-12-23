@@ -19,8 +19,6 @@
   ],
   "covered": [
    "grafana_contact_point",
-   "grafana_dashboard",
-   "grafana_data_source",
    "grafana_folder",
    "grafana_library_panel",
    "grafana_message_template",
