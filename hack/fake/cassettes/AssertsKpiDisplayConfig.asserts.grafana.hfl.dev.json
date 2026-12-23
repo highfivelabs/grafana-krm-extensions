@@ -1,0 +1,48 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "sa": 280000022,
+    "team": "rehearsal-team",
+    "user": 280000006
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/v1/config/display/kpi",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/config/display/kpi",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/config/display/kpi",
+      "body": "{\"k8sAppView\":true,\"logsView\":true}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"k8sAppView\":true,\"logsView\":true}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/config/display/kpi",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"k8sAppView\":true,\"logsView\":true}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/config/display/kpi",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"k8sAppView\":true,\"logsView\":true}\n"
+    }
+  ]
+}

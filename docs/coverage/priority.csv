@@ -1,0 +1,31 @@
+scope,resource,tier,category,rationale
+api,/cloud/v6/load_tests/{id}/script,5,same-object,"K6LoadTest carries the script, which it sends when it creates the test and does not update."
+api,/cloudmigration/migration/{uid},5,action,Creating it starts a one-off migration of the instance to Grafana Cloud.
+api,/convert/api/prom/rules/{NamespaceTitle},5,same-object,Another way to write the alert rule groups that the Grafana operator's GrafanaAlertRuleGroup manages.
+api,/convert/prometheus/config/v1/rules/{NamespaceTitle},5,same-object,Another way to write the alert rule groups that the Grafana operator's GrafanaAlertRuleGroup manages.
+api,/datasources,5,same-object,The collection of the data sources that DataSourceConfig and the Grafana operator's GrafanaDatasource manage.
+api,/datasources/proxy/uid/{uid}/{datasource_proxy_route},5,action,Passes a request through to the data source's own API.
+api,/folders/{folder_uid},5,operator-covered,The Grafana operator's GrafanaFolder manages folders.
+api,/instances/{instanceId},5,same-object,CloudStack manages the Grafana Cloud stack that this path reads.
+api,/library-elements/{library_element_uid},5,operator-covered,The Grafana operator's GrafanaLibraryPanel manages library panels.
+api,/licensing/token,4,needs-decision,"Deleting it removes the license stored in Grafana, which the kind's one field (the instance, never read back) did not put there."
+api,/org/invites,5,action,"Creating an invitation can send mail, and it leaves the list once it is accepted."
+api,/saml/slo,5,action,The SAML single logout callback, which ends sessions rather than holding configuration.
+api,/serviceaccounts/{serviceAccountId},5,operator-covered,The Grafana operator's GrafanaServiceAccount manages service accounts.
+api,/snapshots/{key},3,needs-decision,"The key is a link anyone can open and would be kept in status, and the delete key is shown only once."
+api,/user,5,no-stable-identity,"The profile of whoever the token belongs to, which a service account does not have."
+api,/user/preferences,5,no-stable-identity,"The preferences of whoever the token belongs to, which a service account does not have."
+api,/v1/assertion/{name}/info,5,read-only-report,Describes an assertion and is not configuration.
+api,/v1/config/alertmanager,2,needs-runtime,"Receiver credentials sit inside lists, where spec.secretRefs cannot set them from a Secret."
+api,/v1/config/model-rules,5,same-object,AssertsCustomModelRules manages each custom model rule by name.
+api,/v1/config/prom-rules-validate/{id},5,action,The status of a rules file validation run, which can only be read or aborted.
+api,/v1/config/threshold-rules,4,same-object,"The older form of the tenant's custom thresholds, which AssertsThresholdsConfig manages through /v2/config/threshold. The API does not document how the two relate."
+api,/v1/customer/metric,5,read-only-report,Reports on the tenant's metrics and is not configuration.
+api,/v1/entity_scope,5,read-only-report,Lists the scopes that entities have.
+api,/v1/provisioning/alert-rules/{UID},5,operator-covered,The Grafana operator's GrafanaAlertRuleGroup manages alert rules.
+api,/v1/provisioning/folder/{FolderUID}/rule-groups/{Group},5,operator-covered,The Grafana operator's GrafanaAlertRuleGroup manages rule groups.
+api,/v1/provisioning/mute-timings/{name},5,operator-covered,The Grafana operator's GrafanaMuteTiming manages mute timings.
+api,/v1/provisioning/policies,5,operator-covered,The Grafana operator's GrafanaNotificationPolicy manages the notification policy tree.
+api,/v1/provisioning/templates/{name},5,operator-covered,The Grafana operator's GrafanaNotificationTemplate manages notification templates.
+api,/v1/stack-info/{id},5,retired-api,The spec marks it deprecated.
+api,/v1/stack/enable,5,same-object,"AssertsStack enables the stack through the version 2 API, which does not take this path's vendor and group settings."

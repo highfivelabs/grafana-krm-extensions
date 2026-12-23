@@ -1,0 +1,97 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "sa": 280000022,
+    "team": "rehearsal-team",
+    "user": 280000006
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/recording-rules/writer",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/recording-rules/writer",
+      "body": "{\"data_source_uid\":\"prometheus\",\"remote_write_path\":\"/api/v1/write\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data_source_uid\":\"prometheus\",\"remote_write_path\":\"/api/v1/write\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/recording-rules/writer",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data_source_uid\":\"prometheus\",\"remote_write_path\":\"/api/v1/write\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/recording-rules/writer",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data_source_uid\":\"prometheus\",\"remote_write_path\":\"/api/v1/write\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/recording-rules/writer",
+      "body": "{\"data_source_uid\":\"changed-data_source_uid\",\"remote_write_path\":\"/api/v1/write\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data_source_uid\":\"changed-data_source_uid\",\"remote_write_path\":\"/api/v1/write\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/recording-rules/writer",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data_source_uid\":\"changed-data_source_uid\",\"remote_write_path\":\"/api/v1/write\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/recording-rules/writer",
+      "body": "{\"data_source_uid\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data_source_uid\":\"hfl-live-drift\",\"remote_write_path\":\"/api/v1/write\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/recording-rules/writer",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data_source_uid\":\"hfl-live-drift\",\"remote_write_path\":\"/api/v1/write\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/recording-rules/writer",
+      "body": "{\"data_source_uid\":\"changed-data_source_uid\",\"remote_write_path\":\"/api/v1/write\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data_source_uid\":\"changed-data_source_uid\",\"remote_write_path\":\"/api/v1/write\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/recording-rules/writer",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data_source_uid\":\"changed-data_source_uid\",\"remote_write_path\":\"/api/v1/write\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/recording-rules/writer",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/recording-rules/writer",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

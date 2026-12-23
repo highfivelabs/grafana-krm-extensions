@@ -1,0 +1,100 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "sa": 280000022,
+    "team": "rehearsal-team",
+    "user": 280000006
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/org",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"address\":{}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/org",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"address\":{}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/org",
+      "body": "{\"name\":\"platform\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"address\":{},\"name\":\"platform\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/org",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"address\":{},\"name\":\"platform\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/org",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"address\":{},\"name\":\"platform\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/org",
+      "body": "{\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"address\":{},\"name\":\"changed-name\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/org",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"address\":{},\"name\":\"changed-name\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/org",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"address\":{},\"name\":\"hfl-live-drift\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/org",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"address\":{},\"name\":\"hfl-live-drift\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/org",
+      "body": "{\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"address\":{},\"name\":\"changed-name\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/org",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"address\":{},\"name\":\"changed-name\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/org",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"address\":{},\"name\":\"changed-name\"}\n"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "sa": 280000022,
+    "team": "rehearsal-team",
+    "user": 280000006
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/cloud/v6/projects/example-project-id/labels",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/cloud/v6/projects/example-project-id/labels",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/cloud/v6/projects/example-project-id/labels",
+      "body": "{\"value\":[{\"key\":\"team\",\"value\":\"checkout\"}]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"value\":[{\"key\":\"team\",\"value\":\"checkout\"}]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/cloud/v6/projects/example-project-id/labels",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"value\":[{\"key\":\"team\",\"value\":\"checkout\"}]}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/cloud/v6/projects/example-project-id/labels",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"value\":[{\"key\":\"team\",\"value\":\"checkout\"}]}\n"
+    }
+  ]
+}

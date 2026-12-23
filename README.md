@@ -5,17 +5,18 @@ Kubernetes kinds for the Grafana configuration that Terraform's
 
 By the numbers: `grafana/grafana` is the #27 Terraform provider by downloads
 (247,802,715); version 4.55.0 has 130 resources. Operators
-cover 11. This repository adds **111 kinds** standing in for
-**116 more**. Each gap kind is listed below with its Terraform equivalent.
+cover 11. This repository adds **127 kinds**: 111 standing in for
+**116 more**, and 16 for API resources that no Terraform resource stands for.
+Each kind is listed below, with its Terraform equivalent where it has one.
 
-**Readiness: 31 of 111 kinds also proven against the real API** (Grafana OSS
+**Readiness: 31 of 127 kinds also proven against the real API** (Grafana OSS
 13.3.1, the release nearest the pinned spec). Every kind passes create,
 update, drift repair and delete against a fake built from the same
 descriptors (`TestEveryKindOnFake`). The kinds in `hack/live/live.yaml` run
 the same steps against a real Grafana (`TestEveryKindLive`, built only with
 `-tags live`); `hack/live/records.json` holds each one's last result, and
-`zz_generated.report.md` marks those that passed `live`. Report, Role and
-RoleAssignment are Grafana Enterprise APIs (the open-source image answers
+`zz_generated.report.md` marks those that passed `live`. Report,
+ReportSettings, Role and RoleAssignment are Grafana Enterprise APIs (the open-source image answers
 404): treat them as untested against the real API, like every kind added
 since for Grafana Enterprise and Grafana Cloud APIs (readiness `fake`).
 
@@ -42,15 +43,15 @@ Secret) per API and name it in each object.
 | Kinds | Connection `baseURL` | Secret |
 | --- | --- | --- |
 | `Apps*` (the app platform: dashboards v1beta1/v2beta1/v2, playlists, alert and recording rules, notification policies, secrets, provisioning, ...) and `ScimConfig` | the Grafana root URL, `https://<stack>.grafana.net` (not `/api`): these are its `/apis/...` APIs. Each object's `spec.namespace` is the Grafana namespace: `default` for org 1 on-premises, `stacks-<stack ID>` in Grafana Cloud | `token`: the same as the Grafana kinds |
-| `Slo` | `https://<stack>.grafana.net/api/plugins/grafana-slo-app/resources` (the stack's Grafana, under the SLO app's path) | `token`: the same service-account token as the Grafana kinds |
-| `CloudStack`, `CloudOrgMember`, `CloudPluginInstallation`, `CloudStackServiceAccount`, `CloudStackServiceAccountRotatingToken`, `CloudAccessPolicy`, `CloudAccessPolicyToken`, `CloudAccessPolicyRotatingToken` | `https://grafana.com/api` | `token`: an access policy token for Grafana Cloud, scoped to what the objects need (`stacks:*`, `orgs:*`, `stack-plugins:*`, `stack-service-accounts:write`, `accesspolicies:*`) |
+| `Slo`, `SloReport` | `https://<stack>.grafana.net/api/plugins/grafana-slo-app/resources` (the stack's Grafana, under the SLO app's path) | `token`: the same service-account token as the Grafana kinds |
+| `CloudStack`, `CloudOrgMember`, `CloudOrgSettings`, `CloudPluginInstallation`, `CloudStackServiceAccount`, `CloudStackServiceAccountRotatingToken`, `CloudAccessPolicy`, `CloudAccessPolicyToken`, `CloudAccessPolicyRotatingToken` | `https://grafana.com/api` | `token`: an access policy token for Grafana Cloud, scoped to what the objects need (`stacks:*`, `orgs:*`, `stack-plugins:*`, `stack-service-accounts:write`, `accesspolicies:*`) |
 | `Agento11y*` (AI Observability evaluators, evaluation and hook rules, rule actions, collections) | `https://<stack>.grafana.net/api/plugins/grafana-agento11y-app/resources/eval` | `token`: the same service-account token as the Grafana kinds |
-| `Asserts*` (custom model rules; log, profile and trace drilldown configs; notification alert and suppressed assertion configs; the stack) | `https://<stack>.grafana.net/api/plugins/grafana-asserts-app/resources/asserts/api-server` | `token`: the same service-account token as the Grafana kinds; `scopeOrgID`: the stack's ID |
+| `Asserts*` (custom model rules; log, profile and trace drilldown configs; notification alert and suppressed assertion configs; the stack; display, model mapping, OpenTelemetry collector, SLO, search definition and relabel rule configs) | `https://<stack>.grafana.net/api/plugins/grafana-asserts-app/resources/asserts/api-server` | `token`: the same service-account token as the Grafana kinds; `scopeOrgID`: the stack's ID |
 | `AssistantTermsAcceptance` | `https://<stack>.grafana.net/api/plugins/grafana-assistant-app/resources/api/v1` | `token`: the same service-account token as the Grafana kinds |
 | `MachineLearning*` (forecast jobs, holidays, outlier detectors, their alerts) | `https://<stack>.grafana.net/api/plugins/grafana-ml-app/resources` | `token`: the same service-account token as the Grafana kinds |
 | `CloudProvider*` (AWS accounts, AWS CloudWatch and resource metadata scrape jobs, Azure credentials) | the stack's Cloud Provider API URL (the stack's `cloud_provider_url` in Terraform), e.g. `https://cloud-provider-api-prod-us-central-0.grafana.net` | `token`: a Grafana Cloud access policy token with `integration-management:read`, `integration-management:write` and `stacks:read` |
 | `ConnectionsMetricsEndpointScrapeJob` | the Connections API URL (the stack's `connections_api_url`), `https://connections-api.grafana.net` by default | `token`: a Grafana Cloud access policy token with `integration-management:read`, `integration-management:write` and `stacks:read` |
-| `K6*` (projects, project limits, allowed load zones) | `https://api.k6.io` | `token`: a Grafana Cloud k6 personal or stack API token; `stackID`: the stack's numeric ID (sent as `X-Stack-Id`) |
+| `K6*` (projects, project limits and labels, allowed load zones and projects, load tests, schedules) | `https://api.k6.io` | `token`: a Grafana Cloud k6 personal or stack API token; `stackID`: the stack's numeric ID (sent as `X-Stack-Id`) |
 | `SyntheticMonitoringCheck`, `SyntheticMonitoringProbe`, `SyntheticMonitoringCheckAlerts` | the stack's Synthetic Monitoring API URL, e.g. `https://synthetic-monitoring-api.grafana.net` | `token`: a Synthetic Monitoring access token |
 | `FrontendO11yApp` | the stack region's Faro API URL, e.g. `https://faro-api-prod-us-central-0.grafana.net/faro` | `token`: `<stack ID>:<Grafana Cloud access policy token>`, with `scheme: bearer` and `scopeOrgID: <stack ID>` |
 | `Oncall*` | the stack's OnCall API URL (Grafana IRM, Settings: e.g. `https://oncall-prod-us-central-0.grafana.net/oncall`) | `token`: an OnCall API token, with `scheme: none`; or a Grafana service-account token, with `scheme: none` and `grafanaURL: https://<stack>.grafana.net` |
@@ -153,10 +154,18 @@ and pass `--groups` to the manager.
 | `apps.grafana.hfl.dev/v1alpha1` `AppsSecretSecurevalueV1beta1` | `grafana_apps_secret_securevalue_v1beta1` | crud | `GET /apis/secret.grafana.app/v1beta1/namespaces/{namespace}/securevalues/{name}` |
 | `apps.grafana.hfl.dev/v1alpha1` `AppsServicemodelComponentV1alpha1` | `grafana_apps_servicemodel_component_v1alpha1` | crud | `GET /apis/servicemodel.ext.grafana.com/v1alpha1/namespaces/{namespace}/components/{name}` |
 | `asserts.grafana.hfl.dev/v1alpha1` `AssertsCustomModelRules` | `grafana_asserts_custom_model_rules` | upsert | `GET /v1/config/model-rules/{name}` |
+| `asserts.grafana.hfl.dev/v1alpha1` `AssertsGraphDisplayConfig` | — | settings | `GET /v1/config/display/graph` |
+| `asserts.grafana.hfl.dev/v1alpha1` `AssertsKpiDisplayConfig` | — | settings | `GET /v1/config/display/kpi` |
 | `asserts.grafana.hfl.dev/v1alpha1` `AssertsLogConfig` | `grafana_asserts_log_config` | crud | `GET /v2/config/log` |
+| `asserts.grafana.hfl.dev/v1alpha1` `AssertsModelMapping` | — | upsert | `GET /v1/config/model-mapping/{name}` |
 | `asserts.grafana.hfl.dev/v1alpha1` `AssertsNotificationAlertsConfig` | `grafana_asserts_notification_alerts_config` | crud | `GET /v1/config/alerts` |
+| `asserts.grafana.hfl.dev/v1alpha1` `AssertsOtelCollectorConfig` | — | upsert | `GET /v1/config/otel-collector` |
 | `asserts.grafana.hfl.dev/v1alpha1` `AssertsProfileConfig` | `grafana_asserts_profile_config` | crud | `GET /v2/config/profile` |
 | `asserts.grafana.hfl.dev/v1alpha1` `AssertsPromRuleFile` | `grafana_asserts_prom_rule_file` | crud | `GET /v1/config/prom-rules/{name}` |
+| `asserts.grafana.hfl.dev/v1alpha1` `AssertsRelabelRulesEpilogue` | — | upsert | `GET /v2/config/relabel-rules/epilogue` |
+| `asserts.grafana.hfl.dev/v1alpha1` `AssertsRelabelRulesPrologue` | — | upsert | `GET /v2/config/relabel-rules/prologue` |
+| `asserts.grafana.hfl.dev/v1alpha1` `AssertsSearchDefinition` | — | crud | `GET /v1/search/definition/{id}` |
+| `asserts.grafana.hfl.dev/v1alpha1` `AssertsSlo` | — | crud | `GET /v1/config/slo/{name}` |
 | `asserts.grafana.hfl.dev/v1alpha1` `AssertsStack` | `grafana_asserts_stack` | settings | `GET /v1/stack/status` |
 | `asserts.grafana.hfl.dev/v1alpha1` `AssertsSuppressedAssertionsConfig` | `grafana_asserts_suppressed_assertions_config` | crud | `GET /v1/config/disabled-alerts` |
 | `asserts.grafana.hfl.dev/v1alpha1` `AssertsThresholdsConfig` | `grafana_asserts_thresholds` | upsert | `GET /v2/config/threshold` |
@@ -171,6 +180,7 @@ and pass `--groups` to the manager.
 | `cloud.grafana.hfl.dev/v1alpha1` `CloudAccessPolicyRotatingToken` | `grafana_cloud_access_policy_rotating_token` | crud | `GET /v1/tokens/{id}` |
 | `cloud.grafana.hfl.dev/v1alpha1` `CloudAccessPolicyToken` | `grafana_cloud_access_policy_token`, `grafana_cloud_private_data_source_connect_network_token` | crud | `GET /v1/tokens/{id}` |
 | `cloud.grafana.hfl.dev/v1alpha1` `CloudOrgMember` | `grafana_cloud_org_member` | crud | `GET /orgs/{slugOrId}/members/{usernameOrId}` |
+| `cloud.grafana.hfl.dev/v1alpha1` `CloudOrgSettings` | — | settings | `GET /orgs/{slugOrId}/settings` |
 | `cloud.grafana.hfl.dev/v1alpha1` `CloudPluginInstallation` | `grafana_cloud_plugin_installation` | crud | `GET /instances/{instanceId}/plugins/{pluginSlugOrId}` |
 | `cloud.grafana.hfl.dev/v1alpha1` `CloudProviderAwsAccount` | `grafana_cloud_provider_aws_account` | crud | `GET /api/v2/stacks/{stack_id}/aws/accounts/{account_id}` |
 | `cloud.grafana.hfl.dev/v1alpha1` `CloudProviderAwsCloudwatchScrapeJob` | `grafana_cloud_provider_aws_cloudwatch_scrape_job` | crud | `GET /api/v2/stacks/{stack_id}/aws/jobs/cloudwatch/{job_name}` |
@@ -194,8 +204,10 @@ and pass `--groups` to the manager.
 | `incident.grafana.hfl.dev/v1alpha1` `IncidentRole` | `grafana_incident_role` | crud | `POST /plugins/grafana-irm-app/resources/api/v1/RolesService.GetRoles` (finds `roleID`) |
 | `incident.grafana.hfl.dev/v1alpha1` `IncidentSeverity` | `grafana_incident_severity` | crud | `POST /plugins/grafana-irm-app/resources/api/v1/SeveritiesService.GetSeverityByID` |
 | `k6.grafana.hfl.dev/v1alpha1` `K6LoadTest` | `grafana_k6_load_test` | crud | `GET /cloud/v6/load_tests/{id}` |
+| `k6.grafana.hfl.dev/v1alpha1` `K6LoadZoneAllowedProjects` | — | settings | `GET /cloud/v6/load_zones/{id}/allowed_projects` |
 | `k6.grafana.hfl.dev/v1alpha1` `K6Project` | `grafana_k6_project` | crud | `GET /cloud/v6/projects/{id}` |
 | `k6.grafana.hfl.dev/v1alpha1` `K6ProjectAllowedLoadZones` | `grafana_k6_project_allowed_load_zones` | settings | `GET /cloud/v6/projects/{id}/allowed_load_zones` |
+| `k6.grafana.hfl.dev/v1alpha1` `K6ProjectLabels` | — | settings | `GET /cloud/v6/projects/{project_id}/labels` |
 | `k6.grafana.hfl.dev/v1alpha1` `K6ProjectLimits` | `grafana_k6_project_limits` | settings | `GET /cloud/v6/projects/{id}/limits` |
 | `k6.grafana.hfl.dev/v1alpha1` `K6Schedule` | `grafana_k6_schedule` | upsert | `GET /cloud/v6/load_tests/{id}/schedule` |
 | `machine.grafana.hfl.dev/v1alpha1` `MachineLearningAlert` | `grafana_machine_learning_alert` | crud | `GET /manage/api/v1/{parent}/{parent_id}/alerts/{alertId}` |
@@ -212,24 +224,29 @@ and pass `--groups` to the manager.
 | `oncall.grafana.hfl.dev/v1alpha1` `OncallTeamAccessManagement` | `grafana_oncall_team_access_management` | settings | `GET /api/v1/teams/{id}` |
 | `oncall.grafana.hfl.dev/v1alpha1` `OncallUserNotificationRule` | `grafana_oncall_user_notification_rule` | crud | `GET /api/v1/personal_notification_rules/{id}` |
 | `organization.grafana.hfl.dev/v1alpha1` `Organization` | `grafana_organization` | crud | `GET /orgs/{org_id}` |
+| `organization.grafana.hfl.dev/v1alpha1` `OrganizationCurrent` | — | settings | `GET /org` |
 | `organization.grafana.hfl.dev/v1alpha1` `OrganizationPreferences` | `grafana_organization_preferences` | settings | `GET /org/preferences` |
 | `permission.grafana.hfl.dev/v1alpha1` `PermissionItemRole` | `grafana_dashboard_permission_item`, `grafana_data_source_permission`, `grafana_data_source_permission_item`, `grafana_folder_permission_item`, `grafana_service_account_permission`, `grafana_service_account_permission_item` | upsert | `GET /access-control/{resource}/{resourceID}` |
 | `permission.grafana.hfl.dev/v1alpha1` `PermissionItemTeam` | `grafana_dashboard_permission_item`, `grafana_data_source_permission`, `grafana_data_source_permission_item`, `grafana_folder_permission_item`, `grafana_service_account_permission`, `grafana_service_account_permission_item` | upsert | `GET /access-control/{resource}/{resourceID}` |
 | `permission.grafana.hfl.dev/v1alpha1` `PermissionItemUser` | `grafana_dashboard_permission_item`, `grafana_data_source_permission`, `grafana_data_source_permission_item`, `grafana_folder_permission_item`, `grafana_service_account_permission`, `grafana_service_account_permission_item` | upsert | `GET /access-control/{resource}/{resourceID}` |
 | `playlist.grafana.hfl.dev/v1alpha1` `Playlist` | `grafana_playlist` | crud | `GET /playlists/{uid}` |
+| `recording.grafana.hfl.dev/v1alpha1` `RecordingRuleWriteTarget` | — | upsert | `GET /recording-rules/writer` |
 | `report.grafana.hfl.dev/v1alpha1` `Report` | `grafana_report` | crud | `GET /reports/{id}` |
+| `report.grafana.hfl.dev/v1alpha1` `ReportSettings` | — | settings | `GET /reports/settings` |
 | `role.grafana.hfl.dev/v1alpha1` `Role` | `grafana_role` | crud | `GET /access-control/roles/{roleUID}` |
 | `role.grafana.hfl.dev/v1alpha1` `RoleAssignment` | `grafana_role_assignment` | settings | `GET /access-control/roles/{roleUID}/assignments` |
 | `role.grafana.hfl.dev/v1alpha1` `RoleAssignmentItem` | `grafana_role_assignment_item` | upsert | `GET /access-control/roles/{roleUID}/assignments` |
 | `scim.grafana.hfl.dev/v1alpha1` `ScimConfig` | `grafana_scim_config` | upsert | `GET /apis/scim.grafana.app/v0alpha1/namespaces/{namespace}/config/default` |
 | `service.grafana.hfl.dev/v1alpha1` `ServiceAccountRotatingToken` | `grafana_service_account_rotating_token` | crud | `GET /serviceaccounts/{serviceAccountId}/tokens` |
 | `slo.grafana.hfl.dev/v1alpha1` `Slo` | `grafana_slo` | crud | `GET /v1/slo/{id}` |
+| `slo.grafana.hfl.dev/v1alpha1` `SloReport` | — | crud | `GET /v1/report/{id}` |
 | `sso.grafana.hfl.dev/v1alpha1` `SsoSettings` | `grafana_sso_settings` | upsert | `GET /v1/sso-settings/{key}` |
 | `synthetic.grafana.hfl.dev/v1alpha1` `SyntheticMonitoringCheck` | `grafana_synthetic_monitoring_check` | crud | `GET /api/v1/check/{id}` |
 | `synthetic.grafana.hfl.dev/v1alpha1` `SyntheticMonitoringCheckAlerts` | `grafana_synthetic_monitoring_check_alerts` | settings | `GET /api/v1/check/{checkID}/alerts` |
 | `synthetic.grafana.hfl.dev/v1alpha1` `SyntheticMonitoringProbe` | `grafana_synthetic_monitoring_probe` | crud | `GET /api/v1/probe/{id}` |
 | `team.grafana.hfl.dev/v1alpha1` `Team` | `grafana_team` | crud | `GET /teams/{team_id}` |
 | `team.grafana.hfl.dev/v1alpha1` `TeamExternalGroup` | `grafana_team_external_group` | assoc | `GET /teams/{teamId}/groups` |
+| `team.grafana.hfl.dev/v1alpha1` `TeamPreferences` | — | settings | `GET /teams/{team_id}/preferences` |
 | `user.grafana.hfl.dev/v1alpha1` `User` | `grafana_user` | crud | `GET /users/{user_id}` |
 
 The Asserts log, profile, trace, notification alert and suppressed
@@ -293,6 +310,34 @@ or service account (`spec.user_id`, `team_id` or `service_account_id`: set
 exactly one) among a role's assignments: it reads them, adds or removes the
 one and writes all three lists back. `K6Schedule` is deleted by the ID its
 read answers (`DELETE /cloud/v6/schedules/{id}`).
+
+## Kinds without a Terraform type
+
+These 16 kinds are generated from API paths that Terraform's provider has no
+resource for (`overrides.apiKinds` in `hack/gen/vendor.yaml`). None has run
+against the real API.
+
+Settings that are written and never removed: deleting the object leaves them
+as they are. `OrganizationCurrent` (the name of the organization the
+Connection's token belongs to; do not also manage that organization with an
+`Organization` object), `CloudOrgSettings`, `TeamPreferences`,
+`ReportSettings`, `K6LoadZoneAllowedProjects`, `K6ProjectLabels`,
+`AssertsGraphDisplayConfig` and `AssertsKpiDisplayConfig`.
+
+Deleting the object removes the configuration, including one that was there
+before the object: `RecordingRuleWriteTarget`,
+`AssertsOtelCollectorConfig`, `AssertsRelabelRulesPrologue`,
+`AssertsRelabelRulesEpilogue` and `AssertsModelMapping`.
+
+Some writes replace the whole object, so set every value you want to keep:
+`TeamPreferences`, `K6LoadZoneAllowedProjects` and `K6ProjectLabels` (the
+list is the full set, and an empty one clears it).
+
+`AssertsSlo` needs `spec.name`, and creating one replaces an SLO that already
+has the name. Changing the name is reported as drift. `K6ProjectLabels` names
+each label by `key`, not `key_id`. `CloudOrgSettings` takes
+`allowedInviteDomains` as a string and does not compare it for drift, because
+the API reads it back as a list.
 
 ### Not covered
 
