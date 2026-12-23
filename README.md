@@ -332,8 +332,9 @@ the kinds that save a value to `spec.writeSecretRef` (`CloudAccessPolicyToken`,
 `CloudAccessPolicyRotatingToken`, `CloudStackServiceAccountToken`,
 `CloudStackServiceAccountRotatingToken`, `ServiceAccountRotatingToken` and
 `SyntheticMonitoringProbe`) are read-only there: the manager watches them
-and creates nothing in Grafana. To use them, let the role `create` and
-`update` Secrets and run `hack/gen/generate.sh`.
+and creates nothing in Grafana. Such an object gets no status condition;
+only the manager's log says why (an update it is forbidden). To use them,
+let the role `create` and `update` Secrets and run `hack/gen/generate.sh`.
 
 ## Regenerate
 
