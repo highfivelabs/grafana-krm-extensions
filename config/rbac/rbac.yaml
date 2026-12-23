@@ -16,51 +16,33 @@ metadata:
   name: grafana-krm-extensions-manager
 rules:
 # BEGIN generated CRD rules (hack/gen/rbac.py)
-# CloudAccessPolicyRotatingToken: read only, as it saves new keys in a Secret, which this role may not write.
+# CloudAccessPolicyRotatingToken: watched only, as it saves new keys in a Secret, which this role may not write.
 - apiGroups: [cloud.grafana.hfl.dev]
   resources: [cloudaccesspolicyrotatingtokens]
-  verbs: [get, list, watch]
-- apiGroups: [cloud.grafana.hfl.dev]
-  resources: [cloudaccesspolicyrotatingtokens/status]
-  verbs: [update]
-# CloudAccessPolicyToken: read only, as it saves new keys in a Secret, which this role may not write.
+  verbs: [list, watch]
+# CloudAccessPolicyToken: watched only, as it saves new keys in a Secret, which this role may not write.
 - apiGroups: [cloud.grafana.hfl.dev]
   resources: [cloudaccesspolicytokens]
-  verbs: [get, list, watch]
-- apiGroups: [cloud.grafana.hfl.dev]
-  resources: [cloudaccesspolicytokens/status]
-  verbs: [update]
-# CloudStackServiceAccountRotatingToken: read only, as it saves new keys in a Secret, which this role may not write.
+  verbs: [list, watch]
+# CloudStackServiceAccountRotatingToken: watched only, as it saves new keys in a Secret, which this role may not write.
 - apiGroups: [cloud.grafana.hfl.dev]
   resources: [cloudstackserviceaccountrotatingtokens]
-  verbs: [get, list, watch]
-- apiGroups: [cloud.grafana.hfl.dev]
-  resources: [cloudstackserviceaccountrotatingtokens/status]
-  verbs: [update]
-# CloudStackServiceAccountToken: read only, as it saves new keys in a Secret, which this role may not write.
+  verbs: [list, watch]
+# CloudStackServiceAccountToken: watched only, as it saves new keys in a Secret, which this role may not write.
 - apiGroups: [cloud.grafana.hfl.dev]
   resources: [cloudstackserviceaccounttokens]
-  verbs: [get, list, watch]
-- apiGroups: [cloud.grafana.hfl.dev]
-  resources: [cloudstackserviceaccounttokens/status]
-  verbs: [update]
+  verbs: [list, watch]
 - apiGroups: [core.grafana.hfl.dev]
   resources: [connections]
   verbs: [get]
-# ServiceAccountRotatingToken: read only, as it saves new keys in a Secret, which this role may not write.
+# ServiceAccountRotatingToken: watched only, as it saves new keys in a Secret, which this role may not write.
 - apiGroups: [service.grafana.hfl.dev]
   resources: [serviceaccountrotatingtokens]
-  verbs: [get, list, watch]
-- apiGroups: [service.grafana.hfl.dev]
-  resources: [serviceaccountrotatingtokens/status]
-  verbs: [update]
-# SyntheticMonitoringProbe: read only, as it saves new keys in a Secret, which this role may not write.
+  verbs: [list, watch]
+# SyntheticMonitoringProbe: watched only, as it saves new keys in a Secret, which this role may not write.
 - apiGroups: [synthetic.grafana.hfl.dev]
   resources: [syntheticmonitoringprobes]
-  verbs: [get, list, watch]
-- apiGroups: [synthetic.grafana.hfl.dev]
-  resources: [syntheticmonitoringprobes/status]
-  verbs: [update]
+  verbs: [list, watch]
 - apiGroups: [agento11y.grafana.hfl.dev]
   resources: [agento11ycollections, agento11yevaluationrules, agento11yevaluators, agento11yhookrules, agento11yruleactions]
   verbs: [get, list, watch, update]
