@@ -333,13 +333,14 @@ the kinds that save a value to `spec.writeSecretRef` (`CloudAccessPolicyToken`,
 `CloudStackServiceAccountRotatingToken`, `ServiceAccountRotatingToken` and
 `SyntheticMonitoringProbe`) may only be listed and watched: the manager
 starts, but is refused when it reads such an object, so it calls nothing in
-Grafana. The object gets no status condition; only the manager's log says
-why. To use these kinds, let the role `create` and `update` Secrets and run
+Grafana. The object gets no new status; only the manager's log says why.
+To use these kinds, let the role `create` and `update` Secrets and run
 `hack/gen/generate.sh`.
 
 If your own role already lets the manager run these kinds, add those Secrets
 permissions before you take this one. Otherwise their tokens stop rotating,
-and an object you delete stays until you remove its finalizer.
+and an object you delete stays. Removing its finalizer by hand frees the
+object but leaves the token working in Grafana: delete it there too.
 
 ## Regenerate
 
