@@ -324,6 +324,24 @@ checks it) and `plan_on_fake` (the controller run against the fake API,
 with every REST call it makes). Nothing it does reaches the real API.
 krm-rest-runtime's README ("For agents") has the details.
 
+## The manager's role
+
+`hack/gen/rbac.py` writes the manager's rules for the installed kinds into
+`config/rbac/rbac.yaml`. That role reads Secrets and cannot write them, so
+the kinds that save a value to `spec.writeSecretRef` (`CloudAccessPolicyToken`,
+`CloudAccessPolicyRotatingToken`, `CloudStackServiceAccountToken`,
+`CloudStackServiceAccountRotatingToken`, `ServiceAccountRotatingToken` and
+`SyntheticMonitoringProbe`) may only be listed and watched: the manager
+starts, but is refused when it reads such an object, so it calls nothing in
+Grafana. The object gets no new status; only the manager's log says why.
+To use these kinds, let the role `create` and `update` Secrets and run
+`hack/gen/generate.sh`.
+
+If your own role already lets the manager run these kinds, add those Secrets
+permissions before you take this one. Otherwise their tokens stop rotating,
+and an object you delete stays. Removing its finalizer by hand frees the
+object but leaves the token working in Grafana: delete it there too.
+
 ## Regenerate
 
 ```sh
