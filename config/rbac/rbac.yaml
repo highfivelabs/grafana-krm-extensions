@@ -15,74 +15,215 @@ kind: ClusterRole
 metadata:
   name: grafana-krm-extensions-manager
 rules:
-- apiGroups: &id001
-  - annotation.grafana.hfl.dev
-  - data.grafana.hfl.dev
-  - organization.grafana.hfl.dev
-  - playlist.grafana.hfl.dev
-  - report.grafana.hfl.dev
-  - role.grafana.hfl.dev
-  - sso.grafana.hfl.dev
-  - team.grafana.hfl.dev
-  - user.grafana.hfl.dev
-  resources:
-  - annotations
-  - datasourceconfigs
-  - organizationpreferenceses
-  - organizations
-  - playlists
-  - reports
-  - roleassignments
-  - roles
-  - ssosettingses
-  - teams
-  - users
-  verbs:
-  - get
-  - list
-  - watch
-  - update
-  - patch
-- apiGroups: *id001
-  resources:
-  - annotations/status
-  - datasourceconfigs/status
-  - organizationpreferenceses/status
-  - organizations/status
-  - playlists/status
-  - reports/status
-  - roleassignments/status
-  - roles/status
-  - ssosettingses/status
-  - teams/status
-  - users/status
-  verbs:
-  - get
-  - update
-  - patch
-- apiGroups: *id001
-  resources:
-  - annotations/finalizers
-  - datasourceconfigs/finalizers
-  - organizationpreferenceses/finalizers
-  - organizations/finalizers
-  - playlists/finalizers
-  - reports/finalizers
-  - roleassignments/finalizers
-  - roles/finalizers
-  - ssosettingses/finalizers
-  - teams/finalizers
-  - users/finalizers
-  verbs:
-  - update
-- apiGroups:
-  - core.grafana.hfl.dev
-  resources:
-  - connections
-  verbs:
-  - get
-  - list
-  - watch
+# BEGIN generated CRD rules (hack/gen/rbac.py)
+# CloudAccessPolicyRotatingToken: read only, as it saves new keys in a Secret, which this role may not write.
+- apiGroups: [cloud.grafana.hfl.dev]
+  resources: [cloudaccesspolicyrotatingtokens]
+  verbs: [get, list, watch]
+- apiGroups: [cloud.grafana.hfl.dev]
+  resources: [cloudaccesspolicyrotatingtokens/status]
+  verbs: [update]
+# CloudAccessPolicyToken: read only, as it saves new keys in a Secret, which this role may not write.
+- apiGroups: [cloud.grafana.hfl.dev]
+  resources: [cloudaccesspolicytokens]
+  verbs: [get, list, watch]
+- apiGroups: [cloud.grafana.hfl.dev]
+  resources: [cloudaccesspolicytokens/status]
+  verbs: [update]
+# CloudStackServiceAccountRotatingToken: read only, as it saves new keys in a Secret, which this role may not write.
+- apiGroups: [cloud.grafana.hfl.dev]
+  resources: [cloudstackserviceaccountrotatingtokens]
+  verbs: [get, list, watch]
+- apiGroups: [cloud.grafana.hfl.dev]
+  resources: [cloudstackserviceaccountrotatingtokens/status]
+  verbs: [update]
+# CloudStackServiceAccountToken: read only, as it saves new keys in a Secret, which this role may not write.
+- apiGroups: [cloud.grafana.hfl.dev]
+  resources: [cloudstackserviceaccounttokens]
+  verbs: [get, list, watch]
+- apiGroups: [cloud.grafana.hfl.dev]
+  resources: [cloudstackserviceaccounttokens/status]
+  verbs: [update]
+- apiGroups: [core.grafana.hfl.dev]
+  resources: [connections]
+  verbs: [get]
+# ServiceAccountRotatingToken: read only, as it saves new keys in a Secret, which this role may not write.
+- apiGroups: [service.grafana.hfl.dev]
+  resources: [serviceaccountrotatingtokens]
+  verbs: [get, list, watch]
+- apiGroups: [service.grafana.hfl.dev]
+  resources: [serviceaccountrotatingtokens/status]
+  verbs: [update]
+# SyntheticMonitoringProbe: read only, as it saves new keys in a Secret, which this role may not write.
+- apiGroups: [synthetic.grafana.hfl.dev]
+  resources: [syntheticmonitoringprobes]
+  verbs: [get, list, watch]
+- apiGroups: [synthetic.grafana.hfl.dev]
+  resources: [syntheticmonitoringprobes/status]
+  verbs: [update]
+- apiGroups: [agento11y.grafana.hfl.dev]
+  resources: [agento11ycollections, agento11yevaluationrules, agento11yevaluators, agento11yhookrules, agento11yruleactions]
+  verbs: [get, list, watch, update]
+- apiGroups: [agento11y.grafana.hfl.dev]
+  resources: [agento11ycollections/status, agento11yevaluationrules/status, agento11yevaluators/status, agento11yhookrules/status, agento11yruleactions/status]
+  verbs: [update]
+- apiGroups: [annotation.grafana.hfl.dev]
+  resources: [annotations]
+  verbs: [get, list, watch, update]
+- apiGroups: [annotation.grafana.hfl.dev]
+  resources: [annotations/status]
+  verbs: [update]
+- apiGroups: [apps.grafana.hfl.dev]
+  resources: [appsalertenrichmentalertenrichmentv1beta1s, appsdashboarddashboardv1beta1s, appsdashboarddashboardv2beta1s, appsdashboarddashboardv2s, appsgenericresources, appsnotificationsinhibitionrulev1beta1s, appsnotificationsroutingtreev1beta1s, appsnotificationstimeintervalv1beta1s, appsplaylistplaylistv0alpha1s, appsplaylistplaylistv1s, appsproductactivationappo11yconfigv1alpha1s, appsproductactivationdbo11yconfigv1alpha1s, appsproductactivationk8so11yconfigv1alpha1s, appsprovisioningconnectionv0alpha1s, appsprovisioningrepositoryv0alpha1s, appsqueriesqueryv1s, appsrulesalertrulev0alpha1s, appsrulesalertrulev1beta1s, appsrulesrecordingrulev0alpha1s, appsrulesrecordingrulev1beta1s, appsrulesrulesequencev0alpha1s, appsrulesrulesequencev1beta1s, appssecretkeeperactivationv1beta1s, appssecretkeeperv1beta1s, appssecretsecurevaluev1beta1s, appsservicemodelcomponentv1alpha1s]
+  verbs: [get, list, watch, update]
+- apiGroups: [apps.grafana.hfl.dev]
+  resources: [appsalertenrichmentalertenrichmentv1beta1s/status, appsdashboarddashboardv1beta1s/status, appsdashboarddashboardv2beta1s/status, appsdashboarddashboardv2s/status, appsgenericresources/status, appsnotificationsinhibitionrulev1beta1s/status, appsnotificationsroutingtreev1beta1s/status, appsnotificationstimeintervalv1beta1s/status, appsplaylistplaylistv0alpha1s/status, appsplaylistplaylistv1s/status, appsproductactivationappo11yconfigv1alpha1s/status, appsproductactivationdbo11yconfigv1alpha1s/status, appsproductactivationk8so11yconfigv1alpha1s/status, appsprovisioningconnectionv0alpha1s/status, appsprovisioningrepositoryv0alpha1s/status, appsqueriesqueryv1s/status, appsrulesalertrulev0alpha1s/status, appsrulesalertrulev1beta1s/status, appsrulesrecordingrulev0alpha1s/status, appsrulesrecordingrulev1beta1s/status, appsrulesrulesequencev0alpha1s/status, appsrulesrulesequencev1beta1s/status, appssecretkeeperactivationv1beta1s/status, appssecretkeeperv1beta1s/status, appssecretsecurevaluev1beta1s/status, appsservicemodelcomponentv1alpha1s/status]
+  verbs: [update]
+- apiGroups: [asserts.grafana.hfl.dev]
+  resources: [assertscustommodelruleses, assertslogconfigs, assertsnotificationalertsconfigs, assertsprofileconfigs, assertspromrulefiles, assertsstacks, assertssuppressedassertionsconfigs, assertsthresholdsconfigs, assertstraceconfigs]
+  verbs: [get, list, watch, update]
+- apiGroups: [asserts.grafana.hfl.dev]
+  resources: [assertscustommodelruleses/status, assertslogconfigs/status, assertsnotificationalertsconfigs/status, assertsprofileconfigs/status, assertspromrulefiles/status, assertsstacks/status, assertssuppressedassertionsconfigs/status, assertsthresholdsconfigs/status, assertstraceconfigs/status]
+  verbs: [update]
+- apiGroups: [assistant.grafana.hfl.dev]
+  resources: [assistantautomations, assistantmcpservers, assistantquickstarts, assistantrules, assistantskills, assistanttermsacceptances]
+  verbs: [get, list, watch, update]
+- apiGroups: [assistant.grafana.hfl.dev]
+  resources: [assistantautomations/status, assistantmcpservers/status, assistantquickstarts/status, assistantrules/status, assistantskills/status, assistanttermsacceptances/status]
+  verbs: [update]
+- apiGroups: [cloud.grafana.hfl.dev]
+  resources: [cloudaccesspolicies, cloudorgmembers, cloudplugininstallations, cloudproviderawsaccounts, cloudproviderawscloudwatchscrapejobs, cloudproviderawsresourcemetadatascrapejobs, cloudproviderazurecredentials, cloudstacks, cloudstackserviceaccounts]
+  verbs: [get, list, watch, update]
+- apiGroups: [cloud.grafana.hfl.dev]
+  resources: [cloudaccesspolicies/status, cloudorgmembers/status, cloudplugininstallations/status, cloudproviderawsaccounts/status, cloudproviderawscloudwatchscrapejobs/status, cloudproviderawsresourcemetadatascrapejobs/status, cloudproviderazurecredentials/status, cloudstacks/status, cloudstackserviceaccounts/status]
+  verbs: [update]
+- apiGroups: [connections.grafana.hfl.dev]
+  resources: [connectionsmetricsendpointscrapejobs]
+  verbs: [get, list, watch, update]
+- apiGroups: [connections.grafana.hfl.dev]
+  resources: [connectionsmetricsendpointscrapejobs/status]
+  verbs: [update]
+- apiGroups: [dashboard.grafana.hfl.dev]
+  resources: [dashboardpermissions, dashboardpublics]
+  verbs: [get, list, watch, update]
+- apiGroups: [dashboard.grafana.hfl.dev]
+  resources: [dashboardpermissions/status, dashboardpublics/status]
+  verbs: [update]
+- apiGroups: [data.grafana.hfl.dev]
+  resources: [datasourcecacheconfigs, datasourceconfiglbacruleses, datasourceconfigs]
+  verbs: [get, list, watch, update]
+- apiGroups: [data.grafana.hfl.dev]
+  resources: [datasourcecacheconfigs/status, datasourceconfiglbacruleses/status, datasourceconfigs/status]
+  verbs: [update]
+- apiGroups: [fleet.grafana.hfl.dev]
+  resources: [fleetmanagementcollectors, fleetmanagementpipelines]
+  verbs: [get, list, watch, update]
+- apiGroups: [fleet.grafana.hfl.dev]
+  resources: [fleetmanagementcollectors/status, fleetmanagementpipelines/status]
+  verbs: [update]
+- apiGroups: [folder.grafana.hfl.dev]
+  resources: [folderpermissions]
+  verbs: [get, list, watch, update]
+- apiGroups: [folder.grafana.hfl.dev]
+  resources: [folderpermissions/status]
+  verbs: [update]
+- apiGroups: [frontend.grafana.hfl.dev]
+  resources: [frontendo11yapps]
+  verbs: [get, list, watch, update]
+- apiGroups: [frontend.grafana.hfl.dev]
+  resources: [frontendo11yapps/status]
+  verbs: [update]
+- apiGroups: [incident.grafana.hfl.dev]
+  resources: [incidentcustomfields, incidentroles, incidentseverities]
+  verbs: [get, list, watch, update]
+- apiGroups: [incident.grafana.hfl.dev]
+  resources: [incidentcustomfields/status, incidentroles/status, incidentseverities/status]
+  verbs: [update]
+- apiGroups: [k6.grafana.hfl.dev]
+  resources: [k6loadtests, k6projectallowedloadzoneses, k6projectlimitses, k6projects, k6schedules]
+  verbs: [get, list, watch, update]
+- apiGroups: [k6.grafana.hfl.dev]
+  resources: [k6loadtests/status, k6projectallowedloadzoneses/status, k6projectlimitses/status, k6projects/status, k6schedules/status]
+  verbs: [update]
+- apiGroups: [machine.grafana.hfl.dev]
+  resources: [machinelearningalerts, machinelearningholidays, machinelearningjobs, machinelearningoutlierdetectors]
+  verbs: [get, list, watch, update]
+- apiGroups: [machine.grafana.hfl.dev]
+  resources: [machinelearningalerts/status, machinelearningholidays/status, machinelearningjobs/status, machinelearningoutlierdetectors/status]
+  verbs: [update]
+- apiGroups: [oncall.grafana.hfl.dev]
+  resources: [oncallescalationchains, oncallescalations, oncallintegrations, oncalloncallshifts, oncalloutgoingwebhooks, oncallroutes, oncallschedules, oncallteamaccessmanagements, oncallusernotificationrules]
+  verbs: [get, list, watch, update]
+- apiGroups: [oncall.grafana.hfl.dev]
+  resources: [oncallescalationchains/status, oncallescalations/status, oncallintegrations/status, oncalloncallshifts/status, oncalloutgoingwebhooks/status, oncallroutes/status, oncallschedules/status, oncallteamaccessmanagements/status, oncallusernotificationrules/status]
+  verbs: [update]
+- apiGroups: [organization.grafana.hfl.dev]
+  resources: [organizationpreferenceses, organizations]
+  verbs: [get, list, watch, update]
+- apiGroups: [organization.grafana.hfl.dev]
+  resources: [organizationpreferenceses/status, organizations/status]
+  verbs: [update]
+- apiGroups: [permission.grafana.hfl.dev]
+  resources: [permissionitemroles, permissionitemteams, permissionitemusers]
+  verbs: [get, list, watch, update]
+- apiGroups: [permission.grafana.hfl.dev]
+  resources: [permissionitemroles/status, permissionitemteams/status, permissionitemusers/status]
+  verbs: [update]
+- apiGroups: [playlist.grafana.hfl.dev]
+  resources: [playlists]
+  verbs: [get, list, watch, update]
+- apiGroups: [playlist.grafana.hfl.dev]
+  resources: [playlists/status]
+  verbs: [update]
+- apiGroups: [report.grafana.hfl.dev]
+  resources: [reports]
+  verbs: [get, list, watch, update]
+- apiGroups: [report.grafana.hfl.dev]
+  resources: [reports/status]
+  verbs: [update]
+- apiGroups: [role.grafana.hfl.dev]
+  resources: [roleassignmentitems, roleassignments, roles]
+  verbs: [get, list, watch, update]
+- apiGroups: [role.grafana.hfl.dev]
+  resources: [roleassignmentitems/status, roleassignments/status, roles/status]
+  verbs: [update]
+- apiGroups: [scim.grafana.hfl.dev]
+  resources: [scimconfigs]
+  verbs: [get, list, watch, update]
+- apiGroups: [scim.grafana.hfl.dev]
+  resources: [scimconfigs/status]
+  verbs: [update]
+- apiGroups: [slo.grafana.hfl.dev]
+  resources: [slos]
+  verbs: [get, list, watch, update]
+- apiGroups: [slo.grafana.hfl.dev]
+  resources: [slos/status]
+  verbs: [update]
+- apiGroups: [sso.grafana.hfl.dev]
+  resources: [ssosettingses]
+  verbs: [get, list, watch, update]
+- apiGroups: [sso.grafana.hfl.dev]
+  resources: [ssosettingses/status]
+  verbs: [update]
+- apiGroups: [synthetic.grafana.hfl.dev]
+  resources: [syntheticmonitoringcheckalertses, syntheticmonitoringchecks]
+  verbs: [get, list, watch, update]
+- apiGroups: [synthetic.grafana.hfl.dev]
+  resources: [syntheticmonitoringcheckalertses/status, syntheticmonitoringchecks/status]
+  verbs: [update]
+- apiGroups: [team.grafana.hfl.dev]
+  resources: [teamexternalgroups, teams]
+  verbs: [get, list, watch, update]
+- apiGroups: [team.grafana.hfl.dev]
+  resources: [teamexternalgroups/status, teams/status]
+  verbs: [update]
+- apiGroups: [user.grafana.hfl.dev]
+  resources: [users]
+  verbs: [get, list, watch, update]
+- apiGroups: [user.grafana.hfl.dev]
+  resources: [users/status]
+  verbs: [update]
+# END generated CRD rules
 - apiGroups:
   - ''
   resources:
